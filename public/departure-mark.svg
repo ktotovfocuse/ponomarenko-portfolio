@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+  <defs>
+    <linearGradient id="square" x2="1" y2="1">
+      <stop stop-color="#ff7599"/>
+      <stop offset=".64" stop-color="#ff385c"/>
+      <stop offset="1" stop-color="#e91058"/>
+    </linearGradient>
+    <linearGradient id="wing" x2="1" y2="1">
+      <stop stop-color="#406f9b"/>
+      <stop offset=".6" stop-color="#173a64"/>
+      <stop offset="1" stop-color="#142d50"/>
+    </linearGradient>
+    <path id="airframe" d="M24 7c1.9 0 3.2 1.8 3.2 4.2v8.4l11.5 7v3.7l-11.5-3.1v6.2l4.3 3.2v2.8L24 37.2l-7.5 2.2v-2.8l4.3-3.2v-6.2L9.3 30.3v-3.7l11.5-7v-8.4C20.8 8.8 22.1 7 24 7Z"/>
+    <clipPath id="tile-clip"><rect x="3" y="13" width="36" height="36" rx="10"/></clipPath>
+  </defs>
+  <rect x="3" y="16" width="36" height="36" rx="10" fill="#b41147"/>
+  <rect x="3" y="13" width="36" height="36" rx="10" fill="url(#square)"/>
+  <rect x="4" y="14" width="34" height="34" rx="9" fill="none" stroke="#fff" stroke-opacity=".27"/>
+  <g clip-path="url(#tile-clip)">
+    <use href="#airframe" transform="translate(28 34) rotate(45) scale(1.13) translate(-24 -24)" fill="#930b45" opacity=".32"/>
+  </g>
+  <g transform="translate(26 26) rotate(45) scale(1.13) translate(-24 -24)">
+    <use href="#airframe" transform="translate(.8 2)" fill="#183050"/>
+    <use href="#airframe" fill="url(#wing)" stroke="#fff4fa" stroke-width="1.5" stroke-linejoin="round"/>
+  </g>
+</svg>
