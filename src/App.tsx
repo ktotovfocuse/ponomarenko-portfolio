@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { MotionConfig, motion, useReducedMotion } from 'motion/react'
+import { CompanyMarquee } from './components/CompanyMarquee'
 import { useScrollReveal } from './hooks/useScrollReveal'
 import { contacts, figma, headHunterResumeUrl, processTopics, projects, type Filter, type Language, type Project } from './content'
 import { copy, localize } from './i18n'
@@ -241,6 +242,7 @@ export function App() {
       </div> : <>
         <Hero language={language} />
         <ProfileOverview language={language} />
+        <CompanyMarquee language={language} />
         <Projects language={language} selection={selection} setSelection={setSelection}
           expanded={expanded} setExpanded={setExpanded} />
         <Processes language={language} />

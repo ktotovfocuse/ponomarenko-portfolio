@@ -703,3 +703,39 @@ img { display: block; max-width: 100%; }
 @media print {
   .scroll-reveal, .scroll-reveal[data-reveal-pending] { opacity: 1; transform: none; transition: none; }
 }
+
+/* Two identical groups give the company ribbon a seamless right-to-left loop. */
+.company-section { margin-top: 40px; min-width: 0; }
+.company-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+.company-heading h2 { font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--muted); }
+.company-pause { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); font-size: 15px; }
+.company-pause:hover { color: var(--text); border-color: var(--muted); }
+.company-window { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.company-track { display: flex; width: max-content; animation: company-marquee 48s linear infinite; }
+.company-list { display: flex; align-items: center; gap: 64px; flex: 0 0 auto; list-style: none; margin: 0; padding: 12px 64px 12px 0; }
+.company-logo { display: flex; align-items: center; justify-content: center; width: 156px; height: 60px; flex: 0 0 auto; color: var(--muted); }
+.company-logo--vtb, .company-logo--x5 { width: 112px; }
+.company-logo--cosmetic { width: 190px; }
+.company-vector { display: flex; align-items: center; width: 100%; height: 100%; }
+.company-vector svg { display: block; width: 100%; height: auto; max-height: 42px; }
+.company-wordmark { white-space: nowrap; font-size: 31px; font-weight: 750; letter-spacing: -.05em; }
+.company-logo--iyno { width: 110px; }
+.company-logo--iyno .company-wordmark { font-weight: 600; letter-spacing: .04em; }
+.company-logo--dream-flat .company-wordmark { font-weight: 500; font-size: 29px; }
+.company-window:hover .company-track, .company-window--paused .company-track { animation-play-state: paused; }
+@keyframes company-marquee { to { transform: translateX(-50%); } }
+@media (max-width: 520px) {
+  .company-section { margin-top: 28px; }
+  .company-heading { margin-bottom: 12px; }
+  .company-heading h2 { font-size: 14px; }
+  .company-list { gap: 36px; padding-right: 36px; }
+  .company-logo { width: 132px; height: 52px; }
+  .company-logo--vtb, .company-logo--x5, .company-logo--iyno { width: 90px; }
+  .company-logo--cosmetic { width: 170px; }
+  .company-vector svg { max-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .company-window { overflow-x: auto; mask-image: none; }
+  .company-track { animation: none; }
+  .company-list[aria-hidden='true'], .company-pause { display: none; }
+}
