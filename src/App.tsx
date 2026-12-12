@@ -18,13 +18,6 @@ type Theme = 'light' | 'dark'
 
 const headHunterResume = import.meta.env.VITE_HEADHUNTER_RESUME_URL || headHunterResumeUrl
 
-const navigation = [
-  { section: 'projects', label: 'work', icon: 'projects' },
-  { section: 'processes', label: 'processes', icon: 'processes' },
-  { section: 'about', label: 'about', icon: 'about' },
-  { section: 'contact', label: 'contact', icon: 'mail' },
-] as const
-
 function stored(key: string) {
   try { return localStorage.getItem(`portfolio.${key}`) } catch { return null }
 }
@@ -33,8 +26,8 @@ function persist(key: string, value: string) {
   try { localStorage.setItem(`portfolio.${key}`, value) } catch { /* Settings still work in memory. */ }
 }
 
-function Header({ language, theme, section, toggleLanguage, toggleTheme }: {
-  language: Language; theme: Theme; section: string; toggleLanguage: () => void; toggleTheme: () => void
+function Header({ language, theme, toggleLanguage, toggleTheme }: {
+  language: Language; theme: Theme; toggleLanguage: () => void; toggleTheme: () => void
 }) {
   const t = copy[language]
   return <header className="header">
@@ -43,15 +36,6 @@ function Header({ language, theme, section, toggleLanguage, toggleTheme }: {
         <img src={`${import.meta.env.BASE_URL}departure-mark.svg`} alt="" width="38" height="38" />
         <span>ponomarenko<span className="brand-dot">.</span></span>
       </a>
-      <nav className="main-nav" aria-label={t.navigation}>
-        {navigation.map(({ section: target, label, icon }) => <a key={target} href={`#${target}`}
-          aria-current={section === target ? 'location' : undefined}>
-          <span className={`nav-icon nav-icon--${icon}`} aria-hidden="true">
-            <img src={`${import.meta.env.BASE_URL}art/nav-${icon}-3d.png`} alt="" width="160" height="160" decoding="async" />
-          </span>
-          <span>{t[label]}</span>
-        </a>)}
-      </nav>
       <div className="settings">
         <button className="setting language" type="button" onClick={toggleLanguage} aria-label={t.language}>
           <Icon name="globe" size={16} /><span>{language === 'ru' ? 'RU' : 'EN'}</span>
@@ -146,7 +130,6 @@ export function App() {
   const [selection, setSelection] = useState<Filter[]>([])
   const [expanded, setExpanded] = useState(false)
   const [hash, setHash] = useState(window.location.hash)
-  const [activeSection, setActiveSection] = useState('')
   const [headerHidden, setHeaderHidden] = useState(false)
   const projectHash = ['#/projects/seetoo-booking', '#/projects/seetoo-admin'].includes(hash) ? '#/projects/seetoo' : hash
   const resolvedHash = projectHash === '#/projects/magnit-restaurants-admin' ? '#/projects/magnit-restaurants' : projectHash
@@ -154,36 +137,6 @@ export function App() {
   const allProjectsPage = hash === '#/projects'
   const revealRef = useScrollReveal(project?.slug ?? (allProjectsPage ? 'all-projects' : 'home'))
   const t = copy[language]
-
-  useEffect(() => {
-    if (project || allProjectsPage) return
-    let frame = 0
-    const updateSection = () => {
-      const marker = document.querySelector('.header')!.getBoundingClientRect().bottom + 80
-      let current = ''
-      for (const { section } of navigation) {
-        const element = document.getElementById(section)
-        if (element && element.getBoundingClientRect().top <= marker) current = section
-      }
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = 'contact'
-      setActiveSection(current)
-      frame = 0
-    }
-    const scheduleUpdate = () => {
-      if (!frame) frame = requestAnimationFrame(updateSection)
-    }
-    const observer = new ResizeObserver(scheduleUpdate)
-    observer.observe(document.getElementById('main')!)
-    window.addEventListener('scroll', scheduleUpdate, { passive: true })
-    window.addEventListener('resize', scheduleUpdate)
-    scheduleUpdate()
-    return () => {
-      cancelAnimationFrame(frame)
-      observer.disconnect()
-      window.removeEventListener('scroll', scheduleUpdate)
-      window.removeEventListener('resize', scheduleUpdate)
-    }
-  }, [project, allProjectsPage])
 
   useEffect(() => {
     let previous = window.scrollY
@@ -230,7 +183,7 @@ export function App() {
       document.getElementById('main')?.focus()
     }}>{t.skip}</a>
     <div className={headerHidden ? 'header-shell header-shell--hidden' : 'header-shell'}>
-      <Header language={language} theme={theme} section={project || allProjectsPage ? 'projects' : activeSection}
+      <Header language={language} theme={theme}
         toggleLanguage={() => setLanguage(language === 'ru' ? 'en' : 'ru')}
         toggleTheme={() => setTheme(theme === 'light' ? 'dark' : 'light')} />
     </div>
