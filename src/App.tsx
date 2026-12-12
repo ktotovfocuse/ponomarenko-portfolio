@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { MotionConfig, motion, useReducedMotion } from 'motion/react'
+import { useScrollReveal } from './hooks/useScrollReveal'
 import { contacts, figma, headHunterResumeUrl, processTopics, projects, type Filter, type Language, type Project } from './content'
 import { copy, localize } from './i18n'
 import { Icon } from './components/Icon'
@@ -111,7 +112,6 @@ function Processes({ language }: { language: Language }) {
         <ul>{process.topics.map(topic => <li key={topic[0]}>{localize(topic, language)}</li>)}</ul>
       </article>)}
     </div>
-    <p className="process-note">{t.processNote}</p>
   </section>
 }
 
@@ -151,6 +151,7 @@ export function App() {
   const resolvedHash = projectHash === '#/projects/magnit-restaurants-admin' ? '#/projects/magnit-restaurants' : projectHash
   const project = projects.find(item => resolvedHash === `#/projects/${item.slug}`)
   const allProjectsPage = hash === '#/projects'
+  const revealRef = useScrollReveal(project?.slug ?? (allProjectsPage ? 'all-projects' : 'home'))
   const t = copy[language]
 
   useEffect(() => {
@@ -232,7 +233,7 @@ export function App() {
         toggleLanguage={() => setLanguage(language === 'ru' ? 'en' : 'ru')}
         toggleTheme={() => setTheme(theme === 'light' ? 'dark' : 'light')} />
     </div>
-    <main id="main" className="container" tabIndex={-1}>
+    <main ref={revealRef} id="main" className="container" tabIndex={-1}>
       {project ? <ProjectPage project={project} language={language} /> : allProjectsPage ? <div className="all-projects-page">
         <a className="case-back" href="#projects"><Icon name="back" />{t.back}</a>
         <Projects language={language} selection={selection} setSelection={setSelection}

@@ -29,7 +29,6 @@ export const copy = {
     emptyProjects: 'По этим фильтрам проектов нет.',
     showAll: 'Показать все проекты', showLess: 'Свернуть список', projectCount: 'Проектов в подборке',
     processIntro: 'Выстраиваю работу так, чтобы команда двигалась от идеи к результату. Объединяю людей, инструменты и подходы вокруг задач продукта.',
-    processNote: 'В работе я выстраиваю и документирую гораздо больше процессов.',
     profile: {
       lead: 'Беру на себя ответственность за продукт: от исследования до релиза.',
       experience: '12 лет работаю над цифровыми продуктами в крупных компаниях. Проектирую веб- и мобильные сервисы, развиваю дизайн-системы и команды. Помогаю разобраться в задаче и довести решение до запуска вместе с разработчиками.',
@@ -82,7 +81,6 @@ export const copy = {
     emptyProjects: 'No projects match these filters.',
     showAll: 'Show all projects', showLess: 'Show fewer projects', projectCount: 'Projects in this selection',
     processIntro: 'I shape how teams work to move from ideas to results, bringing people, tools and practices together around product goals.',
-    processNote: 'I develop and document many more processes in my work.',
     profile: {
       lead: 'I take responsibility for the product, from research to release.',
       experience: 'For 12 years, I’ve worked on digital products at major companies. I design web and mobile services and develop design systems and teams. I help clarify the problem and bring solutions to launch with developers.',

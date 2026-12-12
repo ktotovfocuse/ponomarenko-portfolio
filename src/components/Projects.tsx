@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from 'motion/react'
 import { projects, type Filter, type Language, type Project } from '../content'
 import { copy, localize } from '../i18n'
 import { Icon } from './Icon'
@@ -38,7 +37,6 @@ export function Projects({ language, selection, setSelection, expanded, setExpan
   allPage?: boolean
 }) {
   const t = copy[language]
-  const reducedMotion = useReducedMotion()
   const isUnfiltered = selection.length === 0
   const isSelected = (key: Filter) => selection.includes(key)
   const hasCategory = categories.some(isSelected)
@@ -77,16 +75,13 @@ export function Projects({ language, selection, setSelection, expanded, setExpan
     <p className="sr-only" aria-live="polite">{t.projectCount} · {matching.length}</p>
     {matching.length === 0 && <p className="empty-projects">{t.emptyProjects}</p>}
     <div className="project-grid">
-      {visible.map(project => <motion.article key={project.slug} className="project-card"
-        initial={reducedMotion ? false : { opacity: 0, y: 7 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: reducedMotion ? 0 : 0.22 }}>
+      {visible.map(project => <article key={project.slug} className="project-card">
         <a href={`#/projects/${project.slug}`} className="project-link"
           aria-label={`${localize(project.name, language)} · ${localize(project.title, language)}`}>
           <ProjectCover project={project} language={language} />
 
         </a>
-      </motion.article>)}
+      </article>)}
     </div>
     {isUnfiltered && !allPage && <div className="more">
       <button className="button button--plain" aria-expanded={expanded} onClick={() => {
