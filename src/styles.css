@@ -44,7 +44,6 @@ img { display: block; max-width: 100%; }
 }
 .header-inner { min-height: 84px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 20px; }
 .brand { display: flex; align-items: center; gap: 8px; width: fit-content; font-weight: 780; font-size: 23px; letter-spacing: -.07em; }
-.brand-dot { color: var(--accent); }
 .settings { display: flex; align-items: center; }
 .footer a:hover { color: var(--text); }
 .settings { gap: 8px; justify-self: end; }
@@ -59,13 +58,11 @@ img { display: block; max-width: 100%; }
   margin-top: 30px; border-radius: var(--radius-block); overflow: hidden; background: var(--surface); color: var(--text);
 }
 .hero-copy { z-index: 1; align-self: center; padding: clamp(28px, 4vw, 58px); padding-right: 12px; }
-.hero-hello { display: flex; gap: 9px; align-items: center; font-size: clamp(14px, 1.25vw, 17px); font-weight: 670; }
-.hero-hello span { border-radius: 50%; width: 8px; height: 8px; background: var(--accent); flex: 0 0 8px; }
 .hero h1, .case h1 {
   font-size: clamp(46px, 5.3vw, 79px); line-height: .99; letter-spacing: -.075em; font-weight: 760; margin-top: 19px;
 }
 .hero h1 span { color: var(--accent); }
-.hero h1 { max-width: 9ch; font-size: clamp(54px, 6.8vw, 96px); line-height: .96; overflow-wrap: normal; letter-spacing: -.065em; margin-top: 30px; }
+.hero h1 { max-width: 9ch; font-size: clamp(54px, 6.8vw, 96px); line-height: .96; overflow-wrap: normal; letter-spacing: -.065em; margin-top: 0; }
 .hero-level { font-size: clamp(22px, 2.5vw, 32px); line-height: 1.2; letter-spacing: -.035em; color: var(--muted); margin-top: 14px; }
 .hero-intro { margin-top: 24px; max-width: 32ch; font-size: clamp(16px, 1.55vw, 20px); font-weight: 300; line-height: 1.5; color: var(--text); }
 .hero-actions, .hero-resume-links, .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -709,4 +706,11 @@ img { display: block; max-width: 100%; }
   .company-window { overflow-x: auto; mask-image: none; }
   .company-track { animation: none; }
   .company-list[aria-hidden='true'] { display: none; }
+}
+
+.brand-copy { display: flex; flex-direction: column; gap: 3px; white-space: nowrap; font-size: 19px; line-height: 1.15; font-weight: 650; letter-spacing: -.035em; }
+.brand-copy small { color: var(--muted); font-size: 12px; font-weight: 400; letter-spacing: 0; }
+@media (max-width: 520px) {
+  .brand-copy { font-size: 17px; }
+  .brand-copy small { font-size: 11px; }
 }

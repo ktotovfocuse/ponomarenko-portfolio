@@ -32,9 +32,9 @@ function Header({ language, theme, toggleLanguage, toggleTheme }: {
   const t = copy[language]
   return <header className="header">
     <div className="container header-inner">
-      <a className="brand" href="#home">
+      <a className="brand" href="#home" aria-label={`${t.name} — ${language === 'ru' ? 'На главную' : 'Home'}`}>
         <img src={`${import.meta.env.BASE_URL}departure-mark.svg`} alt="" width="38" height="38" />
-        <span>ponomarenko<span className="brand-dot">.</span></span>
+        <span className="brand-copy"><span>Head of Design</span><small>{language === 'ru' ? 'с 2025 года' : 'since 2025'}</small></span>
       </a>
       <div className="settings">
         <button className="setting language" type="button" onClick={toggleLanguage} aria-label={t.language}>
@@ -53,9 +53,8 @@ function Hero({ language }: { language: Language }) {
   const reducedMotion = useReducedMotion()
   return <section id="home" className="hero" aria-labelledby="hero-title">
     <div className="hero-copy">
-      <p className="hero-hello"><span aria-hidden="true" />{t.hello}</p>
-      <h1 id="hero-title">{t.heroRole}<span>.</span></h1>
-      <p className="hero-level">{t.level} <span>Senior / Lead</span></p>
+      <h1 id="hero-title">{t.heroName}<span>.</span></h1>
+      <p className="hero-level">Product Designer</p>
       <p className="hero-intro">{t.intro}</p>
       <div className="hero-actions">
         <ContactLinks language={language} />

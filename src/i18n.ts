@@ -9,7 +9,7 @@ export const copy = {
   ru: {
     name: 'Павел Пономаренко', hello: 'Привет, я Павел Пономаренко', role: 'Senior / Lead Product Designer',
     portrait: 'Стилизованный 3D-портрет Павла Пономаренко',
-    heroRole: 'Product Designer',
+    heroName: 'Павел',
     level: 'Уровень',
     intro: 'Создаю продукты от людей и для людей',
     overview: {
@@ -61,7 +61,7 @@ export const copy = {
   en: {
     name: 'Pavel Ponomarenko', hello: 'Hi, I’m Pavel Ponomarenko', role: 'Senior / Lead Product Designer',
     portrait: 'Stylized 3D portrait of Pavel Ponomarenko',
-    heroRole: 'Product Designer',
+    heroName: 'Pavel',
     level: 'Level',
     intro: 'I create products by people, for people',
     overview: {
