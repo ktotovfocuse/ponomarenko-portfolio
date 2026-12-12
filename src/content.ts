@@ -11,6 +11,7 @@ export const professionalProfile = {
 export const contacts = {
   telegram: 'Pavel_Ponomarenko',
   email: 'ponomarenkop13@gmail.com',
+  linkedin: 'https://www.linkedin.com/feed/foryou/',
 }
 
 export interface Project {

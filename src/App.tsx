@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { MotionConfig, motion, useReducedMotion } from 'motion/react'
+import { SiteFooter } from './components/SiteFooter'
 import { CompanyMarquee } from './components/CompanyMarquee'
 import { useScrollReveal } from './hooks/useScrollReveal'
 import { contacts, figma, headHunterResumeUrl, processTopics, projects, type Filter, type Language, type Project } from './content'
@@ -206,17 +207,9 @@ export function App() {
           expanded={expanded} setExpanded={setExpanded} />
         <Processes language={language} />
         <About language={language} />
-        <section id="contact" className="section contact-section" aria-labelledby="contact-title">
-          <div className="contact-intro">
-            <p className="contact-label">{t.contact}</p>
-            <h2 className="section-title" id="contact-title">{t.contactTitle}</h2>
-            <p className="contact-note">{t.contactNote}</p>
-          </div>
-          <ContactLinks language={language} detailed />
-        </section>
       </>}
     </main>
-    <footer className="container footer"><span>© {t.name}</span><a href="#home">{t.up} <Icon name="external" size={14} /></a></footer>
+    <SiteFooter language={language} />
     <a className="floating-telegram" href={`https://t.me/${contacts.telegram}`} target="_blank" rel="noreferrer" aria-label={t.floatingTelegram}>
       <ArtIcon name="telegram" /><span>{t.floatingTelegram}</span>
     </a>
