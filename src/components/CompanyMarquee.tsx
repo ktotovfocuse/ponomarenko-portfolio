@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import type { Language } from '../content'
 import vtb from '../assets/company-logos/vtb.svg?raw'
 import x5 from '../assets/company-logos/x5.svg?raw'
@@ -23,16 +22,9 @@ const companies = [
 ]
 
 export function CompanyMarquee({ language }: { language: Language }) {
-  const [paused, setPaused] = useState(false)
   const ru = language === 'ru'
-  return <section className="company-section" aria-labelledby="companies-title">
-    <div className="company-heading">
-      <h2 id="companies-title">{ru ? 'Компании, в которых я работал' : 'Companies I’ve worked with'}</h2>
-      <button className="company-pause" type="button" aria-pressed={paused}
-        aria-label={paused ? (ru ? 'Продолжить движение логотипов' : 'Resume logos') : (ru ? 'Приостановить движение логотипов' : 'Pause logos')}
-        onClick={() => setPaused(!paused)}>{paused ? '▷' : 'Ⅱ'}</button>
-    </div>
-    <div className={`company-window${paused ? ' company-window--paused' : ''}`}>
+  return <section className="company-section" aria-label={ru ? 'Компании, в которых я работал' : 'Companies I’ve worked with'}>
+    <div className="company-window">
       <div className="company-track">
         {[0, 1].map(copy => <ul className="company-list" key={copy} aria-hidden={copy === 1 ? true : undefined}>
           {companies.map(company => <li className={`company-logo company-logo--${company.className ?? 'wide'}`} key={company.name}>

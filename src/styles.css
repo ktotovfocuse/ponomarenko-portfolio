@@ -705,11 +705,7 @@ img { display: block; max-width: 100%; }
 }
 
 /* Two identical groups give the company ribbon a seamless right-to-left loop. */
-.company-section { margin-top: 40px; min-width: 0; }
-.company-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
-.company-heading h2 { font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--muted); }
-.company-pause { display: grid; place-items: center; width: 32px; height: 32px; flex: 0 0 auto; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); font-size: 15px; }
-.company-pause:hover { color: var(--text); border-color: var(--muted); }
+.company-section { margin-top: 12px; min-width: 0; }
 .company-window { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
 .company-track { display: flex; width: max-content; animation: company-marquee 48s linear infinite; }
 .company-list { display: flex; align-items: center; gap: 64px; flex: 0 0 auto; list-style: none; margin: 0; padding: 12px 64px 12px 0; }
@@ -722,12 +718,10 @@ img { display: block; max-width: 100%; }
 .company-logo--iyno { width: 110px; }
 .company-logo--iyno .company-wordmark { font-weight: 600; letter-spacing: .04em; }
 .company-logo--dream-flat .company-wordmark { font-weight: 500; font-size: 29px; }
-.company-window:hover .company-track, .company-window--paused .company-track { animation-play-state: paused; }
+.company-window:hover .company-track { animation-play-state: paused; }
 @keyframes company-marquee { to { transform: translateX(-50%); } }
 @media (max-width: 520px) {
-  .company-section { margin-top: 28px; }
-  .company-heading { margin-bottom: 12px; }
-  .company-heading h2 { font-size: 14px; }
+  .company-section { margin-top: 8px; }
   .company-list { gap: 36px; padding-right: 36px; }
   .company-logo { width: 132px; height: 52px; }
   .company-logo--vtb, .company-logo--x5, .company-logo--iyno { width: 90px; }
@@ -737,5 +731,5 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .company-window { overflow-x: auto; mask-image: none; }
   .company-track { animation: none; }
-  .company-list[aria-hidden='true'], .company-pause { display: none; }
+  .company-list[aria-hidden='true'] { display: none; }
 }
