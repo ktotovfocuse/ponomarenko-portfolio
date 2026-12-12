@@ -115,7 +115,13 @@ function ProjectPage({ project, language }: { project: Project; language: Langua
     </div>
     <p className="case-description">{localize(project.description, language)}</p>
     <ProjectCover project={project} language={language} />
-    <a className="button button--plain" href={figma(project.node)} target="_blank" rel="noreferrer">{t.caseSource}<Icon name="external" /></a>
+    {project.slug === 'magnit-checkout' ? <div className="merged-case-sources" aria-label={language === 'ru' ? 'Макеты трёх направлений' : 'Designs for all three flows'}>
+      {[
+        { node: '1010:24075', label: ['Оформление и оплата заказа', 'Checkout and payment'] },
+        { node: '2989:202462', label: ['Отслеживание статуса заказа', 'Order status tracking'] },
+        { node: '2349:210208', label: ['Магнит Косметик', 'Magnit Cosmetic'] },
+      ].map(source => <a key={source.node} className="button button--plain" href={figma(source.node)} target="_blank" rel="noreferrer">{source.label[language === 'ru' ? 0 : 1]} · Figma<Icon name="external" /></a>)}
+    </div> : <a className="button button--plain" href={figma(project.node)} target="_blank" rel="noreferrer">{t.caseSource}<Icon name="external" /></a>}
   </article>
 }
 
@@ -131,7 +137,8 @@ export function App() {
   const [hash, setHash] = useState(window.location.hash)
   const [headerHidden, setHeaderHidden] = useState(false)
   const projectHash = ['#/projects/seetoo-booking', '#/projects/seetoo-admin'].includes(hash) ? '#/projects/seetoo' : hash
-  const resolvedHash = projectHash === '#/projects/magnit-restaurants-admin' ? '#/projects/magnit-restaurants' : projectHash
+  const mergedHash = ['#/projects/magnit-post-checkout', '#/projects/magnit-cosmetic'].includes(projectHash) ? '#/projects/magnit-checkout' : projectHash
+  const resolvedHash = mergedHash === '#/projects/magnit-restaurants-admin' ? '#/projects/magnit-restaurants' : mergedHash
   const project = projects.find(item => resolvedHash === `#/projects/${item.slug}`)
   const allProjectsPage = hash === '#/projects'
   const revealRef = useScrollReveal(project?.slug ?? (allProjectsPage ? 'all-projects' : 'home'))

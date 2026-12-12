@@ -59,7 +59,7 @@ export function MagnitParcelsCase({ project, language }: { project: Project; lan
       </div>
     </div>
     <aside className="x5-contact"><div><p>{t('Есть похожая задача?', 'Working on something similar?')}</p><h2>{t('Обсудим ваш продукт', 'Let’s discuss your product')}</h2></div><a className="button" href={`https://t.me/${contacts.telegram}`} target="_blank" rel="noreferrer">{t('Написать мне', 'Message me')}<Icon name="external" /></a></aside>
-    <a className="x5-next" href="#/projects/magnit-checkout"><span>{t('Следующий проект', 'Next project')}</span><strong>{t('Магнит · Оформление и оплата заказа', 'Magnit · Checkout and payment')}</strong><Icon name="external" size={28} /></a>
+    <a className="x5-next" href="#/projects/magnit-checkout"><span>{t('Следующий проект', 'Next project')}</span><strong>{t('Магнит · Оформление, оплата и статус заказа', 'Magnit · Checkout, payment and order tracking')}</strong><Icon name="external" size={28} /></a>
   </article>
 }
 

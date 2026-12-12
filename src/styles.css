@@ -714,3 +714,6 @@ img { display: block; max-width: 100%; }
   .brand-copy { font-size: 17px; }
   .brand-copy small { font-size: 11px; }
 }
+
+.merged-case-sources { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.case .merged-case-sources .button { margin-top: 0; }
