@@ -728,6 +728,7 @@ img { display: block; max-width: 100%; }
 .site-footer-links { align-self: start; }
 .site-footer-links > a { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 0; border-bottom: 1px solid #ffffff20; }
 .site-footer-links > a:first-child { padding-top: 0; }
+.site-footer-links > a:last-child { border-bottom: 0; }
 .site-footer-link-label { display: block; font-size: 19px; font-weight: 550; }
 .site-footer-link-detail { display: block; margin-top: 6px; color: #b7aeb2; font-size: 13px; overflow-wrap: anywhere; }
 .site-footer-links svg { color: #e2d7dc; flex: 0 0 auto; transition: transform .2s, color .2s; }
