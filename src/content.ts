@@ -49,7 +49,6 @@ export const projects: Project[] = [
   { slug: 'go-money', audiences: ['b2c'], node: '4694:416', category: 'startups', name: ['GO money', 'GO money'], title: ['Приложение для взаиморасчётов', 'Shared expenses app'], description: ['Собственный проект. Приложение для взаиморасчётов.', 'An independent project for settling shared expenses.'], summary: ['Собственное приложение для общих расходов.', 'An independent app for shared expenses.'], role: 'Product designer', brand: 'go-money' },
   { slug: 'iyno', node: '409:1271', category: 'startups', name: ['IYNO', 'IYNO'], title: ['Проектирование зданий', 'Building design'], description: ['Автоматизация, отслеживание и учёт финансов строительного объекта.', 'Automation and financial tracking for construction projects.'], summary: ['Автоматизация и учёт финансов стройки.', 'Automation and financial tracking for construction.'], role: 'Product designer', brand: 'iyno' },
   { slug: 'dream-flat', node: '0:1', category: 'startups', name: ['Dream Flat', 'Dream Flat'], title: ['Дизайн квартир', 'Apartment design'], description: ['Приложение для создания дизайна квартиры.', 'An app for designing apartment interiors.'], role: 'Product designer', brand: 'dream-flat' },
-  { slug: 'lampastar', node: '126:619', category: 'startups', name: ['Lampastar', 'Lampastar'], title: ['Магазин электрики', 'Electrical supplies shop'], description: ['Интернет-магазин электротоваров.', 'An online shop for electrical supplies.'], role: 'Product designer', brand: 'lampastar' },
 ]
 
 export const processTopics = [
