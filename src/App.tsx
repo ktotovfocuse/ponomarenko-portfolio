@@ -3,7 +3,7 @@ import { MotionConfig, motion, useReducedMotion } from 'motion/react'
 import { SiteFooter } from './components/SiteFooter'
 import { CompanyMarquee } from './components/CompanyMarquee'
 import { useScrollReveal } from './hooks/useScrollReveal'
-import { contacts, figma, headHunterResumeUrl, processTopics, projects, type Filter, type Language, type Project } from './content'
+import { contacts, figma, headHunterResumeUrl, projects, type Filter, type Language, type Project } from './content'
 import { copy, localize } from './i18n'
 import { Icon } from './components/Icon'
 import { ContactLinks } from './components/ContactLinks'
@@ -54,8 +54,8 @@ function Hero({ language }: { language: Language }) {
   const reducedMotion = useReducedMotion()
   return <section id="home" className="hero" aria-labelledby="hero-title">
     <div className="hero-copy">
-      <h1 id="hero-title">{t.heroName}<span>.</span></h1>
-      <p className="hero-level">Product Designer</p>
+      <h1 id="hero-title">{t.name}<span>.</span></h1>
+      <p className="hero-level">Product Designer &amp; Design Lead</p>
       <p className="hero-intro">{t.intro}</p>
       <div className="hero-actions">
         <ContactLinks language={language} />
@@ -77,26 +77,6 @@ function Hero({ language }: { language: Language }) {
       <img src={`${import.meta.env.BASE_URL}art/portrait-red-jacket.webp`} alt={t.portrait}
         width="683" height="1148" fetchPriority="high" />
     </motion.div>
-  </section>
-}
-
-function Processes({ language }: { language: Language }) {
-  const t = copy[language]
-  return <section id="processes" className="section process-section" aria-labelledby="processes-title">
-    <div className="process-intro">
-      <h2 id="processes-title" className="section-title">{t.processes}</h2>
-      <p>{t.processIntro}</p>
-    </div>
-    <div className="process-grid">
-      {processTopics.map((process, index) => <article className="process-card" key={process.name[0]}>
-        <span className="process-art" aria-hidden="true" style={{
-          backgroundImage: `url(${import.meta.env.BASE_URL}art/processes-3d.png)`,
-          backgroundPosition: `${(index % 3) * 50}% ${Math.floor(index / 3) * 100}%`,
-        }} />
-        <h3>{localize(process.name, language)}</h3>
-        <ul>{process.topics.map(topic => <li key={topic[0]}>{localize(topic, language)}</li>)}</ul>
-      </article>)}
-    </div>
   </section>
 }
 
@@ -164,7 +144,7 @@ export function App() {
   }, [])
 
   useEffect(() => {
-    const id = hash.slice(1)
+    const id = hash === '#processes' ? 'about' : hash.slice(1)
     if (project || allProjectsPage) window.scrollTo({ top: 0, behavior: 'instant' })
     else if (['home', 'projects', 'processes', 'about', 'contact', 'main'].includes(id)) {
       document.getElementById(id)?.scrollIntoView()
@@ -205,7 +185,6 @@ export function App() {
         <CompanyMarquee language={language} />
         <Projects language={language} selection={selection} setSelection={setSelection}
           expanded={expanded} setExpanded={setExpanded} />
-        <Processes language={language} />
         <About language={language} />
       </>}
     </main>
