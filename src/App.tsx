@@ -7,6 +7,10 @@ import { ContactLinks } from './components/ContactLinks'
 import { ArtIcon } from './components/ArtIcon'
 import { ProjectCover, Projects } from './components/Projects'
 import { About, ProfileOverview } from './components/About'
+import { X5Case } from './components/X5Case'
+import { SeeTooCase } from './components/SeeTooCase'
+import { MagnitFoodCase } from './components/MagnitFoodCase'
+import { MagnitParcelsCase } from './components/MagnitParcelsCase'
 
 type Theme = 'light' | 'dark'
 
@@ -40,7 +44,9 @@ function Header({ language, theme, section, toggleLanguage, toggleTheme }: {
       <nav className="main-nav" aria-label={t.navigation}>
         {navigation.map(({ section: target, label, icon }) => <a key={target} href={`#${target}`}
           aria-current={section === target ? 'location' : undefined}>
-          <ArtIcon name={icon} />
+          <span className={`nav-icon nav-icon--${icon}`} aria-hidden="true">
+            <img src={`${import.meta.env.BASE_URL}art/nav-${icon}-3d.png`} alt="" width="160" height="160" decoding="async" />
+          </span>
           <span>{t[label]}</span>
         </a>)}
       </nav>
@@ -71,6 +77,7 @@ function Hero({ language }: { language: Language }) {
           <a className="button button--plain" href={`${import.meta.env.BASE_URL}resume-${language}.txt`} aria-label={t.resumeLabel} download>
             <ArtIcon name="resume" />{t.resume}
           </a>
+          <span className="resume-divider" aria-hidden="true" />
           <a className="button button--plain" href={headHunterResume} target="_blank" rel="noreferrer">
             {t.headHunterResume}<Icon name="external" size={16} />
           </a>
@@ -95,8 +102,11 @@ function Processes({ language }: { language: Language }) {
       <p>{t.processIntro}</p>
     </div>
     <div className="process-grid">
-      {processTopics.map(process => <article className="process-card" key={process.name[0]}>
-        <ArtIcon name={process.icon} />
+      {processTopics.map((process, index) => <article className="process-card" key={process.name[0]}>
+        <span className="process-art" aria-hidden="true" style={{
+          backgroundImage: `url(${import.meta.env.BASE_URL}art/processes-3d.png)`,
+          backgroundPosition: `${(index % 3) * 50}% ${Math.floor(index / 3) * 100}%`,
+        }} />
         <h3>{localize(process.name, language)}</h3>
         <ul>{process.topics.map(topic => <li key={topic[0]}>{localize(topic, language)}</li>)}</ul>
       </article>)}
@@ -107,10 +117,18 @@ function Processes({ language }: { language: Language }) {
 
 function ProjectPage({ project, language }: { project: Project; language: Language }) {
   const t = copy[language]
+  if (project.slug === 'x5') return <X5Case project={project} language={language} />
+  if (project.slug === 'magnit-restaurants') return <MagnitFoodCase project={project} language={language} />
+  if (project.slug === 'magnit-parcels') return <MagnitParcelsCase project={project} language={language} />
+  if (project.slug === 'seetoo') return <SeeTooCase project={project} language={language} />
   return <article className="case">
     <a className="case-back" href="#projects"><Icon name="back" />{t.back}</a>
     <p className="project-category">{t.filters[project.category]} · {project.role}</p>
     <h1>{localize(project.name, language)} · {localize(project.title, language)}</h1>
+    <div className="case-coming-soon">
+      <h2>{language === 'ru' ? 'Кейс скоро появится' : 'Case study coming soon'}</h2>
+      <p>{language === 'ru' ? 'Готовлю подробный рассказ о проекте. Пока можно посмотреть макеты в Figma.' : 'I’m preparing the full project story. In the meantime, you can explore the designs in Figma.'}</p>
+    </div>
     <p className="case-description">{localize(project.description, language)}</p>
     <ProjectCover project={project} language={language} />
     <a className="button button--plain" href={figma(project.node)} target="_blank" rel="noreferrer">{t.caseSource}<Icon name="external" /></a>
@@ -128,11 +146,15 @@ export function App() {
   const [expanded, setExpanded] = useState(false)
   const [hash, setHash] = useState(window.location.hash)
   const [activeSection, setActiveSection] = useState('')
-  const project = projects.find(item => hash === `#/projects/${item.slug}`)
+  const [headerHidden, setHeaderHidden] = useState(false)
+  const projectHash = ['#/projects/seetoo-booking', '#/projects/seetoo-admin'].includes(hash) ? '#/projects/seetoo' : hash
+  const resolvedHash = projectHash === '#/projects/magnit-restaurants-admin' ? '#/projects/magnit-restaurants' : projectHash
+  const project = projects.find(item => resolvedHash === `#/projects/${item.slug}`)
+  const allProjectsPage = hash === '#/projects'
   const t = copy[language]
 
   useEffect(() => {
-    if (project) return
+    if (project || allProjectsPage) return
     let frame = 0
     const updateSection = () => {
       const marker = document.querySelector('.header')!.getBoundingClientRect().bottom + 80
@@ -159,7 +181,19 @@ export function App() {
       window.removeEventListener('scroll', scheduleUpdate)
       window.removeEventListener('resize', scheduleUpdate)
     }
-  }, [project])
+  }, [project, allProjectsPage])
+
+  useEffect(() => {
+    let previous = window.scrollY
+    const onScroll = () => {
+      const current = window.scrollY
+      if (current < 80 || current < previous - 6) setHeaderHidden(false)
+      else if (current > previous + 6 && current > 160) setHeaderHidden(true)
+      previous = current
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     const onHashChange = () => setHash(window.location.hash)
@@ -169,11 +203,11 @@ export function App() {
 
   useEffect(() => {
     const id = hash.slice(1)
-    if (project) window.scrollTo({ top: 0, behavior: 'instant' })
+    if (project || allProjectsPage) window.scrollTo({ top: 0, behavior: 'instant' })
     else if (['home', 'projects', 'processes', 'about', 'contact', 'main'].includes(id)) {
       document.getElementById(id)?.scrollIntoView()
     }
-  }, [hash, project])
+  }, [hash, project, allProjectsPage])
 
   useEffect(() => {
     persist('language', language)
@@ -193,11 +227,17 @@ export function App() {
       event.preventDefault()
       document.getElementById('main')?.focus()
     }}>{t.skip}</a>
-    <Header language={language} theme={theme} section={project ? 'projects' : activeSection}
-      toggleLanguage={() => setLanguage(language === 'ru' ? 'en' : 'ru')}
-      toggleTheme={() => setTheme(theme === 'light' ? 'dark' : 'light')} />
+    <div className={headerHidden ? 'header-shell header-shell--hidden' : 'header-shell'}>
+      <Header language={language} theme={theme} section={project || allProjectsPage ? 'projects' : activeSection}
+        toggleLanguage={() => setLanguage(language === 'ru' ? 'en' : 'ru')}
+        toggleTheme={() => setTheme(theme === 'light' ? 'dark' : 'light')} />
+    </div>
     <main id="main" className="container" tabIndex={-1}>
-      {project ? <ProjectPage project={project} language={language} /> : <>
+      {project ? <ProjectPage project={project} language={language} /> : allProjectsPage ? <div className="all-projects-page">
+        <a className="case-back" href="#projects"><Icon name="back" />{t.back}</a>
+        <Projects language={language} selection={selection} setSelection={setSelection}
+          expanded={expanded} setExpanded={setExpanded} allPage />
+      </div> : <>
         <Hero language={language} />
         <ProfileOverview language={language} />
         <Projects language={language} selection={selection} setSelection={setSelection}

@@ -1,15 +1,38 @@
 Pavel Ponomarenko
 Senior / Lead Product Designer
 
-12 years of experience. Product design and design systems for web and mobile.
+12 years working on digital products at major companies. I design web and mobile services, develop design systems and teams, and take responsibility for the product from research to release.
 
-Selected work
-• X5 — Team lead, shared design system for three B2B products.
-• GameBrows — Team lead, scalable design system for two products.
-• Wildberries and Magnit — Product designer, design systems.
-• SeeToo, Magnit and Beeline — Product designer, product interfaces.
-• VTB — Team lead, an internal tool for managing leads.
-• GO money — Product designer, independent shared expenses app.
+Selected projects and outcomes
 
-Figma portfolio
-https://www.figma.com/design/mkUGb6Sr1JT6d5sILCvw5h/Ponomarenko-Pavel-CV?node-id=4683-416
+X5 — Design System Team Lead
+• Released the design system MVP to production in the fourth month.
+• Moved three retail-chain products to a shared design system; the system also covered two internal products.
+• Led a team of 8: 3 senior designers, 3 mid-level designers and 2 editors.
+• Started introducing BDUI on mobile platforms. A shared Kotlin codebase for iOS and Android halved engineering effort.
+
+SeeToo — Product Designer
+• Designed a restaurant-booking mobile app and B2B web panel from scratch.
+• Connected booking, food ordering and online payment in one journey and created a shared design system for web and mobile.
+• Together with the team, brought the app to stores in 8 months.
+
+Magnit — Product Designer
+• Prepared meal delivery: designed the customer app and admin panel. Handed off B2B MVP designs in 5 months and B2C MVP designs in 6.
+• Parcel delivery: developed the concept, journeys and designs in the first 3 months. Together with the team, launched the PWA in under 6 months.
+• Designed ordering, payment, delivery states, cancellations and returns.
+
+Other experience
+• GameBrows — Team Lead, design system for two products.
+• Wildberries — Product Designer, design system.
+• Beeline — Product Designer, product interfaces.
+• VTB — Team Lead, an internal tool for managing leads.
+• GO money — Product Designer, independent shared expenses app.
+
+Skills
+Product UX/UI design, research, customer journeys and user flows, interactive prototypes, design systems and tokens, design reviews, designer hiring and development, collaboration with engineering.
+
+Contact and portfolio
+Telegram: https://t.me/Pavel_Ponomarenko
+Email: ponomarenkop13@gmail.com
+Website: https://ktotovfocuse.github.io/ponomarenko-portfolio/
+Figma: https://www.figma.com/design/mkUGb6Sr1JT6d5sILCvw5h/Ponomarenko-Pavel-CV?node-id=4686-4938

@@ -2,19 +2,23 @@ import { motion, useReducedMotion } from 'motion/react'
 import { projects, type Filter, type Language, type Project } from '../content'
 import { copy, localize } from '../i18n'
 import { Icon } from './Icon'
-import { ArtIcon } from './ArtIcon'
 
 const categories = ['systems', 'product', 'startups'] as const
 const audiences = ['b2b', 'b2c'] as const
 const platforms = ['mobile', 'desktop'] as const
 const chipRows = [['all', ...categories], [...audiences, ...platforms]] as const
+const orderedProjects = [
+  ...projects.filter(project => project.slug === 'x5'),
+  ...projects.filter(project => project.slug !== 'x5' && project.category === 'product'),
+  ...projects.filter(project => project.slug !== 'x5' && project.category !== 'product'),
+]
 const artwork = import.meta.glob<string>('/src/assets/projects/*.webp', {
   eager: true, query: '?url', import: 'default',
 })
 
 export function ProjectCover({ project, language }: { project: Project; language: Language }) {
   const name = localize(project.name, language)
-  const source = artwork[`/src/assets/projects/${project.slug}.webp`]
+  const source = artwork[`/src/assets/projects/${project.slug === 'seetoo' ? 'seetoo-booking' : project.slug}.webp`]
 
   return <div className={`cover cover--${project.brand}`}>
     {source && <img className="cover-photo" src={source} alt="" loading="lazy" decoding="async" />}
@@ -25,12 +29,13 @@ export function ProjectCover({ project, language }: { project: Project; language
   </div>
 }
 
-export function Projects({ language, selection, setSelection, expanded, setExpanded }: {
+export function Projects({ language, selection, setSelection, expanded, setExpanded, allPage = false }: {
   language: Language
   selection: Filter[]
   setSelection: (selection: Filter[]) => void
   expanded: boolean
   setExpanded: (expanded: boolean) => void
+  allPage?: boolean
 }) {
   const t = copy[language]
   const reducedMotion = useReducedMotion()
@@ -39,17 +44,18 @@ export function Projects({ language, selection, setSelection, expanded, setExpan
   const hasCategory = categories.some(isSelected)
   const hasAudience = audiences.some(isSelected)
   const hasPlatform = platforms.some(isSelected)
-  const matching = projects.filter(project =>
+  const matching = orderedProjects.filter(project =>
     (!hasCategory || isSelected(project.category)) &&
     (!hasAudience || project.audiences?.some(isSelected)) &&
     (!hasPlatform || project.platforms?.some(isSelected)),
   )
-  const visible = isUnfiltered && !expanded ? matching.slice(0, 6) : matching
+  const visible = isUnfiltered && !expanded && !allPage ? matching.slice(0, 6) : matching
 
   return <section className="section" id="projects" aria-labelledby="projects-heading">
     <div className="projects-heading">
       <h2 id="projects-heading" className="section-title">{t.selected}</h2>
       <p>{projects.length}</p>
+      {!allPage && <a className="projects-all" href="#/projects">{t.chips.all}<Icon name="external" size={16} /></a>}
     </div>
     <div className="filters" role="group" aria-label={t.projectFilters}>
       {chipRows.map(row => <div key={row[0]} className="filter-row">
@@ -61,7 +67,8 @@ export function Projects({ language, selection, setSelection, expanded, setExpan
               if (key === 'all') setSelection([])
               else setSelection(pressed ? selection.filter(value => value !== key) : [...selection, key])
             }}>
-            <ArtIcon name={key === 'all' ? 'projects' : key} />
+            <img className="art-icon" src={`${import.meta.env.BASE_URL}art/filter-${key}-3d.png`}
+              alt="" width="32" height="32" decoding="async" />
             <span>{t.chips[key]}</span>
           </button>
         })}
@@ -81,7 +88,7 @@ export function Projects({ language, selection, setSelection, expanded, setExpan
         </a>
       </motion.article>)}
     </div>
-    {isUnfiltered && <div className="more">
+    {isUnfiltered && !allPage && <div className="more">
       <button className="button button--plain" aria-expanded={expanded} onClick={() => {
         if (expanded) document.getElementById('projects-heading')?.scrollIntoView()
         setExpanded(!expanded)
