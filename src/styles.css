@@ -118,15 +118,17 @@ img { display: block; max-width: 100%; }
 .filter-row { display: contents; }
 .filter {
   display: inline-flex; flex-direction: row; flex-shrink: 0; white-space: nowrap; align-items: center; justify-content: center; gap: 7px; padding: 4px 19px; height: 45px;
-  border: 1px solid transparent; border-radius: 100px; background: var(--background); color: var(--text);
-  box-shadow: none;
-  font-size: 13px; font-weight: 630; line-height: 1.15; transition: background .18s, box-shadow .18s;
+  border: 1px solid var(--line); border-radius: 100px; background: var(--background); color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+  font-size: 13px; font-weight: 630; line-height: 1.15; transition: background .18s, border-color .18s, box-shadow .18s;
 }
-.filter img { transition: transform .2s; }
-.filter:hover img { transform: translateY(-2px); }
-.filter:hover { box-shadow: inset 0 0 0 .7px var(--text); }
-.filter:is(:active, [aria-pressed='true']) {
-  background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--text);
+@media (hover: hover) and (pointer: fine) {
+  .filter img { transition: transform .2s; }
+  .filter:hover img { transform: translateY(-2px); }
+  .filter:hover { border-color: var(--muted); }
+}
+.filter[aria-pressed='true'] {
+  background: var(--surface); border-color: var(--text); box-shadow: inset 0 0 0 .5px var(--text);
 }
 .empty-projects { padding: 30px 22px; background: var(--surface); border-radius: var(--radius-block); color: var(--muted); }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
