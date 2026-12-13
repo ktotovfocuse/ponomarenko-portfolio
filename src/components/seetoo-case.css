@@ -1,0 +1,135 @@
+.st { --green:#972f42; --wine:#972f42; --paper:#f6eee7; --coffee:#301d19 }
+.st .st-hero,.st-stage,.st .xp-outcome { background:linear-gradient(110deg,#30170bc9,#69371944),url('../assets/projects/seetoo-booking.webp') center/cover; border-radius:var(--radius-block) }
+.st-hero { position:relative; aspect-ratio:2.1; overflow:hidden; container-type:inline-size }
+.st-phone,.st-laptop { color:#191719; background:white; container-type:inline-size; box-shadow:0 12px 26px #240e0b33,0 0 0 2px #878280; border:solid #201f22; margin:auto }
+.st-phone { width:clamp(210px,23vw,300px); border-width:6px; border-radius:14% / 6.7%; aspect-ratio: .465; overflow:hidden }
+.st-laptop { position:relative; border-width:7px; border-radius:12px; margin-bottom:12px }
+.st-laptop:after { content:''; position:absolute; inset:100% -7% auto; margin-top:6px; height:3%; background:linear-gradient(#eee,#999); border-radius:2px 2px 12px 12px }
+.st-laptop img,.st-phone img { width:100% }
+.st-hero>* { position:absolute; bottom:10%; border-width:.55cqw }
+.st-hero .st-laptop { width:50%; right:10%; bottom:11%; margin:0 }
+.st-hero .st-phone { width:18%; left:10%; transform:rotate(-5deg) }
+.st-hero .st-phone:last-child { left:26%; transform:rotate(4deg); bottom:6% }
+.st .xp-stats strong { font-size:clamp(28px,4vw,58px) }
+.st-columns,.st-journey { display:grid; grid-template-columns:1fr 1fr; gap:5%; margin-top:36px }
+.st-columns>div { padding-top:24px; border-top:1px solid var(--line) }
+.st-journey { align-items:center }
+.st-steps button { background:none; border:none; display:grid; text-align:left; grid-template-columns:36px 1fr; border-top:1px solid var(--line); padding:22px 0; width:100%; align-items:baseline; color:var(--muted) }
+.st-steps button strong { font-size:clamp(18px,2vw,26px); letter-spacing:-.035em }
+.st-steps button[aria-pressed=true] { color:var(--text); background:none }
+.st-steps button[aria-pressed=true]>span:first-child { color:var(--accent) }
+.st-steps button span:last-child { grid-column:2; margin-top:12px; line-height:1.55; color:var(--muted) }
+.st .st-stage { text-align:center; padding:38px 12px 24px; background-image:linear-gradient(#34170d44,#27100fe6),url('../assets/projects/seetoo-admin.webp'); color:white }
+.st-sync,.st-kit { margin-top:32px; border-radius:var(--radius-block); background:var(--paper); color:var(--coffee); padding:clamp(20px,4vw,60px) }
+.st .xp-options button:not([aria-pressed=true]) { background:white; color:var(--coffee) }
+.st-devices { display:grid; grid-template-columns:32% 58%; align-items:center; gap:7%; text-align:center }
+.st-devices>div>strong { display:block; margin-bottom:20px; font-size:14px }
+.st-devices .st-phone { width:min(80%,230px) }
+.st-action { display:block; padding:16px 25px; border-radius:40px; margin:30px auto 0; background:var(--wine); border:none; color:white; font-weight:600 }
+.st-action:hover { background:#752334 }
+.st-gallery button { background:none; padding:0; border:none; text-align:left }
+.st-gallery button>div { container-type:inline-size; border-radius:18px; background:var(--paper); overflow:hidden; color:#191719; padding:8% 17% 0; aspect-ratio:.96 }
+.st-gallery button>.st-web-thumb { padding:5%; aspect-ratio:1.34 }
+.st-gallery button>div>* { width:100%; background:white; border-radius:4cqw; transition:transform .35s }
+.st-gallery button:hover>div>* { transform:translateY(-3%) }
+.st-gallery button>strong { display:block; margin-top:10px }
+.st dialog { width:min(1100px,96vw); max-height:90dvh; overscroll-behavior:contain }
+.st dialog>div { padding:0 4% 4% }
+.st-tools { position:sticky; top:0; background:var(--surface); display:flex; gap:12px; align-items:center; padding:10px 0; z-index:1 }
+.st-tools button { background:var(--background); border:none; border-radius:50%; font-size:23px; width:42px; height:42px }
+.st-tools button:last-child { margin-left:auto }
+.st-full-phone,.st-full-web { container-type:inline-size; max-width:440px; margin:22px auto; color:#171619; background:white; border-radius:12px; overflow:hidden }
+.st-full-web { max-width:100% }
+.st .xp-outcome { background-image:linear-gradient(100deg,#190b09f7 15%,#25150dd9 60%,#180b0999),url('../assets/projects/seetoo-admin.webp') }
+.st .xp-outcome :is(small,p) { color:#f7e6db }
+.st .xp-outcome h3 { color:#ffb297 }
+@media(prefers-reduced-motion:no-preference){
+ .st-stage .st-phone,.st-devices,.st-inspect { animation:st-enter .32s ease-out }
+ @keyframes st-enter { from { opacity:.4; transform:translateY(7px) } }
+}
+@media(max-width:760px){
+ .st-columns,.st-journey,.st-devices { grid-template-columns:1fr; gap:26px }
+ .st-steps button { padding:13px 0 }
+ .st-devices .st-phone { width:175px }
+ .st-devices .st-laptop { width:94% }
+ .st-gallery { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .st-gallery button {grid-column:span 1}
+ .st-hero { aspect-ratio:1.55 }
+ .st-hero .st-laptop { width:65%; right:6%; bottom:21% }
+ .st-hero .st-phone { width:23%; left:5%; bottom:12% }
+ .st-hero .st-phone:last-child { left:24% }
+ .st .xp-stats strong { font-size:clamp(22px,6.6vw,36px) }
+ .st .xp-stats { gap:22px 12px; font-size:14px }
+ .st .xp-options button { padding:11px 9px; font-size:12px }
+ .st-gallery button { font-size:14px }
+}
+.st .xp-nav button { white-space:nowrap }
+.st-phone>div { width:100%; height:100% }
+.st-payment { position:relative; isolation:isolate; overflow:hidden; aspect-ratio:410/890 }
+.st-phone .st-payment { height:100%; aspect-ratio:auto }
+.st-payment img { display:block; width:100%; height:auto }
+.st-payment:after { content:''; position:absolute; inset:0; background:#0b0b17a3 }
+.st .st-payment img:last-child { position:absolute; bottom:0; width:104.2%; max-width:none; left:-2.1%; z-index:1; clip-path:inset(1.6% 1.95% 0 round 5% 5% 0 0 / 2.6% 2.6% 0 0) }
+.st-highlight { position:absolute; left:20%; width:78%; height:6.3%; border:2px solid var(--wine); border-radius:5px; box-shadow:0 0 0 100vmax #301d1914; clip-path:inset(-1px) }
+.st-caption { margin:28px auto 0; max-width:58ch; text-align:center; line-height:1.55 }
+.st-inspect { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:clamp(20px,4vw,60px); line-height:1.55 }
+.st-inspect strong { display:block; margin-bottom:12px; font-size:20px }
+.st-crop { position:relative; overflow:hidden; border-radius:14px; box-shadow:0 8px 26px #331e1612; width:min(100%,440px); margin:auto }
+.st-crop img { position:absolute; max-width:none }
+.st-action { margin:18px 0 0; font-size:14px }
+.st-gallery button>.st-web-thumb { display:grid; align-items:center }
+.st-tools { z-index:2 }
+@media(max-width:760px){
+ .st-inspect { grid-template-columns:1fr }
+ .st-sync,.st-kit { padding:18px 12px }
+ .st-devices .st-phone { border-width:4px }
+ .st-devices .st-laptop { border-width:4px; width:90% }
+ .st-caption { font-size:14px }
+}
+.st button:is(.st-phone,.st-laptop) { padding:0; display:block; cursor:zoom-in }
+.st button.st-laptop { width:100% }
+.st-phone>img { display:block; height:100%; object-fit:cover; object-position:top }
+.st-phone>.st-img-order { object-position:center 78% }
+.st :is(.st-img-venue,.st-img-photos,.st-img-reviews) { background:white }
+.st .st-stage { padding-top:22px }
+.st-stage .xp-options { margin-bottom:22px }
+.st .st-stage .xp-options button { padding:10px 12px; font-size:13px }
+.st .st-stage .xp-options button[aria-pressed=true] { background:var(--wine); color:white; box-shadow:inset 0 0 0 1px #ffffff55 }
+.st-sheet { overflow:hidden; background:#fff }
+.st-sheet img { width:104%; max-width:none; display:block; margin:-2.7% -2% 0 }
+.st-phone>.st-sheet { background:linear-gradient(#0008,#0008),url('/art/seetoo/arrival.webp') top/cover; padding-top:15% }
+.st-phone>.st-sheet img { border-radius:6% 6% 0 0 / 2% 2% 0 0 }
+.st .st-phone .st-sheet img { width:104% }
+.st .st-full-phone img,.st .st-full-web img { height:auto; display:block }
+.st .st-full-phone .st-sheet img { width:104% }
+.st-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(18%,210px),1fr)); gap:24px 14px; margin-top:24px }
+.st-gallery button>.st-mobile-thumb { padding:10% 10% 0; aspect-ratio:.69 }
+.st-gallery button>div>img:is(.st-img-reviews,.st-img-photos,.st-img-order) { object-fit:cover; object-position:center 72%; height:100% }
+.st-gallery button>div>img.st-img-photos { object-position:center 85% }
+.st .st-gallery button>.st-web-thumb img { width:100% }
+.st section:has(.st-gallery)>.xp-options { margin-top:26px; justify-content:flex-start }
+.st section:has(.st-gallery)>.xp-options button[aria-pressed=false] { background:var(--surface); color:var(--text); border:1px solid var(--line) }
+@media(max-width:760px){
+ .st-gallery { grid-template-columns:repeat(2,minmax(0,1fr)) }
+ .st-gallery>div:has(.st-web-thumb) { grid-column:1/-1 }
+ .st .st-stage .xp-options button { padding:10px 8px; font-size:12px }
+ .st .st-stage { padding-inline:6px }
+ .st button.st-laptop { width:90% }
+}
+/* Each venue tab shares the same cover. Start at its own content. */
+.st-phone>:is(.st-img-reviews,.st-img-photos) { object-position:center 73% }
+.st-stage .st-enlarge { display:block; margin:0; border:0; background:none; color:inherit; font-size:14px; padding:6px; cursor:zoom-in }
+.st-stage .st-enlarge:hover { text-decoration:underline }
+.st-sources,.st-links { display:flex; flex-wrap:wrap; align-items:center; gap:4px 20px; margin-top:16px }
+.st-source { display:inline-flex; align-items:center; gap:5px; font-size:14px; font-weight:650; padding:10px 0; white-space:nowrap; color:inherit }
+.st-source svg { color:var(--accent) }
+.st-source:hover,.st-source:focus-visible,.st-gallery .st-links button:hover { text-decoration:underline; text-underline-offset:4px }
+.st-columns .st-source,.st-devices .st-source { margin-top:12px }
+.st-stage .st-links { justify-content:center }
+.st-stage .st-source svg,.st .xp-outcome .st-source svg { color:inherit }
+.st-kit .st-action { margin:0 }
+.st-gallery>div>button { width:100%; cursor:zoom-in }
+.st-gallery .st-links { margin:2px 0 0; gap:0 12px }
+.st-gallery .st-links button { font-size:13px; color:var(--muted); padding:10px 0 }
+.st-gallery .st-source { font-size:13px; gap:3px }
+.st .st-sources .st-source { font-size:clamp(14px,1.3vw,17px) }

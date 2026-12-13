@@ -436,55 +436,6 @@ img { display: block; max-width: 100%; }
   .seetoo-parts > section { grid-template-columns: 1fr; }
   .seetoo-parts > section > img { min-height: 0; aspect-ratio: 1.65; }
 }
-.magnit-food-cover::after { background: linear-gradient(90deg, #450f0bc4, #450f0b00 85%); }
-.magnit-food-cover span { font-size: clamp(42px, 7vw, 88px); }
-.magnit-service-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0; list-style: none; }
-.magnit-service-flow li { border: 1px solid var(--line); background: var(--surface); padding: 20px 14px; border-radius: 14px; font-size: 14px; line-height: 1.5; }
-.magnit-service-flow li:nth-child(2) { border-color: var(--accent); }
-.magnit-case-parts { margin-top: 30px; }
-.magnit-case-parts > section { grid-template-columns: 1fr; }
-.magnit-case-parts > section > img { min-height: 0; aspect-ratio: 1.8; }
-.magnit-case-parts h3 { font-size: 24px; letter-spacing: -.03em; margin-top: 12px; }
-@media (max-width: 520px) { .magnit-service-flow { grid-template-columns: 1fr; } }
-
-/* Magnit food case: readable introduction, service flow and original Figma screens. */
-.magnit-food-case .x5-heading { max-width: 100%; }
-.magnit-food-case .x5-lead { max-width: 70ch; }
-.magnit-food-case .x5-facts strong { white-space: normal; font-size: clamp(28px, 3.8vw, 48px); }
-.magnit-food-case .x5-facts strong small { font-size: .5em; letter-spacing: -.025em; font-weight: 500; }
-.magnit-service-diagram { background: var(--surface); padding: 24px; border: 1px solid var(--line); border-radius: 24px; }
-.magnit-diagram-label { font-weight: 600; margin-bottom: 20px; }
-.magnit-service-flow { gap: 26px; }
-.magnit-service-flow li { position: relative; background: var(--bg); display: grid; align-content: start; gap: 8px; padding: 16px; }
-.magnit-service-flow li:not(:last-child)::after { content: '→'; position: absolute; right: -24px; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 22px; }
-.magnit-service-flow strong { font-size: 16px; }
-.magnit-service-flow p, .magnit-operations p { color: var(--muted); line-height: 1.5; font-size: 14px; }
-.magnit-flow-number { color: var(--accent); font-size: 12px; }
-.magnit-operations { margin-top: 20px; padding: 18px; border: 1px solid var(--accent); border-radius: 14px; }
-.magnit-operations strong { display: block; margin-bottom: 8px; font-size: 15px; }
-.magnit-service-diagram figcaption { margin-top: 16px; }
-.magnit-designs { margin-top: 36px; }
-.magnit-designs h3 { font-size: 24px; letter-spacing: -.03em; margin-bottom: 20px; }
-.magnit-mobile-screens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 24px; background: var(--surface); border-radius: 24px; }
-.magnit-mobile-screens figure { margin: 0; min-width: 0; }
-.magnit-mobile-screens a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: white; }
-.magnit-mobile-screens img { width: 100%; height: auto; display: block; }
-.magnit-designs figcaption { font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 12px; }
-.magnit-admin-screen { margin: 24px 0 0; }
-.magnit-admin-screen a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; }
-.magnit-admin-screen img { display: block; width: 100%; height: auto; }
-@media (max-width: 620px) {
-  .magnit-service-flow { grid-template-columns: 1fr; gap: 28px; }
-  .magnit-service-flow li:not(:last-child)::after { content: '↓'; right: 50%; top: auto; bottom: -27px; transform: translateX(50%); }
-  .magnit-service-diagram { padding: 18px; }
-  .magnit-mobile-screens { gap: 12px; padding: 16px; grid-template-columns: repeat(3, 180px); overflow-x: auto; scroll-snap-type: x proximity; }
-  .magnit-mobile-screens figure { scroll-snap-align: start; }
-  .magnit-food-case .x5-facts { grid-template-columns: 1fr; gap: 16px; }
-  .magnit-food-case .x5-facts > div { padding: 0 0 16px; border-left: 0; }
-  .magnit-food-case .x5-facts > div + div { border-top: 1px solid var(--line); padding-top: 16px; }
-  .magnit-food-case .x5-facts span { max-width: none; font-size: 14px; }
-}
-.magnit-food-case .x5-body, .magnit-designs, .magnit-mobile-screens { min-width: 0; }
 
 .case-coming-soon { margin-top: 28px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-block); background: var(--surface); }
 .case-coming-soon h2 { font-size: clamp(24px, 3vw, 32px); line-height: 1.2; letter-spacing: -.03em; }
@@ -581,73 +532,6 @@ img { display: block; max-width: 100%; }
   .seetoo-phone-screen { border-radius: 18px; }
   .seetoo-mobile-screens figcaption a { font-size: 12px; }
 }
-
-.magnit-parcels-case .x5-heading { max-width: 100%; }
-.magnit-parcels-case .x5-lead { max-width: 70ch; }
-.magnit-parcels-case .x5-body { min-width: 0; }
-.magnit-parcels-case .x5-facts strong { white-space: normal; }
-.magnit-parcels-case .x5-facts strong small { font-size: .48em; letter-spacing: -.025em; font-weight: 500; }
-.magnit-parcels-cover::after { background: linear-gradient(90deg, #450f0bc4, #450f0b00 85%); }
-.magnit-parcels-cover span { font-size: clamp(42px, 7vw, 88px); }
-.parcel-flow, .parcel-statuses { background: var(--surface); padding: clamp(18px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--radius-block); }
-.parcel-flow h3, .parcel-statuses h3 { font-size: 20px; letter-spacing: -.03em; }
-.parcel-flow ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; list-style: none; padding: 0; margin: 24px 0; }
-.parcel-flow li { display: grid; gap: 12px; position: relative; font-size: 14px; line-height: 1.4; }
-.parcel-flow li span { color: var(--accent); font-size: 12px; }
-.parcel-flow li:not(:last-child)::after { content: '→'; position: absolute; right: -15px; color: var(--accent); }
-.parcel-statuses > div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
-.parcel-statuses > div span { border: 1px solid var(--line); background: var(--background); border-radius: 12px; padding: 10px 12px; font-size: 13px; }
-.parcel-statuses > p { font-size: 14px; color: var(--muted); line-height: 1.6; margin: 20px 0; }
-@media (max-width: 620px) {
-  .parcel-flow ol { grid-template-columns: 1fr; gap: 24px; }
-  .parcel-flow li { grid-template-columns: 24px 1fr; }
-  .parcel-flow li:not(:last-child)::after { content: '↓'; right: auto; top: 20px; left: 3px; }
-  .magnit-parcels-case .x5-facts { grid-template-columns: 1fr; gap: 16px; }
-  .magnit-parcels-case .x5-facts > div { padding: 0 0 16px; border-left: 0; }
-  .magnit-parcels-case .x5-facts > div + div { border-top: 1px solid var(--line); padding-top: 16px; }
-  .magnit-parcels-case .x5-facts span { max-width: none; font-size: 14px; }
-}
-
-.parcel-journey { padding: clamp(18px, 3vw, 28px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-block); }
-.parcel-journey header { display: flex; justify-content: space-between; gap: 16px; }
-.parcel-journey h3 { margin-top: 8px; font-size: 26px; letter-spacing: -.035em; line-height: 1.2; }
-.parcel-journey-count { color: var(--muted); font-size: 12px; white-space: nowrap; }
-.parcel-route-map { position: relative; height: 230px; margin: 24px 0; overflow: hidden; border-radius: 18px; background: #f0ece4; background-image: linear-gradient(90deg, transparent 47%, #fff9 47%, #fff9 53%, transparent 53%), linear-gradient(0deg, transparent 46%, #fff9 46%, #fff9 54%, transparent 54%); background-size: 130px 95px; }
-.parcel-route-map > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.parcel-route-underlay { stroke: #fff; stroke-width: 13; fill: none; }
-.parcel-route-line { stroke: #ff385c; stroke-width: 4; stroke-dasharray: 6 7; stroke-linecap: round; fill: none; }
-.parcel-map-block { position: absolute; border-radius: 14px; background: #d3ddc6; }
-.parcel-map-block--one { width: 25%; height: 55px; top: 16px; left: 18px; }
-.parcel-map-block--two { width: 22%; height: 56px; bottom: 14px; right: 24px; }
-.parcel-map-block--three { width: 14%; height: 50px; left: 46%; top: 10px; background: #e2d9ca; }
-.parcel-map-place { position: absolute; color: #5e5145; font-size: 11px; font-weight: 600; }
-.parcel-map-place--from { left: 5%; top: 83%; }
-.parcel-map-place--to { right: 4%; top: 9%; }
-.parcel-map-package { width: 46px; height: 46px; border-radius: 14px; background: #fff; border: 1px solid #e1d7c8; box-shadow: 0 5px 12px #50391e22; padding: 6px; position: absolute; transform: translate(-50%, -50%); transition: left .65s ease, top .65s ease; }
-.parcel-map-package svg { width: 100%; height: 100%; }
-.parcel-map-status { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); padding: 7px 12px; border-radius: 100px; background: #fff; color: #332b24; font-size: 11px; white-space: nowrap; }
-.parcel-journey-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.parcel-journey-steps button { display: grid; gap: 8px; padding: 12px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--background); color: var(--text); text-align: left; font-size: 12px; cursor: pointer; }
-.parcel-journey-steps button span { font-size: 10px; color: var(--muted); }
-.parcel-journey-steps button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
-.parcel-journey-steps button[aria-pressed="true"] span { color: #fff; }
-.parcel-journey button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-.parcel-journey-detail { margin-top: 18px; padding: 20px; background: var(--background); border-radius: 14px; }
-.parcel-journey-detail h4 { font-size: 20px; letter-spacing: -.03em; line-height: 1.3; }
-.parcel-journey-detail p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-top: 10px; }
-.parcel-journey figcaption { margin-top: 12px; }
-/* Figma exports include a 10px shadow on each side and 13px below the 393×852 frame.
-   Clip those export effects inside the device without altering the interface. */
-.parcel-screen-section .seetoo-phone-screen { aspect-ratio: 393 / 852; overflow: hidden; }
-.parcel-screen-section .seetoo-phone-screen img { width: calc(100% * 413 / 393); max-width: none; margin-left: calc(-100% * 10 / 393); }
-@media (max-width: 520px) {
-  .parcel-journey h3 { font-size: 23px; }
-  .parcel-route-map { height: 210px; }
-  .parcel-journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .parcel-journey-steps button { display: flex; align-items: center; gap: 8px; }
-  .parcel-journey-detail { padding: 16px; }
-}
-@media (prefers-reduced-motion: reduce) { .parcel-map-package { transition: none; } }
 
 /* Reveal each block once, as it enters the viewport. No layout shifts or blur. */
 .scroll-reveal { opacity: 1; transform: translateY(0); transition: opacity .55s ease var(--reveal-delay, 0ms), transform .65s cubic-bezier(.22, 1, .36, 1) var(--reveal-delay, 0ms); }

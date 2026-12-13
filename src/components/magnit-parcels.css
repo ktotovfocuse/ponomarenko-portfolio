@@ -1,0 +1,83 @@
+.mp { --accent:#df3025; --green:#b72920; --pad:clamp(20px,4vw,60px) }
+.mp button { padding:0; border:none; background:none; font-weight:600 }
+.mp .xp-nav button { white-space:nowrap; padding:18px 0 }
+.mp-source { display:inline-flex; gap:5px; align-items:center; margin-top:22px; font-size:15px; font-weight:600 }
+.mp-source:hover { text-decoration:underline; text-underline-offset:4px }
+.mp-cover { position:relative; aspect-ratio:2; overflow:hidden; border-radius:var(--radius-block); background:#e9dfcf }
+.mp-cover:before { content:""; position:absolute; inset:0; background:linear-gradient(107deg,#f3e7d2 5%,#eadfcfdf 37%,#eddbc641 65%,transparent),url('../assets/projects/magnit-parcels.webp') center 53%/cover; filter:saturate(.6) }
+.mp-phone { display:block; aspect-ratio:393/852; overflow:hidden; background:white }
+.mp-phone img,.mp-sheet img { width:105.09%; max-width:none; margin-left:-2.545% }
+.mp-cover .mp-phone { position:absolute; top:8%; width:19%; left:9%; transform:rotate(-8deg); box-shadow:0 12px 30px #33170340; border-radius:13% / 6%; outline:clamp(2px,.4vw,6px) solid #242220 }
+.mp-cover .mp-phone+span { left:30%; top:13%; transform:rotate(5deg) }
+.mp .xp-stats { grid-template-columns:repeat(3,1fr) }
+.mp-route,.mp-rates,.mp-sheet,.mp-cases,.mp-gallery { margin-top:32px; border-radius:var(--radius-block); background:var(--surface) }
+.mp-route { overflow:hidden }
+.mp-map { position:relative; background:#eeeae1 }
+.mp-map svg { width:100%; display:block }
+.mp-map span { position:absolute; left:16.67%; top:85%; transform:translateX(-50%); padding:6px 12px; border-radius:18px; color:#242424; background:white; font-size:clamp(11px,1.3vw,16px); font-weight:600 }
+.mp-map span+span { left:83.33%; top:auto; bottom:82% }
+.mp-line { transition:stroke-dashoffset 1.4s }
+.mp-marker { offset-rotate:0deg; transition:offset-distance 1.4s }
+.mp-track,.mp-status,.mp-options,.mp dialog>div { display:flex; align-items:center; gap:8px }
+.mp-track { padding:24px var(--pad) 0; flex-wrap:wrap }
+.mp-track button { padding:12px 16px; border-radius:24px; background:var(--background); font-size:14px }
+.mp-status { padding:28px var(--pad); justify-content:space-between; gap:24px; min-height:200px }
+.mp-status p,.mp-sheet p,.mp-cases p { font-size:17px; margin-top:12px }
+.mp .mp-action { padding:14px 20px; color:var(--background); background:var(--text); border-radius:30px; white-space:nowrap }
+.mp-rates,.mp-sheet,.mp-cases,.mp-gallery { padding:var(--pad); display:grid; align-items:center; grid-template-columns:1fr 1fr; gap:var(--pad) }
+.mp-rates { background:#312a25; color:white; grid-template-columns:1.35fr 1fr }
+.mp-rates small { color:#eee0d5 }
+.mp-options button { flex:1; background:#534940; padding:18px 6px; border-radius:14px; font-size:15px }
+.mp-options button:disabled { opacity:.62; cursor:default }
+.mp .mp-options button[aria-pressed=true] { color:#2b231e; background:#ffdfaa }
+.mp-options span { display:block; margin-top:5px; font-weight:450 }
+.mp-rates strong { display:block; font-size:clamp(42px,6vw,84px); letter-spacing:-.06em; margin-bottom:8px }
+.mp-sheet { align-items:start; background:#efe8de; color:#26201d }
+.mp-sheet p,.mp-sheet small { color:#63564a }
+.mp-sheet button { width:min(100%,360px); justify-self:center; font-size:15px }
+.mp-sheet button span { display:block; height:auto; aspect-ratio:393/435; overflow:hidden; border-radius:20px; box-shadow:0 12px 24px #32180b20; margin-top:20px; transition:aspect-ratio .42s }
+.mp-sheet button[aria-expanded=true] span { aspect-ratio:393/852 }
+.mp-sheet>div { margin-top:10% }
+.mp-cases { background:none; padding:0; grid-template-columns:2fr 3fr }
+.mp-cases button { width:100%; display:flex; justify-content:space-between; padding:17px 8px; border-top:1px solid var(--line); text-align:left }
+.mp .mp-cases button[aria-pressed=true] { color:var(--text); background:transparent; border-color:var(--accent) }
+.mp-cases button[aria-pressed=true] span { color:var(--accent); transform:rotate(45deg) }
+.mp-cases button[aria-pressed=false] { color:var(--muted) }
+.mp-cases>div+div { background:var(--surface); padding:var(--pad); border-radius:24px; align-self:stretch; display:grid; align-content:center }
+.mp-gallery { text-align:center; background:none; padding:0; gap:20px }
+.mp-gallery button { width:100%; font-size:18px; cursor:zoom-in }
+.mp-gallery .mp-phone { width:100%; aspect-ratio:1.13; background:#e4e6df; padding:7% 18% 0; border-radius:20px; margin-bottom:18px }
+.mp-gallery>div+div .mp-phone { background:#efe6db }
+.mp-gallery img { border-radius:6% / 3%; transition:transform .35s }
+.mp-gallery button:hover img { transform:translateY(-3%) }
+.mp-gallery .mp-source { margin-top:10px }
+.mp dialog { width:min(393px,94vw); max-height:94dvh }
+.mp dialog>div { position:sticky; top:0; background:var(--surface); justify-content:space-between; padding:10px 16px }
+.mp dialog .mp-source { margin:0 }
+.mp dialog button { padding:6px; font-size:18px }
+.mp dialog button:last-child { font-size:26px }
+.mp .xp-outcome { background:#302822 }
+.mp .x5-contact { margin-top:32px }
+.mp .x5-contact h2 { font-size:clamp(26px,3vw,40px); margin:0 }
+@media(max-width:760px) {
+ .mp .xp-stats { gap:10px; font-size:13px }
+ .mp .xp-stats strong { font-size:clamp(20px,5vw,36px) }
+ .mp-cover { aspect-ratio:1.5 }
+ .mp-cover .mp-phone { width:25%; left:6% }
+ .mp-cover .mp-phone+span { left:32% }
+ .mp-map { padding:12px 0 }
+ .mp-map span { font-size:10px; padding:4px 6px; top:82% }
+ .mp-map span+span { bottom:79%; top:auto }
+ .mp-track { gap:6px; padding:16px 14px 0 }
+ .mp-track button { padding:11px 12px; font-size:13px }
+ .mp-status { flex-direction:column; align-items:start; padding:22px var(--pad) }
+ .mp-rates,.mp-sheet,.mp-cases { grid-template-columns:1fr }
+ .mp-options button { font-size:13px; padding:14px 2px }
+ .mp-sheet>div { margin:0 }
+ .mp-gallery { gap:12px }
+ .mp-gallery button,.mp-gallery .mp-source { font-size:13px }
+ .mp-gallery .mp-phone { aspect-ratio:.66; padding:8% 7% 0; border-radius:12px }
+}
+@media(prefers-reduced-motion:reduce) {
+ .mp-marker,.mp-line,.mp-sheet button span,.mp-gallery img { transition:none }
+}

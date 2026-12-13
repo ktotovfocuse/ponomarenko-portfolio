@@ -1,117 +1,177 @@
-import { useState } from 'react'
-import { contacts, figma, type Language, type Project } from '../content'
-import { localize, copy } from '../i18n'
+import { useRef, useState } from 'react'
+import { figma, type Language } from '../content'
+import { Chapters, Choices } from './CaseControls'
 import { Icon } from './Icon'
-import guestCover from '../assets/projects/seetoo-booking.webp'
-import adminCover from '../assets/projects/seetoo-admin.webp'
+import next from '../assets/projects/magnit-restaurants.webp'
+import './case-layout.css'
+import './seetoo-case.css'
 
-// Scope is based on the existing project description and the guest/admin Figma pages.
-// The user confirmed the app reached stores in eight months.
-export function SeeTooCase({ project, language }: { project: Project; language: Language }) {
-  const t = (ru: string, en: string) => language === 'ru' ? ru : en
-  const sections = [
-    ['context', t('О проекте', 'About the project')], ['task', t('Задача', 'Challenge')],
-    ['work', t('Моя работа', 'My contribution')], ['decisions', t('Ключевые решения', 'Key decisions')],
-    ['result', t('Результат', 'Outcome')], ['takeaway', t('Вывод', 'Takeaway')],
-  ]
-  const parts = [
-    { title: t('Для гостей', 'For guests'), platform: 'B2C · Mobile', image: guestCover, node: '6708:1438',
-      description: t('Выбор ресторана, бронирование без звонка, заказ блюд и онлайн-оплата без официанта. Весь визит — через приложение.', 'Restaurant discovery, booking without a call, meal ordering and online payment without a waiter. The entire visit is handled through the app.'),
-      link: t('Смотреть приложение в Figma', 'View the app in Figma') },
-    { title: t('Для ресторанов', 'For restaurants'), platform: 'B2B · Web', image: adminCover, node: '6710:74109',
-      description: t('Просмотр заведений, редактирование информации о ресторане, работа с меню и заказами. Инструменты команды ресторана связаны с тем, что гость видит в приложении.', 'Venue listings, restaurant information editing, menu management and orders. Restaurant tools connect to what guests see in the app.'),
-      link: t('Смотреть веб-панель в Figma', 'View the web panel in Figma') },
-  ]
-  const work = [
-    [t('Сценарий гостя', 'Guest journey'), t('Спроектировал путь от поиска заведения до завершённого заказа: выбор ресторана, оформление брони, меню, корзина и оплата.', 'Designed the journey from restaurant discovery to a completed order: venue selection, booking, menu, cart and payment.')],
-    [t('Состояния бронирования и заказа', 'Booking and order states'), t('Проработал ожидание подтверждения, действующую бронь, посещение ресторана и завершённый визит. Связал эти состояния с заказом блюд.', 'Designed pending confirmation, an active booking, the restaurant visit and a completed visit, connecting these states to food ordering.')],
-    [t('Панель ресторана', 'Restaurant panel'), t('Спроектировал веб-интерфейс для управления заведениями, редактирования меню и просмотра заказов.', 'Designed a web interface for venue management, menu editing and order review.')],
-    [t('Визуальный язык и компоненты', 'Visual language and components'), t('Разработал визуальный стиль и общую дизайн-систему для Web и Mobile. Объединил интерфейсы через компоненты и повторяющиеся паттерны.', 'Created a visual style and shared shared design system for two platforms — web and mobile, connecting the interfaces through components and recurring patterns.')],
-  ]
-  const decisions = [
-    [t('Один визит — связанный сценарий', 'One visit, a connected journey'),
-      t('Поиск ресторана, бронь, заказ и оплата — части одного посещения. Между ними важно сохранять контекст.', 'Discovery, booking, ordering and payment are parts of one visit. Context needs to carry across these steps.'),
-      t('Объединил бронирование и заказ на одном экране и проработал его состояния: от ожидания подтверждения до завершённого визита.', 'Brought booking and ordering together on one screen and designed its states from pending confirmation to a completed visit.'),
-      t('У гостя есть единая точка для продолжения сценария и просмотра состояния брони и заказа.', 'Guests have one place to continue their journey and check booking and order status.')],
-    [t('Два интерфейса вокруг одного ресторана', 'Two interfaces around one restaurant'),
-      t('Гость выбирает заведение и блюда, а команда ресторана управляет информацией, меню и заказами.', 'Guests choose venues and meals while restaurant teams manage information, menus and orders.'),
-      t('Спроектировал клиентское приложение и административную панель как части общей платформы с едиными сущностями: ресторан, меню и заказ.', 'Designed the guest app and admin panel as parts of one platform, sharing the restaurant, menu and order concepts.'),
-      t('В дизайне показаны обе стороны сервиса: пользовательский путь и инструменты для его поддержки.', 'The design covers both sides of the service: the guest journey and the tools supporting it.')],
-    [t('Общая система для Web и Mobile', 'A shared system for web and mobile'),
-      t('Мобильному приложению и веб-панели нужны разные компоновки, но согласованный визуальный язык.', 'The mobile app and web panel need different layouts and a consistent visual language.'),
-      t('Разработал общий стиль и дизайн-систему, сохранив компоновки под задачи каждой аудитории и платформы.', 'Created a shared style and design system while tailoring layouts to each audience and platform.'),
-      t('Оба интерфейса опираются на общую основу для дальнейшего развития продукта.', 'Both interfaces share a foundation for further product development.')],
-  ]
-  return <article className="x5-case seetoo-case">
-    <a className="case-back" href="#projects"><Icon name="back" />{copy[language].back}</a>
-    <header className="x5-heading">
-      <p className="x5-eyebrow">SeeToo · {t('Продуктовый дизайн', 'Product design')}</p>
-      <h1>{t('Ресторан и гость.\nОдна платформа.', 'Restaurant and guest.\nOne platform.')}</h1>
-      <p className="x5-lead">{localize(project.description, language)}</p>
-      <div className="x5-tags"><span>Product designer</span><span>B2B / B2C</span><span>Web / Mobile</span></div>
-    </header>
-    <figure className="x5-cover seetoo-cover"><img src={guestCover} alt={t('Ресторанный стол — обложка кейса SeeToo', 'Restaurant table — SeeToo case cover')} fetchPriority="high" /><div><span>SeeToo</span><p>{t('От выбора ресторана до оплаты счёта.', 'From restaurant discovery to bill payment.')}</p></div></figure>
-    <div className="x5-facts">
-      <div><strong>2</strong><span>{t('платформы с нуля: Mobile для гостей и Web для ресторанов', 'platforms from scratch: mobile for guests and web for restaurants')}</span></div>
-      <div><strong>1</strong><span>{t('общая дизайн-система для двух платформ — Web и Mobile', 'shared design system for two platforms — web and mobile')}</span></div>
-      <div><strong>8 <small>{t('месяцев', 'months')}</small></strong><span>{t('от старта до выхода приложения в сторы', 'from kickoff to the app reaching stores')}</span></div>
-    </div>
-    <div className="x5-story">
-      <nav className="x5-toc" aria-label={t('Содержание кейса', 'Case contents')}><p>{t('В этом кейсе', 'In this case')}</p>{sections.map(([id, label], i) => <button type="button" key={id} onClick={() => document.getElementById(`seetoo-${id}`)?.scrollIntoView({ behavior: 'smooth' })}><span>0{i + 1}</span>{label}</button>)}</nav>
-      <div className="x5-body">
-        <section id="seetoo-context"><p className="x5-eyebrow">01 / {t('О проекте', 'About the project')}</p>
-          <h2>{t('Приложение для бронирования ресторанов', 'An app for restaurant booking')}</h2>
-          <p>{t('SeeToo — приложение для поиска заведений и бронирования столиков. Гость выбирает ресторан, оформляет бронь без звонка, приходит в заведение, заказывает блюда и оплачивает счёт онлайн без ожидания официанта. Все действия — в приложении. На другой стороне — веб-панель, где администратор подтверждает бронирования, управляет заведениями, меню и заказами.', 'SeeToo is an app for discovering restaurants and booking tables. Guests book without calling, visit the venue, order meals and pay online without waiting for a waiter. Every action happens in the app. A web panel lets restaurant administrators approve bookings and manage venues, menus and orders.')}</p>
-          <dl className="x5-meta"><div><dt>{t('Моя роль', 'My role')}</dt><dd>Product designer · UX/UI</dd></div><div><dt>{t('Аудитории', 'Audiences')}</dt><dd>{t('B2C — гости; B2B — команды ресторанов', 'B2C — guests; B2B — restaurant teams')}</dd></div><div><dt>{t('Платформы', 'Platforms')}</dt><dd>Mobile · Web</dd></div><div><dt>{t('Объём дизайна', 'Design scope')}</dt><dd>{t('С нуля спроектировал две платформы: приложение для гостей и веб-панель для ресторанов. Создал общий визуальный стиль и дизайн-систему.', 'Designed two platforms from scratch: a guest app and a restaurant web panel, with a shared visual style and design system.')}</dd></div></dl>
-          <SeeTooJourney language={language} />
-          <div className="seetoo-screen-section"><h3>{t('Приложение для гостей', 'The guest app')}</h3>
-            <div className="seetoo-mobile-screens">{[
-              ['booking', '6710:7371', t('Оформление бронирования', 'Booking details')],
-              ['order', '6710:7332', t('Заказ во время визита', 'Order during the visit')],
-            ].map(([image, node, title]) => <figure key={node}><div className="seetoo-phone"><div className="seetoo-phone-screen" tabIndex={0} role="region" aria-label={title + t(' — прокрутить макет', ' — scroll the design')}><img src={`${import.meta.env.BASE_URL}art/seetoo-${image}.png`} alt={title} loading="lazy" /></div></div><figcaption><a href={figma(node)} target="_blank" rel="noreferrer">{title}<Icon name="external" size={14} /></a></figcaption></figure>)}</div>
-            <p className="seetoo-screen-hint">{t('Макеты можно прокручивать внутри телефонов.', 'Scroll inside the phones to explore the designs.')}</p>
-          </div>
-        </section>
-        <section id="seetoo-task"><p className="x5-eyebrow">02 / {t('Задача', 'Challenge')}</p><h2>{t('Связать удобство гостя с работой ресторана', 'Connect guest convenience with restaurant operations')}</h2>
-          <p>{t('Нужно было с нуля спроектировать две платформы. Для гостя — приложение с полным путём: выбрать ресторан, забронировать столик без звонка, прийти в заведение, заказать еду и оплатить счёт онлайн. Бронирование, заказ и оплата должны проходить в приложении без обращения к персоналу.', 'The task was to design two platforms from scratch. For guests, an app covering restaurant selection, booking without a call, the visit, food ordering and online payment. Booking, ordering and payment needed to happen in the app without contacting staff.')}</p>
-          <p>{t('Для ресторана — B2B-веб-панель, где администратор управляет заведениями и меню, одобряет бронирования и работает с заказами. Важно было связать действия гостя и администратора: чтобы подтверждение брони и изменения заказа отражались в приложении. Обе платформы объединил общей дизайн-системой.', 'For restaurants, a B2B web panel where administrators manage venues and menus, approve bookings and handle orders. Guest and admin actions needed to connect, so booking confirmations and order changes were reflected in the app. A shared design system connected both platforms.')}</p>
-        </section>
-        <section id="seetoo-work"><p className="x5-eyebrow">03 / {t('Моя работа', 'My contribution')}</p><h2>{t('От пользовательского пути до системы интерфейсов', 'From the guest journey to a system of interfaces')}</h2><div className="x5-responsibilities">{work.map(([title, body]) => <div key={title}><h3>{title}</h3><p>{body}</p></div>)}</div><div className="x5-stack"><span>Figma</span><span>UX/UI</span><span>User Flow</span><span>B2B / B2C</span><span>{t('Дизайн-система', 'Design system')}</span></div></section>
-        <section id="seetoo-decisions"><p className="x5-eyebrow">04 / {t('Ключевые решения', 'Key decisions')}</p><h2>{t('Сохранить контекст между бронью, заказом и оплатой', 'Keep context across booking, ordering and payment')}</h2><div className="x5-decisions">{decisions.map(([title, challenge, solution, outcome], i) => <article key={title}><span className="x5-decision-number">0{i + 1}</span><h3>{title}</h3><dl><div><dt>{t('Задача', 'Challenge')}</dt><dd>{challenge}</dd></div><div><dt>{t('Решение', 'Solution')}</dt><dd>{solution}</dd></div><div><dt>{t('Что это дало', 'Contribution')}</dt><dd>{outcome}</dd></div></dl></article>)}</div>
-          <div className="seetoo-parts seetoo-case-parts">{parts.map(part => <section key={part.node}><img src={part.image} alt="" loading="lazy" /><div className="seetoo-part-copy"><p className="x5-eyebrow">{part.platform}</p><h3>{part.title}</h3><p>{part.description}</p><a className="button x5-figma" href={figma(part.node)} target="_blank" rel="noreferrer">{part.link}<Icon name="external" /></a></div></section>)}</div>
-        </section>
-        <div className="seetoo-screen-section seetoo-admin-screens"><h3>{t('Рабочее место команды ресторана', 'The restaurant team’s workspace')}</h3>
-          {[
-            ['admin-menu', '6710:127084', t('B2B · Управление меню', 'B2B · Managing the menu')],
-          ].map(([image, node, title]) => <figure key={node}><div className="seetoo-computer"><div className="seetoo-computer-display"><span className="seetoo-computer-camera" aria-hidden="true" /><a href={figma(node)} target="_blank" rel="noreferrer" aria-label={t('Открыть в Figma: ', 'Open in Figma: ') + title}><img src={`${import.meta.env.BASE_URL}art/seetoo-${image}.png`} alt={title} loading="lazy" /></a><div className="seetoo-computer-chin" aria-hidden="true" /></div><div className="seetoo-computer-stand" aria-hidden="true" /></div><figcaption>{title}</figcaption></figure>)}
-        </div>
-        <section id="seetoo-result"><p className="x5-eyebrow">05 / {t('Результат', 'Outcome')}</p><h2>{t('От идеи до выхода в сторы — за 8 месяцев', 'From idea to app stores in eight months')}</h2><p>{t('За восемь месяцев вместе с командой вывели приложение в сторы. С нуля спроектировал две платформы: мобильное приложение для гостей и веб-панель для ресторанов. Связал бронирование, визит, заказ еды и онлайн-оплату в один сценарий, а управление заведением — с действиями гостя.', 'Together with the team, brought the app to stores in eight months. Designed two platforms from scratch: a guest mobile app and a restaurant web panel. Connected booking, the visit, food ordering and online payment into one journey, linking restaurant management with guest actions.')}</p><ul className="x5-results"><li>{t('В приложении связаны поиск, карта, бронирование, меню, корзина и оплата.', 'The app connects discovery, map, booking, menu, cart and payment.')}</li><li>{t('В веб-панели проработаны управление заведениями, редактирование меню и работа с заказами.', 'The web panel covers venue management, menu editing and orders.')}</li><li>{t('Общий визуальный стиль и дизайн-система объединяют Web и Mobile.', 'A shared visual style and design system connect web and mobile.')}</li></ul><a className="button x5-figma" href={figma(project.node)} target="_blank" rel="noreferrer">{t('Смотреть макеты в Figma', 'View designs in Figma')}<Icon name="external" /></a></section>
-        <section id="seetoo-takeaway"><p className="x5-eyebrow">06 / {t('Вывод', 'Takeaway')}</p><h2>{t('Хороший сервис учитывает обе стороны', 'A good service considers both sides')}</h2><p>{t('Удобство гостя зависит от того, насколько понятно устроена работа ресторана. Поэтому клиентское приложение и панель управления проектировал вместе: через общие сущности, связанные состояния и единый язык интерфейсов.', 'The guest experience depends on clear restaurant operations. I therefore designed the guest app and management panel together, using shared concepts, connected states and a consistent interface language.')}</p></section>
-      </div>
-    </div>
-    <aside className="x5-contact"><div><p>{t('Есть похожая задача?', 'Working on something similar?')}</p><h2>{t('Обсудим ваш продукт', 'Let’s discuss your product')}</h2></div><a className="button" href={`https://t.me/${contacts.telegram}`} target="_blank" rel="noreferrer">{t('Написать мне', 'Message me')}<Icon name="external" /></a></aside>
-    <a className="x5-next" href="#/projects/magnit-restaurants"><span>{t('Следующий проект', 'Next project')}</span><strong>{t('Магнит · Доставка готовых блюд', 'Magnit · Prepared meal delivery')}</strong><Icon name="external" size={28} /></a>
-  </article>
-}
+const isWeb = (id:string) => id.startsWith('admin-')
+const art = (id:string) => import.meta.env.BASE_URL + (isWeb(id) ? `art/seetoo-${id}.png` : `art/seetoo/${id}.webp`)
 
-function SeeTooJourney({ language }: { language: Language }) {
-  const t = (ru: string, en: string) => language === 'ru' ? ru : en
-  const [active, setActive] = useState(0)
+export function SeeTooCase({language}:{language:Language}) {
+  const t = (ru:string,en:string) => language==='ru' ? ru : en
+  const [stage,go] = useState(0)
+  const [event,send] = useState(0)
+  const [part,setPart] = useState(0)
+  const [selected,select] = useState(0)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const labels = [t('Обзор','Overview'),t('Задача','Challenge'),t('Путь гостя','Guest journey'),t('Две платформы','Platforms'),t('Компоненты','Components'),t('Макеты','Gallery'),t('Итог','Outcome')]
+  const [variant,setVariant] = useState(0)
+  const [group,setGroup] = useState(0)
+  const names = {
+    home:t('Главная','Home'), map:t('Карта','Map'), venue:t('События','Events'),
+    reviews:t('Отзывы','Reviews'), photos:t('Галерея','Photos'),
+    booking:t('Оформление','Booking form'), pending:t('В обработке','Pending'),
+    confirmed:t('Подтверждено','Confirmed'), arrival:t('За столиком','At the table'),
+    dish:t('Блюдо','Dish'), cart:t('Корзина','Cart'), order:t('Счёт','Bill'),
+    payment:t('Чаевые','Tips'), paid:t('Оплачено','Paid'),
+    'admin-menu':t('Меню ресторана','Menu editor'), 'admin-orders':t('Заказы','Orders'),
+  }
+  type Shot = keyof typeof names
+  const frames: Partial<Record<Shot,string>> = {
+    booking:'6710:7371', order:'6710:7332', 'admin-menu':'6710:127084',
+  }
+  const sourceLink = (id:Shot, label=t('В Figma','View in Figma')) => {
+    const node = frames[id] ?? (isWeb(id) ? '6710:74109' : '6708:1438')
+    return <a className="st-source" href={figma(node)} target="_blank" rel="noopener noreferrer"
+      aria-label={label+' · '+names[id]}>{label}<Icon name="external" size={15}/></a>
+  }
+  const sources = <div className="st-sources">
+    {sourceLink('home',t('Приложение в Figma','App in Figma'))}
+    {sourceLink('admin-orders',t('Веб-панель в Figma','Dashboard in Figma'))}
+  </div>
+  const gallery = Object.keys(names) as Shot[]
+  const groups = [
+    {label:t('Выбор места','Discovery'), ids:['home','map','venue','reviews','photos']},
+    {label:t('Бронирование','Booking'), ids:['booking','pending','confirmed','arrival']},
+    {label:t('Заказ и оплата','Ordering and payment'), ids:['dish','cart','order','payment','paid']},
+    {label:t('Веб-панель','Dashboard'), ids:['admin-menu','admin-orders']},
+  ] satisfies {label:string,ids:Shot[]}[]
   const steps = [
-    { title: t('Ресторан', 'Restaurant'), action: t('Выбрать заведение', 'Choose a venue'), guest: t('Гость находит ресторан в списке или на карте, изучает меню и выбирает, куда пойти.', 'The guest finds a restaurant in a list or on a map, explores the menu and chooses where to go.'), business: t('Администратор управляет заведениями, их описаниями и меню в веб-панели.', 'The administrator manages venues, descriptions and menus in the web panel.'), status: t('Выбор в приложении', 'Choose in the app') },
-    { title: t('Бронь', 'Booking'), action: t('Забронировать без звонка', 'Book without calling'), guest: t('Гость выбирает дату, время и количество гостей и отправляет бронь прямо в приложении — без звонка в ресторан.', 'The guest selects a date, time and party size and submits a booking in the app, without calling the restaurant.'), business: t('Администратор получает запрос и одобряет бронирование. Гость видит подтверждение в приложении.', 'The administrator receives and approves the booking request. The guest sees confirmation in the app.'), status: t('Без звонков', 'No calls') },
-    { title: t('Визит', 'Visit'), action: t('Прийти в ресторан', 'Visit the restaurant'), guest: t('В день посещения гость открывает действующую бронь. Ресторан, время и дальнейшие действия собраны в одном месте.', 'On the day of the visit, the guest opens the active booking, with venue, time and next actions in one place.'), business: t('Команда ресторана видит подтверждённое бронирование и готовится к визиту гостя.', 'The restaurant team sees the confirmed booking and prepares for the guest’s visit.'), status: t('Бронь под рукой', 'Booking at hand') },
-    { title: t('Заказ', 'Order'), action: t('Заказать через приложение', 'Order in the app'), guest: t('Гость выбирает блюда в меню, добавляет их в корзину и отправляет заказ через приложение — не нужно звать официанта.', 'The guest selects meals, adds them to the cart and submits the order in the app, without calling a waiter.'), business: t('Ресторан получает заказ в панели. Администратор просматривает состав и работает с заказом на своей стороне.', 'The restaurant receives the order in the panel. The administrator reviews its contents and handles it on the restaurant side.'), status: t('Без ожидания официанта', 'No waiting for a waiter') },
-    { title: t('Оплата', 'Payment'), action: t('Оплатить счёт онлайн', 'Pay the bill online'), guest: t('Гость открывает счёт и оплачивает его онлайн в приложении — без просьбы принести счёт или терминал.', 'The guest opens the bill and pays online in the app, without asking for the bill or a payment terminal.'), business: t('Заказ и его оплата связаны с визитом гостя. Ресторан работает с заказом в той же веб-панели.', 'The order and its payment are connected to the guest’s visit. The restaurant handles the order in the same web panel.'), status: t('Онлайн, без официанта', 'Online, without a waiter') },
-  ]
-  const step = steps[active]
-  return <figure className="x5-diagram seetoo-journey">
-    <header><div><p className="x5-eyebrow">{t('Путь гостя', 'Guest journey')}</p><h3>{t('Весь визит — через приложение', 'The whole visit, through the app')}</h3></div><span className="seetoo-journey-counter">{active + 1} / {steps.length}</span></header>
-    <nav className="seetoo-journey-steps" aria-label={t('Этапы посещения ресторана', 'Restaurant visit stages')}>
-      {steps.map((item, index) => <button key={index} type="button" aria-pressed={active === index} aria-controls="seetoo-journey-detail" onClick={() => setActive(index)}><span>0{index + 1}</span>{item.title}</button>)}
-    </nav>
-    <div id="seetoo-journey-detail" className="seetoo-journey-detail" aria-live="polite" aria-atomic="true"><span className="seetoo-journey-status">{step.status}</span><h4>{step.action}</h4><div className="seetoo-journey-sides"><div><strong>{t('Гость · Приложение', 'Guest · App')}</strong><p>{step.guest}</p></div><div><strong>{t('Ресторан · B2B-панель', 'Restaurant · B2B panel')}</strong><p>{step.business}</p></div></div></div>
-    <div className="seetoo-journey-controls"><button type="button" disabled={active === 0} onClick={() => setActive(active - 1)}><Icon name="back" size={16} />{t('Назад', 'Back')}</button><button type="button" disabled={active === steps.length - 1} onClick={() => setActive(active + 1)}>{t('Следующий шаг', 'Next step')}<span aria-hidden="true">→</span></button></div>
-    <figcaption>{t('Выберите этап: сверху — действие гостя, рядом — работа ресторана. Бронь, заказ и оплата оформляются в приложении.', 'Choose a stage to see the guest action and the restaurant’s work. Booking, ordering and payment happen in the app.')}</figcaption>
-  </figure>
+    {title:t('Найти место','Find a place'), ids:['home','map'],
+      copy:t('На главной я собрал идеи для вечера и ближайшую бронь. Если район уже выбран, на карте можно отфильтровать места по кухне и типу заведения.','I put evening ideas and the next reservation on the home screen. Guests can also filter the map by cuisine and venue type.')},
+    {title:t('Изучить ресторан','Explore the venue'), ids:['venue','reviews','photos'],
+      copy:t('В карточке «Парка» можно посмотреть афишу, прочитать отзывы и оценить интерьер. Из любой вкладки гость может открыть меню или забронировать столик.','The venue page brings events, reviews and interior photos together. The menu and booking actions are available from every tab.')},
+    {title:t('Забронировать столик','Book a table'), ids:['booking','pending','confirmed'],
+      copy:t('Я вынес сумму депозита в начало формы. Гость выбирает время и число гостей, оставляет пожелания и видит, когда ресторан подтвердил заявку. Звонить не нужно.','I placed the deposit at the top of the form. Guests choose a time and party size, add requests and see when the venue confirms. No call is needed.')},
+    {title:t('Заказать за столиком','Order at the table'), ids:['arrival','dish','cart'],
+      copy:t('После посадки в брони появляются номер столика и имя официанта. Гость сам выбирает блюда и добавки. Если чего-то уже нет, корзина предлагает замену.','Once seated, guests see their table and waiter. They can choose dishes and extras, then replace unavailable items in the cart.')},
+    {title:t('Оплатить и оставить отзыв','Pay and leave a review'), ids:['order','payment','paid'],
+      copy:t('В счёте виден внесённый депозит. Гость может оставить чаевые и отзыв, оплатить через СБП и сразу увидеть подтверждение, не дожидаясь официанта.','The bill shows the deposit. Guests can tip, leave a review and pay via SBP. Confirmation appears without having to wait for a waiter.')},
+  ] satisfies {title:string,ids:Shot[],copy:string}[]
+  const active = steps[stage].ids[variant]
+  const current = gallery[selected]
+  const screen = (id:Shot) => {
+    const image = <img className={'st-img-'+id} src={art(id)} alt={names[id]} loading="lazy"/>
+    if(id==='payment') return <div className="st-payment"><img src={art('order')} alt=""/>{image}</div>
+    if(id==='cart'||id==='dish') return <div className="st-sheet">{image}</div>
+    return image
+  }
+  const events = [
+    {name:t('Меню','Menu'), guest:'dish', admin:'admin-menu', row:0, text:t('Ресторан управляет меню и доступностью блюд. Гость видит состав, цену и варианты добавок.','Staff manage the menu and availability. Guests see ingredients, prices and extras.')},
+    {name:t('Заказ','Order'), guest:'order', admin:'admin-orders', row:38, text:t('Гость видит статус каждого блюда. Администратор следит за заказами всех столиков в одной таблице.','Guests see the status of each dish. Staff track orders across tables in one list.')},
+    {name:t('Оплата','Payment'), guest:'payment', admin:'admin-orders', row:44, text:t('Гость выбирает чаевые и способ оплаты. В панели ресторана заказ пока ожидает оплаты.','Guests choose a tip and payment method. The dashboard still shows the order as awaiting payment.')},
+    {name:t('Завершение','Complete'), guest:'paid', admin:'admin-orders', row:50, text:t('Гость видит подтверждение оплаты и свой отзыв. В таблице ресторана заказ отмечен как завершённый.','Guests see the payment confirmation and review. The dashboard marks the order as complete.')},
+  ] satisfies {name:string,guest:Shot,admin:Shot,row:number,text:string}[]
+  const pair = events[event]
+  // Coordinates in source screenshots, before scaling.
+  const parts = [
+    {label:t('Фильтры','Filters'),file:'map',bounds:[880,24,1636,832,228],body:t('Поиск и фильтры я поместил в нижнюю панель. Над ней остаётся видна карта с ближайшими заведениями.','I placed search and filters at the bottom to keep nearby venues visible on the map.')},
+    {label:t('Дата и время','Date and time'),file:'booking',bounds:[880,0,736,880,454],body:t('Расписание и доступные слоты собраны вместе. Сегодняшняя дата недоступна, а выбранные день и время выделены контуром.','Opening hours and available slots sit together. Today is disabled and the selected date and time have an outline.')},
+    {label:t('Депозит','Deposit'),file:'pending',bounds:[820,0,838,820,228],body:t('Рядом с суммой я объяснил, в каких случаях ресторан удержит депозит. Гостю не нужно искать условия отмены.','I placed cancellation terms beside the deposit so guests can see when the venue will keep it.')},
+    {label:t('Замена блюда','Substitution'),file:'cart',bounds:[880,26,1950,828,333],body:t('Недоступные позиции я вынес в отдельный список. Гость может заменить блюдо и сохранить остальной заказ.','I grouped unavailable items separately so guests can replace a dish without losing the rest of the order.')},
+    {label:t('Чаевые','Tips'),file:'payment',bounds:[820,22,736,776,268],body:t('Под каждым процентом видна сумма в рублях. Можно указать свою сумму или пропустить чаевые.','Each percentage shows its value in rubles. Guests can enter another amount or skip the tip.')},
+    {label:t('Статусы','Statuses'),file:'admin-orders',bounds:[1440,292,204,308,355],body:t('В таблице цвет помогает быстро найти заказ, а текст уточняет, что с ним происходит.','Color helps staff scan the list. Each label spells out the order status.')},
+  ] satisfies {label:string,file:Shot,bounds:number[],body:string}[]
+  const {file,bounds:[source,x,y,w,h],body} = parts[part]
+  const open = (id:Shot) => {
+    select(gallery.indexOf(id))
+    dialog.current?.showModal()
+    dialog.current?.scrollTo(0,0)
+  }
+  const move = (delta:number) => {
+    select((selected+delta+gallery.length)%gallery.length)
+    dialog.current?.scrollTo(0,0)
+  }
+  return <article className="xp st">
+    <header data-chapter>
+      <a className="case-back" href="#projects"><Icon name="back"/>{t('Все проекты','All projects')}</a>
+      <h1>SeeToo<span>.</span> {t('От выбора ресторана до оплаты счёта','From finding a restaurant to paying the bill')}</h1>
+      <p>{t('Я с нуля спроектировал приложение для гостей и веб-панель для ресторанов. В SeeToo можно найти место на карте, забронировать столик без звонка, заказать блюда и оплатить счёт онлайн.','I designed the guest app and restaurant dashboard from scratch. Guests can find a venue on the map, book without calling, order at the table and pay online.')}</p>
+      <div className="x5-tags">{['Product Designer','B2C','B2B','Mobile','Web'].map(tag=><span key={tag}>{tag}</span>)}</div>
+      {sources}
+    </header>
+    <Chapters labels={labels} name="SeeToo"/>
+    <div className="st-hero">
+      <div className="st-laptop">{screen('admin-menu')}</div>
+      <div className="st-phone">{screen('home')}</div><div className="st-phone">{screen('venue')}</div>
+    </div>
+    <div className="xp-stats">{[['2',t('платформы для гостей и ресторанов','platforms for guests and restaurants')],[t('8 месяцев','8 months'),t('от старта до выхода в сторы','from kickoff to app stores')],['1',t('дизайн-система для Mobile и Web','design system for mobile and web')],[t('С нуля','From scratch'),t('сценарии, стиль и интерфейсы','flows, style and interfaces')]].map(([n,s])=><div key={n}><strong>{n}</strong>{s}</div>)}</div>
+    <section data-chapter>
+      <small>01 / {labels[1]}</small><h2>{t('Один визит с двух сторон','One visit, two perspectives')}</h2>
+      <div className="st-columns">
+        <div><h3>{t('Для гостя','For guests')}</h3><p>{t('Чтобы узнать, есть ли столик, нужно позвонить. В зале приходится ждать, пока примут заказ и принесут счёт. Я собрал эти действия в приложении и связал их с одной бронью.','Checking availability took a call. At the table, guests had to wait to order and settle the bill. I tied all three actions to one booking in the app.')}</p>{sourceLink('home',t('Приложение в Figma','App in Figma'))}</div>
+        <div><h3>{t('Для ресторана','For restaurants')}</h3><p>{t('Администратору важно вовремя увидеть заявку и понять, к какому столу относится заказ. В веб-панели я связал бронирования и заказы с заведением, где команда обновляет меню.','Staff need to spot new requests and match orders to tables. In the dashboard I connected reservations and orders to the venue where staff maintain the menu.')}</p>{sourceLink('admin-orders',t('Веб-панель в Figma','Dashboard in Figma'))}</div>
+      </div>
+    </section>
+    <section data-chapter>
+      <small>02 / {labels[2]}</small><h2>{t('Как гость проводит вечер','A night out with SeeToo')}</h2>
+      <div className="st-journey">
+        <div className="st-steps">{steps.map(({title,copy},i)=><button key={title} aria-pressed={i===stage} onClick={()=>{go(i);setVariant(0)}}><span>0{i+1}</span><strong>{title}</strong>{stage===i&&<span>{copy}</span>}</button>)}</div>
+        <div className="st-stage">
+          <Choices items={steps[stage].ids.map(id=>names[id])} value={variant} change={setVariant}/>
+          <button className="st-phone" key={active} onClick={()=>open(active)} aria-label={t('Увеличить','Enlarge')+' · '+names[active]}>{screen(active)}</button>
+          <div className="st-links"><button className="st-enlarge" onClick={()=>open(active)} aria-live="polite">{stage+1} / {steps.length} · {t('Увеличить','Enlarge')}</button>{sourceLink(active)}</div>
+        </div>
+      </div>
+    </section>
+    <section data-chapter>
+      <small>03 / {labels[3]}</small><h2>{t('Как связаны приложение и панель ресторана','How the app and dashboard work together')}</h2>
+      <p>{t('Сравните, что доступно гостю и администратору на каждом этапе. В макетах показаны разные примеры заказов.','Compare the tools available to guests and staff at each stage. The designs show different sample orders.')}</p>
+      <div className="st-sync">
+        <Choices items={events.map(e=>e.name)} value={event} change={send}/>
+        <div className="st-devices" key={event}>
+          <div><strong>{t('Гость','Guest')} · Mobile</strong><button className="st-phone" onClick={()=>open(pair.guest)}>{screen(pair.guest)}</button>{sourceLink(pair.guest)}</div>
+          <div><strong>{t('Ресторан','Restaurant')} · Web</strong><button className="st-laptop" onClick={()=>open(pair.admin)}>{screen(pair.admin)}
+            {pair.row>0 && <span className="st-highlight" style={{top:pair.row+'%'}}/>}
+          </button>{sourceLink(pair.admin)}</div>
+        </div>
+        <div className="st-caption" aria-live="polite">{pair.text}</div>
+      </div>
+    </section>
+    <section data-chapter>
+      <small>04 / {labels[4]}</small><h2>{t('Компоненты в интерфейсе','Components in context')}</h2>
+      <p>{t('Выберите элемент, чтобы рассмотреть его крупно и открыть исходный экран из Figma.','Choose a component to inspect it and open the source screen from Figma.')}</p>
+      <div className="st-kit">
+        <Choices items={parts.map(item=>item.label)} value={part} change={setPart}/>
+        <div className="st-inspect" key={part}>
+          <div className="st-crop" style={{aspectRatio:w+'/'+h}}>
+            <img src={art(file)} alt={parts[part].label} style={{width:source/w*100+'%',left:-x/w*100+'%',top:-y/h*100+'%'}}/>
+          </div>
+          <div aria-live="polite"><strong>{isWeb(file)?'Web':'Mobile'} · {parts[part].label}</strong>
+            <div>{body}</div><div className="st-links"><button className="st-action" onClick={()=>open(file)}>{t('Открыть экран','View screen')}</button>{sourceLink(file)}</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-chapter>
+      <small>05 / {labels[5]}</small><h2>{t('Интерфейсы крупным планом','Interface details')}</h2>
+      <p>{t('Откройте макет из Figma, чтобы рассмотреть его целиком.','Open any Figma design to see the full screen.')}</p>
+      <Choices items={groups.map(g=>g.label)} value={group} change={setGroup}/>
+      <div className="st-gallery">{groups[group].ids.map(id=><div key={id}><button onClick={()=>open(id)} aria-label={t('Увеличить','Enlarge')+' · '+names[id]}>
+        <div className={isWeb(id)?'st-web-thumb':'st-mobile-thumb'}>{screen(id)}</div><strong>{names[id]}</strong></button><div className="st-links"><button onClick={()=>open(id)}>{t('Увеличить','Enlarge')}</button>{sourceLink(id)}</div></div>)}</div>
+      <dialog ref={dialog} aria-label={names[current]} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}
+        onKeyDown={e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}}>
+        <div><div className="st-tools"><button aria-label={t('Предыдущий','Previous')} onClick={()=>move(-1)}>←</button>{selected+1} / {gallery.length}<button aria-label={t('Следующий','Next')} onClick={()=>move(1)}>→</button><button aria-label={t('Закрыть','Close')} onClick={()=>dialog.current?.close()}>×</button></div>
+        <h3 aria-live="polite">{names[current]}</h3>
+        <div className={isWeb(current)?'st-full-web':'st-full-phone'}>{screen(current)}</div>
+        {sourceLink(current,t('Смотреть в Figma','View in Figma'))}</div>
+      </dialog>
+    </section>
+    <section data-chapter className="xp-outcome"><small>06 / {labels[6]}</small><h2>{t('От идеи до выхода в сторы за 8 месяцев','From idea to app stores in 8 months')}</h2>
+    <p>{t('Вместе с командой выпустил приложение. Я отвечал за сценарии гостя, панель ресторана и общую дизайн-систему.','Our team shipped the app. I designed the guest journey, restaurant dashboard and shared design system.')}</p>
+    <h3>{t('Что я вынес из проекта','What I learned')}</h3><p>{t('Когда гость нажимает «Забронировать», для ресторана работа только начинается. Поэтому я проектировал оба экрана вместе и для каждого действия проверял, кто увидит его результат и что сможет сделать дальше.','When the guest taps Book, the restaurant’s work begins. I designed both screens together, checking who sees the outcome of each action and what they can do next.')}</p>{sources}</section>
+    <a className="xp-next" href="#/projects/magnit-restaurants"><img src={next} alt="" loading="lazy"/><div><span>{t('Следующий проект','Next project')}</span><h2>{t('Магнит','Magnit')} <Icon name="external" size={40}/></h2>{t('Доставка готовых блюд','Meal delivery')}</div></a>
+  </article>
 }

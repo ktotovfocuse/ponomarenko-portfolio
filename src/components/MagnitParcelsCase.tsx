@@ -1,89 +1,168 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { contacts, figma, type Language, type Project } from '../content'
-import { copy } from '../i18n'
+import { Chapters } from './CaseControls'
 import { Icon } from './Icon'
-import cover from '../assets/projects/magnit-parcels.webp'
+import next from '../assets/projects/magnit-checkout.webp'
+import './case-layout.css'
+import './magnit-parcels.css'
 
-// Sources: user's HH résumé (PWA launch <6 months; concept, journeys and designs in 3 months)
-// and the parcel-delivery Figma page. No conversion, revenue or delivery-speed claims.
-export function MagnitParcelsCase({ project, language }: { project: Project; language: Language }) {
-  const t = (ru: string, en: string) => language === 'ru' ? ru : en
-  const sections = [
-    ['context', t('О проекте', 'About the project')], ['task', t('Задача', 'Challenge')],
-    ['work', t('Моя работа', 'My contribution')], ['decisions', t('Ключевые решения', 'Key decisions')],
-    ['result', t('Результат', 'Outcome')], ['takeaway', t('Вывод', 'Takeaway')],
-  ]
-  const work = [
-    [t('Концепция и первый релиз', 'Concept and first release'), t('За первые три месяца проработал концепцию сервиса, пользовательские сценарии и макеты. Определил необходимый объём для первого запуска.', 'Developed the service concept, user journeys and designs in the first three months, defining the scope needed for the initial launch.')],
-    [t('Оформление отправления', 'Creating a delivery'), t('Спроектировал выбор адресов на карте, данные отправителя и получателя, комментарии и параметры доставки. Связал эти шаги с оформлением заказа и оплатой.', 'Designed address selection on a map, sender and recipient details, comments and delivery options, connecting these steps to order creation and payment.')],
-    [t('Состояния доставки', 'Delivery states'), t('Проработал поиск курьера, поездку к отправителю, передачу посылки, доставку и завершение заказа. Для текущей доставки предусмотрел подробный и компактный виды.', 'Designed courier search, travel to the sender, handoff, delivery and completion, with detailed and compact views of the active delivery.')],
-    [t('Исключения и поставка', 'Exceptions and delivery planning'), t('Предусмотрел отмену, отсутствие курьера, недоставленную посылку, возврат и ошибку оплаты. Вместе с разработчиками согласовал порядок реализации и разбил поставку на релизы.', 'Covered cancellation, no courier found, failed delivery, returns and payment failure. Aligned implementation priorities with developers and split delivery into releases.')],
-  ]
-  const decisions = [
-    [t('Маршрут — основа оформления', 'The route anchors the order'),
-      t('Отправителю нужно объяснить сервису, откуда забрать посылку и кому её передать.', 'The sender needs to tell the service where to collect the parcel and who should receive it.'),
-      t('Связал адреса на карте с данными отправителя и получателя. В сценарии предусмотрел комментарии для передачи посылки и параметры доставки.', 'Connected map addresses with sender and recipient details, including handoff comments and delivery options.'),
-      t('В макетах оформление собрано вокруг конкретной отправки: маршрут, участники и условия доставки.', 'The order flow is built around a specific delivery: route, people and delivery details.')],
-    [t('Показывать этап, а не только факт заказа', 'Show progress beyond order confirmation'),
-      t('После оформления человеку важно понимать, найден ли курьер, едет ли он за посылкой и где находится отправление.', 'After ordering, people need to know whether a courier has been found, is coming to collect the parcel, or is taking it to the recipient.'),
-      t('Разработал статусную модель доставки и индикатор этапов. Предусмотрел компактное представление текущего заказа, подробности и историю.', 'Designed delivery states and a progress indicator, with a compact active-order view, details and order history.'),
-      t('Интерфейс объясняет текущее состояние доставки и отделяет ожидание курьера от передачи и перевозки посылки.', 'The interface explains the current state and distinguishes waiting for a courier, handoff and transit.')],
-    [t('Продумать доставку, которая пошла не по плану', 'Design for deliveries that do not go to plan'),
-      t('Курьер может не найтись, заказ — отмениться, а доставка или возврат — не завершиться.', 'A courier may not be found, an order may be cancelled, and delivery or a return may fail.'),
-      t('Проработал отдельные состояния отмены, в том числе платной, недоставленного заказа и возврата. В оплате предусмотрел ошибку транзакции.', 'Designed separate states for cancellation, including paid cancellation, failed delivery and returns, as well as a payment error.'),
-      t('Сценарий описывает успешную доставку и исключения, с которыми пользователь может столкнуться после оформления.', 'The flow covers successful delivery and the exceptions users may encounter after placing an order.')],
-  ]
-  return <article className="x5-case magnit-parcels-case">
-    <a className="case-back" href="#projects"><Icon name="back" />{copy[language].back}</a>
-    <header className="x5-heading"><p className="x5-eyebrow">{t('Магнит · Продуктовый дизайн', 'Magnit · Product design')}</p><h1>{t('Посылка — от отправителя\nдо получателя.', 'A parcel, from sender\nto recipient.')}</h1><p className="x5-lead">{t('Сервис курьерской доставки посылок между клиентами «Магнита». Оформление отправления, оплата и отслеживание — в мобильном PWA.', 'A courier service for sending parcels between Magnit customers. Create a delivery, pay and track it through a mobile PWA.')}</p><div className="x5-tags"><span>Product designer</span><span>B2C</span><span>PWA · Mobile Web</span></div></header>
-    <figure className="x5-cover magnit-parcels-cover"><img src={cover} alt={t('Коробки с посылками — обложка кейса Магнита', 'Parcel boxes — Magnit case cover')} fetchPriority="high" /><div><span>{t('Магнит', 'Magnit')}</span><p>{t('Оформить. Передать. Отследить.', 'Send. Hand over. Track.')}</p></div></figure>
-    <div className="x5-facts"><div><strong>3 <small>{t('месяца', 'months')}</small></strong><span>{t('на концепцию, пользовательские сценарии и макеты', 'for the concept, user journeys and designs')}</span></div><div><strong>&lt; 6 <small>{t('месяцев', 'months')}</small></strong><span>{t('до запуска PWA-сервиса доставки', 'to launch the delivery PWA')}</span></div><div><strong>PWA</strong><span>{t('мобильный веб-интерфейс сервиса', 'a mobile web interface for the service')}</span></div></div>
-    <div className="x5-story"><nav className="x5-toc" aria-label={t('Содержание кейса', 'Case contents')}><p>{t('В этом кейсе', 'In this case')}</p>{sections.map(([id, label], i) => <button type="button" key={id} onClick={() => document.getElementById(`magnit-parcels-${id}`)?.scrollIntoView({ behavior: 'smooth' })}><span>0{i + 1}</span>{label}</button>)}</nav>
-      <div className="x5-body">
-        <section id="magnit-parcels-context"><p className="x5-eyebrow">01 / {t('О проекте', 'About the project')}</p><h2>{t('Отправить посылку другому человеку', 'Send a parcel to another person')}</h2><p>{t('В «Магните» я работал над сервисом доставки посылок между клиентами. Отправитель указывает, откуда забрать отправление и куда его привезти, заполняет данные участников и оформляет доставку. После этого следит за поиском курьера и движением посылки до получателя.', 'At Magnit, I worked on parcel delivery between customers. The sender specifies collection and destination addresses, enters participant details and places a delivery order, then follows courier search and the parcel’s progress to the recipient.')}</p>
-          <dl className="x5-meta"><div><dt>{t('Моя роль', 'My role')}</dt><dd>Product designer · UX/UI</dd></div><div><dt>{t('Аудитория', 'Audience')}</dt><dd>{t('B2C · Отправители и получатели посылок', 'B2C · Parcel senders and recipients')}</dd></div><div><dt>{t('Платформа', 'Platform')}</dt><dd>PWA · Mobile Web</dd></div><div><dt>{t('Взаимодействие', 'Collaboration')}</dt><dd>{t('С разработчиками: требования, приоритеты и поэтапный выпуск', 'With developers: requirements, priorities and staged releases')}</dd></div></dl>
-          <ParcelJourney language={language} />
-          <div className="seetoo-screen-section parcel-screen-section"><h3>{t('Сервис в мобильном PWA', 'The mobile PWA')}</h3><div className="seetoo-mobile-screens">{[
-            ['home', '4884:81424', t('Главный экран · Маршрут и доставка', 'Home · Route and delivery')],
-            ['delivery', '4884:83023', t('Текущий заказ · Поиск курьера', 'Active order · Courier search')],
-          ].map(([image, node, title]) => <figure key={node}><div className="seetoo-phone"><div className="seetoo-phone-screen" tabIndex={0} role="region" aria-label={title}><img src={`${import.meta.env.BASE_URL}art/parcel-${image}.png`} alt={title} loading="lazy" /></div></div><figcaption><a href={figma(node)} target="_blank" rel="noreferrer">{title}<Icon name="external" size={14} /></a></figcaption></figure>)}</div></div>
-        </section>
-        <section id="magnit-parcels-task"><p className="x5-eyebrow">02 / {t('Задача', 'Challenge')}</p><h2>{t('Запустить понятный сервис отправки посылок', 'Launch a clear parcel-sending service')}</h2><p>{t('Нужно было проработать концепцию и сценарии первого релиза, спроектировать мобильный интерфейс и согласовать с разработчиками порядок запуска. Сервис должен был провести отправителя от выбора маршрута до оформления и оплаты доставки.', 'The task was to develop the concept and first-release journeys, design a mobile interface and agree on the launch sequence with developers. The service needed to take senders from route selection to placing and paying for a delivery.')}</p><p>{t('Отдельная задача — опыт после оформления. Важно было показать, что происходит с посылкой на каждом этапе, и предусмотреть исключения: курьер не найден, доставка отменена, посылку не удалось вручить или требуется возврат.', 'The post-order experience was a separate challenge: show what happens to the parcel at every stage and cover exceptions such as no courier found, cancellation, failed delivery or a return.')}</p></section>
-        <section id="magnit-parcels-work"><p className="x5-eyebrow">03 / {t('Моя работа', 'My contribution')}</p><h2>{t('От концепции до запуска PWA', 'From concept to PWA launch')}</h2><div className="x5-responsibilities">{work.map(([title, body]) => <div key={title}><h3>{title}</h3><p>{body}</p></div>)}</div><div className="x5-stack"><span>Figma</span><span>UX/UI</span><span>PWA</span><span>User Flow</span><span>{t('Статусная модель', 'Delivery states')}</span><span>{t('Релизное планирование', 'Release planning')}</span></div></section>
-        <section id="magnit-parcels-decisions"><p className="x5-eyebrow">04 / {t('Ключевые решения', 'Key decisions')}</p><h2>{t('Понятное оформление и прозрачный ход доставки', 'Clear ordering and visible delivery progress')}</h2><div className="x5-decisions">{decisions.map(([title, challenge, solution, outcome], i) => <article key={title}><span className="x5-decision-number">0{i + 1}</span><h3>{title}</h3><dl><div><dt>{t('Задача', 'Challenge')}</dt><dd>{challenge}</dd></div><div><dt>{t('Решение', 'Solution')}</dt><dd>{solution}</dd></div><div><dt>{t('Что это дало', 'Contribution')}</dt><dd>{outcome}</dd></div></dl></article>)}</div>
-          <figure className="x5-diagram parcel-statuses"><h3>{t('Не только успешная доставка', 'Beyond successful delivery')}</h3><div>{[t('Поиск курьера', 'Courier search'), t('Едет за посылкой', 'Coming to collect'), t('Передача', 'Handoff'), t('В пути', 'In transit'), t('Доставлено', 'Delivered')].map(status => <span key={status}>{status}</span>)}</div><p>{t('Отдельные состояния: отмена · курьер не найден · не доставлено · возврат · ошибка оплаты', 'Additional states: cancellation · no courier found · failed delivery · return · payment error')}</p><figcaption>{t('Схема состояний по макетам проекта. Каждый этап раскрывается в интерфейсе текущей доставки и истории.', 'States based on the project designs. Each stage is represented in the active delivery interface and history.')}</figcaption></figure>
-          <a className="button x5-figma" href={figma(project.node)} target="_blank" rel="noreferrer">{t('Смотреть сценарии и макеты в Figma', 'View journeys and designs in Figma')}<Icon name="external" /></a>
-        </section>
-        <section id="magnit-parcels-result"><p className="x5-eyebrow">05 / {t('Результат', 'Outcome')}</p><h2>{t('PWA запустили менее чем за 6 месяцев', 'The PWA launched in under six months')}</h2><p>{t('Вместе с командой запустил PWA для доставки посылок менее чем за шесть месяцев. За первые три месяца проработал концепцию, пользовательские сценарии и макеты. Требования и последовательность релизов согласовал с разработчиками.', 'Together with the team, launched the parcel-delivery PWA in under six months. Developed the concept, user journeys and designs in the first three months, aligning requirements and release sequencing with developers.')}</p><ul className="x5-results"><li>{t('Спроектировано оформление отправления: маршрут, участники, условия доставки и оплата.', 'Designed delivery creation: route, participants, delivery details and payment.')}</li><li>{t('Проработаны текущая доставка и история заказов со статусами курьера и посылки.', 'Designed active delivery and order history with courier and parcel states.')}</li><li>{t('Предусмотрены отмена, недоставка, возврат и ошибки оплаты.', 'Covered cancellation, failed delivery, returns and payment errors.')}</li></ul></section>
-        <section id="magnit-parcels-takeaway"><p className="x5-eyebrow">06 / {t('Вывод', 'Takeaway')}</p><h2>{t('Опыт доставки продолжается после оплаты', 'The delivery experience continues after payment')}</h2><p>{t('Оформление — только начало сценария. После передачи посылки человеку нужна уверенность в том, что происходит дальше. Поэтому вместе с формой заказа я прорабатывал статусы, историю и исключения: они помогают интерфейсу сопровождать доставку до её завершения.', 'Ordering is only the beginning. After handing over a parcel, people need clarity about what happens next. Alongside the order form, I designed states, history and exceptions so the interface supports the delivery through to its outcome.')}</p></section>
-      </div>
-    </div>
-    <aside className="x5-contact"><div><p>{t('Есть похожая задача?', 'Working on something similar?')}</p><h2>{t('Обсудим ваш продукт', 'Let’s discuss your product')}</h2></div><a className="button" href={`https://t.me/${contacts.telegram}`} target="_blank" rel="noreferrer">{t('Написать мне', 'Message me')}<Icon name="external" /></a></aside>
-    <a className="x5-next" href="#/projects/magnit-checkout"><span>{t('Следующий проект', 'Next project')}</span><strong>{t('Магнит · Оформление, оплата и статус заказа', 'Magnit · Checkout, payment and order tracking')}</strong><Icon name="external" size={28} /></a>
-  </article>
+const frames = [
+  { file:'home', node:'4884:81424' },
+  { file:'delivery', node:'4884:83023' },
+]
+const image = (index:number) => import.meta.env.BASE_URL+'art/parcel-'+frames[index].file+'.png'
+type Translate = (ru:string,en:string)=>string
+
+function Source({node, children}:{node:string;children:string}) {
+  return <a className="mp-source" href={figma(node)} target="_blank" rel="noopener noreferrer">{children}<Icon name="external" size={16}/></a>
 }
 
-function ParcelJourney({ language }: { language: Language }) {
-  const t = (ru: string, en: string) => language === 'ru' ? ru : en
-  const [active, setActive] = useState(0)
+function Route({t}:{t:Translate}) {
+  const [step, setStep] = useState(0)
+  const [playing, play] = useState(false)
   const steps = [
-    { label: t('Маршрут', 'Route'), title: t('Откуда забрать и куда доставить', 'Where to collect and deliver'), body: t('Отправитель отмечает адреса на карте и заполняет данные участников. Маршрут становится основой заказа.', 'The sender selects addresses on the map and enters participant details. The route becomes the basis of the order.'), status: t('Адреса выбраны', 'Addresses selected'), x: 14, y: 70 },
-    { label: t('Оформление', 'Order'), title: t('Уточнить детали и оплатить', 'Confirm details and pay'), body: t('Пользователь выбирает параметры доставки, добавляет комментарии и оформляет отправление. После оплаты начинается поиск курьера.', 'The user selects delivery options, adds comments and places the order. Courier search starts after payment.'), status: t('Ищем курьера', 'Finding a courier'), x: 37, y: 54 },
-    { label: t('Передача', 'Handoff'), title: t('Передать посылку курьеру', 'Hand the parcel to the courier'), body: t('Интерфейс показывает, что курьер едет к отправителю, а затем — этап передачи посылки. Отправитель понимает, когда подготовиться.', 'The interface shows the courier coming to the sender, followed by parcel handoff, so the sender knows when to get ready.'), status: t('Посылка у курьера', 'With the courier'), x: 64, y: 47 },
-    { label: t('Доставка', 'Delivery'), title: t('Доставить получателю', 'Deliver to the recipient'), body: t('Посылка направляется к получателю. В заказе видны этап доставки и её результат, а завершённое отправление сохраняется в истории.', 'The parcel travels to the recipient. The order shows delivery progress and the outcome, and the completed delivery remains in history.'), status: t('Доставлено', 'Delivered'), x: 86, y: 26 },
+    [t('Адреса','Addresses'),t('Откуда и куда','Pickup and destination'),t('Отправитель отмечает на карте две точки. Для каждого адреса можно указать контакт и добавить комментарий для курьера.','The sender sets two points on the map. Each address has its own contact and courier instructions.')],
+    [t('Оплата','Payment'),t('Проверка заказа','Review and pay'),t('Перед оплатой отправитель выбирает тариф и уточняет параметры посылки. Адреса и контакты остаются частью заказа.','Before paying, the sender selects a rate and confirms parcel details. Addresses and contacts stay with the order.')],
+    [t('Поиск','Search'),t('Кто заберёт посылку?','Who will collect it?'),t('Поиск начинается после оплаты. В карточке заказа есть отдельная строка для курьера. Пока идёт поиск, она объясняет, когда появятся данные.','After payment the courier search begins. A dedicated row explains when courier details will appear.')],
+    [t('К отправителю','Pickup'),t('Курьер едет за посылкой','Courier on the way'),t('Этот этап я отделил от самой доставки. Отправитель видит, что посылка пока у него и пора подготовить её к передаче.','I separated pickup from delivery. The sender knows to get the parcel ready for handoff.')],
+    [t('Передача','Handoff'),t('Посылка у курьера','Parcel collected'),t('Индикатор отмечает момент передачи. Теперь отправитель может следить за доставкой до второго адреса.','The progress indicator marks collection. The sender can now follow delivery to the second address.')],
+    [t('В пути','In transit'),t('Курьер едет к получателю','On the way to the recipient'),t('В компактном виде виден текущий этап. В подробном можно сверить адрес получателя, комментарии и параметры заказа.','The compact view shows progress. The full view includes the recipient’s address, notes and order details.')],
+    [t('Вручение','Arrival'),t('Посылка доставлена','Parcel delivered'),t('После вручения заказ переходит в историю. Отправитель может вернуться к деталям завершённой доставки.','After handoff, the completed order remains available in the delivery history.')],
   ]
-  const step = steps[active]
-  return <figure className="x5-diagram parcel-journey">
-    <header><div><p className="x5-eyebrow">{t('Путь посылки', 'The parcel journey')}</p><h3>{t('От адреса до вручения', 'From address to handoff')}</h3></div><span className="parcel-journey-count">0{active + 1} / 04</span></header>
-    <div className="parcel-route-map" aria-hidden="true"><div className="parcel-map-block parcel-map-block--one" /><div className="parcel-map-block parcel-map-block--two" /><div className="parcel-map-block parcel-map-block--three" />
-      <svg viewBox="0 0 600 230" preserveAspectRatio="none"><path className="parcel-route-underlay" d="M84 161 C125 161 125 124 222 124 S310 108 384 108 S460 60 516 60" /><path className="parcel-route-line" d="M84 161 C125 161 125 124 222 124 S310 108 384 108 S460 60 516 60" /></svg>
-      <span className="parcel-map-place parcel-map-place--from">{t('Отправитель', 'Sender')}</span><span className="parcel-map-place parcel-map-place--to">{t('Получатель', 'Recipient')}</span>
-      <div className="parcel-map-package" style={{ left: `${step.x}%`, top: `${step.y}%` }}><svg viewBox="0 0 32 32" fill="none"><path d="m16 3 12 6v14l-12 6-12-6V9Z" fill="#d5a367" stroke="#593c20" strokeWidth="1.5" /><path d="m4 9 12 6 12-6M16 15v14M10 6l12 6v6l-4 2v-6L6 8" stroke="#593c20" strokeWidth="1.5" /><path d="m10 6 12 6-4 2L6 8Z" fill="#ffe0a2" /></svg></div>
-      <span className="parcel-map-status">{step.status}</span>
+  const last = steps.length-1
+  useEffect(()=>{
+    if (!playing) return
+    if (step===last) { play(false); return }
+    const timer = window.setTimeout(()=>setStep(step+1),4000)
+    return ()=>window.clearTimeout(timer)
+  },[playing,step,last])
+  const route = 'M150 274 H299 Q315 274 315 258 V191 Q315 175 331 175 H620 Q636 175 636 159 V116 Q636 100 652 100 H750'
+  const courierPath = route.replace('M150 274','M150 175 V274')
+  const progress = step===last ? 100 : step===5 ? 57 : 0
+  return <div className="mp-route">
+    <div className="mp-map">
+      <svg viewBox="0 0 900 360" aria-hidden="true">
+        <defs>
+          <pattern id="mp-block" width="162" height="100" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
+            <rect width="162" height="100" fill="#eeeae1"/>
+            <path d="M0 100V0H162M75 0V100M75 49H162" fill="none" stroke="#fff" strokeWidth="9"/>
+            <path d="M15 14H58V30H15ZM15 42H32V85H15ZM43 54H60V85H43ZM86 10H150V34H86ZM87 62H122V86H87Z" fill="#dfdbd1"/>
+          </pattern>
+        </defs>
+        <rect width="900" height="360" fill="url(#mp-block)"/>
+        <path d="M-5 75L202 42L219 136L80 161L-5 149ZM674 264L858 234L890 360H693Z" fill="#c6dfb4"/>
+        <path d="M490 -50C330 130 665 218 477 420" stroke="#fff" strokeWidth="88" fill="none"/>
+        <path d="M490 -50C330 130 665 218 477 420" stroke="#afd8e9" strokeWidth="73" fill="none"/>
+        <g stroke="white" fill="none" strokeWidth="18">
+          <path d="M-10 274H365L442 340M315 -10V380M636 -10V380M0 175H900M580 100H900"/>
+          <path d={route} strokeWidth="24"/>
+        </g>
+        <path d={route} fill="none" stroke="#ac9c90" strokeWidth="5" strokeDasharray="7 8"/>
+        <path className="mp-line" d={route} pathLength="100" fill="none" stroke="#de3024" strokeWidth="8" strokeDasharray="100" strokeDashoffset={100-progress}/>
+        <circle cx="150" cy="274" r="15" stroke="white" strokeWidth="6" fill="#df3025"/>
+        <circle cx="750" cy="100" r="15" stroke="white" strokeWidth="6" fill="#242424"/>
+        {step>=3 && <g className="mp-marker" style={{offsetPath:'path("'+courierPath+'")',offsetDistance:step===3?'4%':step===4?'12%':step===5?'62%':'100%'}}>
+          <circle r="33" fill="#242424" stroke="white" strokeWidth="5"/>
+          {step===3 ? <g fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="-13" cy="8" r="8"/><circle cx="13" cy="8" r="8"/>
+            <path d="M-13 8L-5 -7H8L13 8M-5 -7L2 8H-13M2 8L8 -7L6 -13H12M-10 -11H-4"/>
+          </g> : step===last ? <path d="M-14 0L-4 10L15 -11" fill="none" stroke="white" strokeWidth="5"/> :
+          <g stroke="#422e1e" strokeWidth="1.5"><path d="M0 -19L19 -10V10L0 20L-19 10V-10Z" fill="#dea168"/><path d="M-19 -10L0 0L19 -10L0 -19Z" fill="#ffdb9e"/><path d="M0 0V20M-10 -15L10 -5V5" fill="none"/></g>}
+        </g>}
+      </svg>
+      <span>{t('Отправитель','Sender')}</span><span>{t('Получатель','Recipient')}</span>
     </div>
-    <nav className="parcel-journey-steps" aria-label={t('Этапы доставки посылки', 'Parcel delivery stages')}>{steps.map((item, index) => <button type="button" key={index} aria-pressed={active === index} aria-controls="parcel-journey-detail" onClick={() => setActive(index)}><span>0{index + 1}</span>{item.label}</button>)}</nav>
-    <div className="parcel-journey-detail" id="parcel-journey-detail" aria-live="polite" aria-atomic="true"><h4>{step.title}</h4><p>{step.body}</p></div>
-    <div className="seetoo-journey-controls"><button type="button" disabled={active === 0} onClick={() => setActive(active - 1)}><Icon name="back" size={16} />{t('Назад', 'Back')}</button><button type="button" disabled={active === steps.length - 1} onClick={() => setActive(active + 1)}>{t('Далее', 'Next')}<span aria-hidden="true">→</span></button></div>
-    <figcaption>{t('Нажмите на этап, чтобы проследить путь посылки. Схема иллюстрирует сценарий сервиса.', 'Select a stage to follow the parcel. This diagram illustrates the service journey.')}</figcaption>
-  </figure>
+    <div className="mp-track">{steps.map(([name],i)=><button key={name} aria-pressed={i===step} onClick={()=>{play(false);setStep(i)}}>{name}</button>)}</div>
+    <div className="mp-status">
+      <div aria-live="polite"><h3>{steps[step][1]}</h3><p>{steps[step][2]}</p></div>
+      <button className="mp-action" onClick={()=>{if(step===last)setStep(0);play(!playing)}}>{playing?t('Ⅱ Пауза','Ⅱ Pause'):step===last?t('↻ Повторить','↻ Replay'):t('▶ Автопоказ','▶ Play')}</button>
+    </div>
+  </div>
+}
+
+function Alternatives({t}:{t:Translate}) {
+  const [choice,choose] = useState(1)
+  const cases = [
+    [t('Ошибка оплаты','Payment error'),t('Оплата','Payment'),t('Платёж не прошёл','Payment failed'),t('Ошибка появляется до начала поиска. Важно, чтобы отправитель понимал, почему данные курьера ещё не появились.','Payment failed before the search began. The sender needs to know why no courier details are available.')],
+    [t('Курьер не найден','No courier found'),t('Поиск','Search'),t('Поиск завершён','Search ended'),t('Пока поиск идёт, человек ждёт назначения курьера. Для безуспешного поиска я предусмотрел отдельный итоговый статус.','An ongoing search means a courier may still be assigned. I designed a separate final state for an unsuccessful search.')],
+    [t('Отмена','Cancellation'),t('Активный заказ','Active order'),t('Заказ отменён','Order cancelled'),t('Отмену можно начать из текущего заказа. После подтверждения важно явно показать, что доставка остановлена.','Cancellation starts in the active order. After confirmation the delivery status needs to reflect that it has stopped.')],
+    [t('Платная отмена','Cancellation fee'),t('Отмена заказа','Cancel order'),t('Условия отмены','Cancellation terms'),t('Для платной отмены я выделил отдельный сценарий. Стоимость важна в момент принятия решения, пока отправитель ещё может сохранить заказ.','I designed a separate flow for paid cancellation. The fee matters while the sender can still keep the order.')],
+    [t('Не доставлено','Failed delivery'),t('Вручение','Handoff'),t('Передать не удалось','Handoff failed'),t('Курьер мог доехать до адреса, но не передать посылку. Для такого исхода нужен отдельный статус, чтобы отправитель знал, что получатель её не забрал.','The courier may reach the destination without handing over the parcel. A separate status makes that outcome clear.')],
+    [t('Возврат','Return'),t('Не доставлено','Undelivered'),t('Обратный путь','Return journey'),t('После неудачного вручения путь может продолжиться в обратную сторону. Я отдельно проработал возврат и ситуацию, когда его не удалось завершить.','After an unsuccessful handoff the parcel may travel back. I covered both the return journey and an unsuccessful return.')],
+  ]
+  const [,from,to,text] = cases[choice]
+  return <div className="mp-cases">
+    <div>{cases.map(([name],i)=><button key={name} onClick={()=>choose(i)} aria-pressed={i===choice}>{name}<span aria-hidden="true">↗</span></button>)}</div>
+    <div aria-live="polite"><small>{from} ↴</small><h3>{to}</h3><p>{text}</p></div>
+  </div>
+}
+
+export function MagnitParcelsCase({project,language}:{project:Project;language:Language}) {
+  const t:Translate = (ru,en)=>language==='ru'?ru:en
+  const labels=[t('Обзор','Overview'),t('Задача','Challenge'),t('Маршрут','Route'),t('Тарифы','Rates'),t('Заказ','Order'),t('Исключения','Exceptions'),t('Макеты','Screens'),t('Запуск','Launch')]
+  const chapter=(i:number)=><small>0{i} / {labels[i]}</small>
+  const [fast,setFast]=useState(true)
+  const [expanded,toggle]=useState(false)
+  const [selected,select]=useState(0)
+  const dialog=useRef<HTMLDialogElement>(null)
+  const names=[t('Адреса и тарифы','Addresses and rates'),t('Поиск курьера','Courier search')]
+  const link=(i?:number)=><Source node={i===undefined?project.node:frames[i].node}>{i===undefined?t('Проект в Figma','Project in Figma'):t('Макет в Figma','Screen in Figma')}</Source>
+  const phone=(i:number)=><span className="mp-phone"><img src={image(i)} alt={names[i]}/></span>
+  return <article className="xp mp">
+    <header data-chapter>
+      <a className="case-back" href="#projects"><Icon name="back"/>{t('Все проекты','All projects')}</a>
+      <h1>{t('Магнит','Magnit')}<span>.</span> {t('Доставка посылок','Parcel delivery')}</h1>
+      <p>{t('Спроектировал мобильный веб-сервис, в котором можно вызвать курьера, оплатить отправку и проследить путь посылки до получателя.','I designed a mobile web service for booking a courier, paying for delivery and tracking a parcel to its destination.')}</p>
+      {link()}
+    </header>
+    <Chapters labels={labels} name={t('Разделы кейса','Case sections')}/>
+    <div className="mp-cover" aria-hidden="true">{phone(0)}{phone(1)}</div>
+    <div className="xp-stats">
+      <div><strong>3 {t('мес.','mo.')}</strong>{t('На концепцию, сценарии и макеты','Concept, flows and screens')}</div>
+      <div><strong>&lt; 6 {t('мес.','mo.')}</strong>{t('До запуска сервиса','Time to launch')}</div>
+      <div><strong>PWA</strong>{t('Мобильное веб-приложение','Progressive web app')}</div>
+    </div>
+    <section data-chapter>{chapter(1)}<h2>{t('Как передать посылку другому человеку?','How do you send a parcel to someone?')}</h2>
+      <p>{t('Отправителю нужно договориться о двух встречах. В первой он участвует сам, а о второй узнаёт из приложения. Поэтому я связал каждый адрес с контактом и комментарием, а после оплаты вынес на первый план текущий этап доставки.','Sending a parcel involves two handoffs. The sender takes part in the first and follows the second in the app. I paired each address with a contact and notes, then highlighted progress after payment.')}</p>
+    </section>
+    <section data-chapter>{chapter(2)}<h2>{t('От адреса до вручения','From pickup to handoff')}</h2>
+      <p>{t('Выберите этап или запустите автопоказ. На схеме видно, когда курьер забирает посылку и как меняется статус заказа.','Pick a stage or press play. The diagram shows when the courier collects the parcel and how the order status changes.')}</p>
+      <Route t={t}/>{link()}
+    </section>
+    <section data-chapter>{chapter(3)}<h2>{t('Сколько стоит срочность?','What does speed cost?')}</h2>
+      <p>{t('Вынес цену и срок на первый экран. На примере маршрута из макета можно сравнить два доступных тарифа.','I put price and timing on the first screen. Compare two available rates for the route in the design.')}</p>
+      <div className="mp-rates">
+        <div><small>{t('Сравнение тарифов · Пример','Rate comparison · Example')}</small>
+          <div className="mp-options">{[t('Быстрый','Express'),t('За 4 часа','In 4 hours'),t('За 1 день','In 1 day')].map((name,i)=><button key={name} disabled={i===2} aria-pressed={i===(fast?0:1)} onClick={()=>setFast(i===0)}>{name}<span>{i===2?t('Скоро','Soon'):i===0?'542 ₽':'192 ₽'}</span></button>)}</div>
+        </div>
+        <div aria-live="polite"><strong>{fast?542:192} ₽</strong>{fast?t('На 350 ₽ дороже доставки за 4 часа','₽350 more than 4-hour delivery'):t('На 350 ₽ дешевле быстрой доставки','₽350 less than express')}</div>
+      </div>{link(0)}
+    </section>
+    <section data-chapter>{chapter(4)}<h2>{t('Сначала статус, затем детали','Status first, details on demand')}</h2>
+      <p>{t('В компактном виде остаются карта и индикатор этапов. Раскройте карточку, чтобы сверить адреса и условия заказа.','The compact view keeps the map and progress visible. Expand the order to check the addresses and details.')}</p>
+      <div className="mp-sheet">
+        <button aria-expanded={expanded} onClick={()=>toggle(!expanded)}>{expanded?t('Свернуть заказ ↑','Collapse order ↑'):t('Раскрыть заказ ↓','Expand order ↓')}<span><img src={image(1)} alt={names[1]}/></span></button>
+        <div><small>{t('Демонстрация на фрагменте макета','Interaction using the original design')}</small>
+          <h3>{expanded?t('Два адреса, два контакта','Two addresses, two contacts'):t('Где сейчас курьер?','Where is the courier?')}</h3>
+          <p>{expanded?t('У каждой точки маршрута свой подъезд, этаж и телефон. Данные курьера появятся ниже, когда он примет заказ.','Each stop has its own entrance, floor and phone number. Courier details appear below once assigned.'):t('Пока сервис ищет курьера, отправитель видит этот этап сразу под картой. По индикатору понятно, сколько шагов впереди.','The courier search is visible just below the map. The indicator shows the remaining steps.')}</p>{link(1)}
+        </div>
+      </div>
+    </section>
+    <section data-chapter>{chapter(5)}<h2>{t('Если доставка пошла не по плану','When delivery goes off track')}</h2>
+      <p>{t('Я разобрал, на каком этапе может прерваться заказ и что в этот момент нужно знать отправителю. Выберите ситуацию.','I mapped where an order might stop and what the sender needs to know. Choose a situation.')}</p>
+      <Alternatives t={t}/>{link()}
+    </section>
+    <section data-chapter>{chapter(6)}<h2>{t('Экраны сервиса','Service screens')}</h2>
+      <div className="mp-gallery">{names.map((name,i)=><div key={name}><button onClick={()=>{select(i);dialog.current?.showModal()}}>{phone(i)}{name} ＋</button>{link(i)}</div>)}</div>
+    </section>
+    <dialog ref={dialog} aria-label={names[selected]} onKeyDown={e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))select(1-selected)}} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
+      <div><button onClick={()=>select(1-selected)}>{selected+1} / 2 →</button>{link(selected)}<button aria-label={t('Закрыть','Close')} onClick={()=>dialog.current?.close()}>×</button></div>
+      {phone(selected)}
+    </dialog>
+    <section data-chapter className="xp-outcome">{chapter(7)}<h2>{t('Запустили PWA меньше чем за полгода','Launched the PWA in under six months')}</h2>
+      <p>{t('За первые три месяца я подготовил концепцию, сценарии и макеты. С разработчиками согласовал требования и порядок релизов. До запуска команда успела проработать путь от оформления до вручения, а также отмену и возврат.','In the first three months I prepared the concept, flows and designs. I agreed on requirements and release sequencing with engineering. Before launch we covered the full journey, including cancellations and returns.')}</p>{link()}
+    </section>
+    <aside className="x5-contact"><h2>{t('Обсудим ваш продукт','Let’s discuss your product')}</h2><a className="button" href={'https://t.me/'+contacts.telegram} target="_blank" rel="noreferrer">{t('Написать мне','Message me')}<Icon name="external"/></a></aside>
+    <a className="xp-next" href="#/projects/magnit-checkout"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('Магнит · Оформление и оплата','Magnit · Checkout and payment')} ↗</h2></div></a>
+  </article>
 }

@@ -82,10 +82,10 @@ function Hero({ language }: { language: Language }) {
 
 function ProjectPage({ project, language }: { project: Project; language: Language }) {
   const t = copy[language]
-  if (project.slug === 'x5') return <X5Case project={project} language={language} />
+  if (project.slug === 'x5') return <X5Case language={language} />
   if (project.slug === 'magnit-restaurants') return <MagnitFoodCase project={project} language={language} />
   if (project.slug === 'magnit-parcels') return <MagnitParcelsCase project={project} language={language} />
-  if (project.slug === 'seetoo') return <SeeTooCase project={project} language={language} />
+  if (project.slug === 'seetoo') return <SeeTooCase language={language} />
   return <article className="case">
     <a className="case-back" href="#projects"><Icon name="back" />{t.back}</a>
     <p className="project-category">{t.filters[project.category]} · {project.role}</p>
@@ -120,7 +120,8 @@ export function App() {
   const projectHash = ['#/projects/seetoo-booking', '#/projects/seetoo-admin'].includes(hash) ? '#/projects/seetoo' : hash
   const mergedHash = ['#/projects/magnit-post-checkout', '#/projects/magnit-cosmetic'].includes(projectHash) ? '#/projects/magnit-checkout' : projectHash
   const resolvedHash = mergedHash === '#/projects/magnit-restaurants-admin' ? '#/projects/magnit-restaurants' : mergedHash
-  const project = projects.find(item => resolvedHash === `#/projects/${item.slug}`)
+  const projectRoute = resolvedHash.replace(/^#\/projects\/(x5|seetoo)-preview$/, '#/projects/$1')
+  const project = projects.find(item => projectRoute === `#/projects/${item.slug}`)
   const allProjectsPage = hash === '#/projects'
   const revealRef = useScrollReveal(project?.slug ?? (allProjectsPage ? 'all-projects' : 'home'))
   const t = copy[language]
