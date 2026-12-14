@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { portfolioFigmaUrl, professionalProfile, projects, type Language } from '../content'
 import { articlesUrl, copy } from '../i18n'
 import { Icon } from './Icon'
@@ -106,6 +106,35 @@ function WorkSample({ kind, ru }: { kind: string; ru: boolean }) {
 export function About({ language }: { language: Language }) {
   const t = copy[language]
   const profile = t.profile
+  const scroll = useRef<AbortController | null>(null)
+  useEffect(() => () => scroll.current?.abort(), [])
+
+  function alignExample(summary: HTMLElement) {
+    scroll.current?.abort()
+    const controller = new AbortController()
+    scroll.current = controller
+    const { signal } = controller
+    for (const event of ['pointerdown', 'wheel', 'touchmove', 'keydown']) {
+      window.addEventListener(event, () => controller.abort(), { signal, passive: true })
+    }
+
+    const start = summary.getBoundingClientRect().top
+    const target = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const duration = reduced ? 0 : 500
+    const started = performance.now()
+
+    // The previous panel can still be shrinking above the selected heading.
+    function follow(now: number) {
+      if (signal.aborted || !summary.isConnected) return
+      const progress = duration ? Math.min(1, Math.max(0, now - started) / duration) : 1
+      const top = start + (target - start) * (1 - Math.cos(Math.PI * progress)) / 2
+      window.scrollBy({ top: summary.getBoundingClientRect().top - top, behavior: 'instant' })
+      if (progress < 1) requestAnimationFrame(follow)
+      else controller.abort()
+    }
+    requestAnimationFrame(follow)
+  }
   return <section id="about" className="section about-section" aria-labelledby="about-title">
     <div className="about-heading">
       <h2 className="section-title" id="about-title">{t.about}</h2>
@@ -113,9 +142,10 @@ export function About({ language }: { language: Language }) {
     </div>
     <div className="work-path">
       {profile.sections.map((step,i) => <details key={step.icon} name="work-examples" open={i===0}>
-        <summary>
+        <summary onClick={event => alignExample(event.currentTarget)}>
           <span className="work-number">0{i+1}</span>
-          <span>{step.label}</span>
+          <span className="work-label">{step.label}</span>
+          <span className="work-short-label">{step.shortLabel}</span>
           <span className="work-client">{step.link.split(' · ')[0]}</span>
           <span className="work-toggle" aria-hidden="true"/>
         </summary>
