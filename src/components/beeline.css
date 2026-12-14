@@ -1,0 +1,46 @@
+.xp.bee { --accent:#ffc800 }
+.bee-cover { background:#ffc800 url('../assets/projects/beeline.webp') center/cover; border-radius:var(--radius-block); aspect-ratio:1.75; padding:5%; display:flex; align-items:end; color:#171717 }
+.bee-cover h2 { width:48%; font-size:clamp(18px,4.5vw,70px); text-wrap:initial }
+.bee-links { display:flex; flex-wrap:wrap; column-gap:28px }
+.bee-demo,.bee-tests { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,4vw,70px); margin-top:36px }
+.bee-demo {
+  --background:#ffc800; --text:#161616; --muted:#666; --line:#e6e6e6;
+  gap:0; color:var(--text); background:white; border:1px solid #0001; border-radius:var(--radius-block); overflow:hidden;
+}
+.bee-form { padding:clamp(20px,3.5vw,52px); align-self:center }
+.bee-brand { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:32px; font-size:13px; color:var(--muted) }
+.bee-brand svg { display:block; width:clamp(100px,13vw,148px); height:auto; color:#111 }
+.bee-form fieldset { display:flex; flex-wrap:wrap; gap:8px; border:0; padding:0; margin:0; min-width:0 }
+.bee-form fieldset+fieldset { margin-top:24px }
+.bee-form legend { padding:0; font-size:18px; font-weight:700; margin-bottom:12px; letter-spacing:-.025em }
+.bee-form button { border:0; padding:12px 14px; min-height:44px; border-radius:30px; background:#f2f3f5; font-size:14px; font-weight:600; color:inherit; transition:background .18s }
+.bee-form button:hover { background:#e5e6e8 }
+.bee-form button[aria-pressed=true] { background:#ffc800; color:#111; opacity:1 }
+.bee-multi button { display:flex; align-items:center; gap:7px; padding-inline:12px }
+.bee-multi button::before { content:''; width:15px; height:15px; border-radius:5px; box-shadow:inset 0 0 0 1.5px #aaa }
+.bee-multi button[aria-pressed=true]::before { background:#181818; box-shadow:none; content:'✓'; color:white; font-size:11px; line-height:15px }
+.bee-preview { display:grid; align-items:center; padding:clamp(24px,4vw,70px); background:repeating-radial-gradient(ellipse 105% 82% at 0 -12%,#ffc800 0 34%,#181818 34.3% 45%,#ffc800 45.3% 56%) }
+.bee-paper { background:linear-gradient(225deg,transparent 23px,white 23.5px); position:relative; padding:clamp(22px,3vw,42px); filter:drop-shadow(0 10px 12px #29180025); border-radius:14px 0 14px 14px }
+.bee-paper::before { content:''; position:absolute; top:0; right:0; width:33px; height:33px; background:linear-gradient(45deg,#dedede 50%,transparent 51%); border-bottom-left-radius:7px }
+.bee-paper small { margin-bottom:8px }
+.bee-paper dl { margin-top:20px }
+.bee-paper dl div { padding:14px 0 }
+.bee-paper .xp-doc { margin-top:12px; background:#181818; color:white; border-radius:32px; padding:14px 18px; font-size:14px; justify-content:center; width:100% }
+.bee .bee-paper .xp-doc:hover { color:#ffc800; text-decoration:none }
+@media(max-width:400px) {
+  .bee-form { padding:18px 14px }
+  .bee-form button { font-size:13px; padding-inline:10px }
+  .bee-multi button { gap:4px; padding-inline:8px }
+  .bee-preview { padding:18px }
+}
+.bee .xp-doc:hover { color:inherit; text-decoration:underline; text-underline-offset:4px }
+.bee-tests>div { border-top:3px solid var(--accent); padding-top:24px; display:flex; flex-direction:column; align-items:start }
+.bee-tests p { flex:1 }
+.bee .xp-outcome { background:#202020 }
+.bee .xp-outcome p { color:#eee }
+.bee .xp-outcome :is(small,a) { color:var(--accent) }
+@media(max-width:700px) {
+  .bee-demo,.bee-tests { grid-template-columns:1fr }
+  .bee-cover { aspect-ratio:1.5 }
+  .bee-cover h2 { font-size:5.2vw; width:51% }
+}

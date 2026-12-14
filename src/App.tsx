@@ -8,16 +8,17 @@ import { copy, localize } from './i18n'
 import { Icon } from './components/Icon'
 import { ContactLinks } from './components/ContactLinks'
 import { ArtIcon } from './components/ArtIcon'
-import { ProjectCover, Projects } from './components/Projects'
+import { ProjectCover } from './components/ProjectCover'
+import { Projects } from './components/Projects'
 import { About, ProfileOverview } from './components/About'
 import { X5Case } from './components/X5Case'
 import { SeeTooCase } from './components/SeeTooCase'
 import { MagnitFoodCase } from './components/MagnitFoodCase'
+import { BeelineCase } from './components/BeelineCase'
+import { MagnitCheckoutCase } from './components/MagnitCheckoutCase'
 import { MagnitParcelsCase } from './components/MagnitParcelsCase'
 
 type Theme = 'light' | 'dark'
-
-const headHunterResume = import.meta.env.VITE_HEADHUNTER_RESUME_URL || headHunterResumeUrl
 
 function stored(key: string) {
   try { return localStorage.getItem(`portfolio.${key}`) } catch { return null }
@@ -64,7 +65,8 @@ function Hero({ language }: { language: Language }) {
             <ArtIcon name="resume" />{t.resume}
           </a>
           <span className="resume-divider" aria-hidden="true" />
-          <a className="button button--plain" href={headHunterResume} target="_blank" rel="noreferrer">
+          <a className="button button--plain" href={headHunterResumeUrl} target="_blank" rel="noreferrer">
+            <img className="art-icon hh-logo" src={`${import.meta.env.BASE_URL}art/hh.png`} alt="" />
             {t.headHunterResume}<Icon name="external" size={16} />
           </a>
         </div>
@@ -84,6 +86,8 @@ function ProjectPage({ project, language }: { project: Project; language: Langua
   const t = copy[language]
   if (project.slug === 'x5') return <X5Case language={language} />
   if (project.slug === 'magnit-restaurants') return <MagnitFoodCase project={project} language={language} />
+  if (project.slug === 'beeline') return <BeelineCase language={language} />
+  if (project.slug === 'magnit-checkout') return <MagnitCheckoutCase language={language} />
   if (project.slug === 'magnit-parcels') return <MagnitParcelsCase project={project} language={language} />
   if (project.slug === 'seetoo') return <SeeTooCase language={language} />
   return <article className="case">
@@ -96,13 +100,7 @@ function ProjectPage({ project, language }: { project: Project; language: Langua
     </div>
     <p className="case-description">{localize(project.description, language)}</p>
     <ProjectCover project={project} language={language} />
-    {project.slug === 'magnit-checkout' ? <div className="merged-case-sources" aria-label={language === 'ru' ? 'Макеты трёх направлений' : 'Designs for all three flows'}>
-      {[
-        { node: '1010:24075', label: ['Оформление и оплата заказа', 'Checkout and payment'] },
-        { node: '2989:202462', label: ['Отслеживание статуса заказа', 'Order status tracking'] },
-        { node: '2349:210208', label: ['Магнит Косметик', 'Magnit Cosmetic'] },
-      ].map(source => <a key={source.node} className="button button--plain" href={figma(source.node)} target="_blank" rel="noreferrer">{source.label[language === 'ru' ? 0 : 1]} · Figma<Icon name="external" /></a>)}
-    </div> : <a className="button button--plain" href={figma(project.node)} target="_blank" rel="noreferrer">{t.caseSource}<Icon name="external" /></a>}
+    <a className="button button--plain" href={figma(project.node)} target="_blank" rel="noreferrer">{t.caseSource}<Icon name="external" /></a>
   </article>
 }
 
@@ -125,6 +123,14 @@ export function App() {
   const allProjectsPage = hash === '#/projects'
   const revealRef = useScrollReveal(project?.slug ?? (allProjectsPage ? 'all-projects' : 'home'))
   const t = copy[language]
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) entry.target.classList.toggle('in-view', entry.isIntersecting)
+    })
+    document.querySelectorAll('#contact, #about').forEach(section => observer.observe(section))
+    return () => observer.disconnect()
+  }, [project, allProjectsPage])
 
   useEffect(() => {
     let previous = window.scrollY

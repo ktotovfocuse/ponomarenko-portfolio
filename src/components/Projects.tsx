@@ -1,5 +1,6 @@
-import { projects, type Filter, type Language, type Localized, type Project } from '../content'
+import { projects, type Filter, type Language } from '../content'
 import { copy, localize } from '../i18n'
+import { ProjectCover } from './ProjectCover'
 import { Icon } from './Icon'
 
 const categories = ['systems', 'product', 'startups'] as const
@@ -11,65 +12,7 @@ const orderedProjects = [
   ...projects.filter(project => project.slug !== 'x5' && project.category === 'product'),
   ...projects.filter(project => project.slug !== 'x5' && project.category !== 'product'),
 ]
-const artwork = import.meta.glob<string>('/src/assets/projects/*.webp', {
-  eager: true, query: '?url', import: 'default',
-})
-
-const featured: Record<string, { title: Localized; result: Localized; screens?: string[] }> = {
-  x5: {
-    title: ['X5 · Дизайн-система', 'X5 · Design system'],
-    result: ['5 продуктов · −50% трудозатрат на iOS и Android · 8 человек в команде', '5 products · 50% less iOS and Android development effort · Team of 8'],
-  },
-  seetoo: {
-    title: ['SeeToo · Бронь столиков', 'SeeToo · Reservations'],
-    result: ['2 платформы с нуля · 8 месяцев до выхода приложения в сторы', '2 platforms from scratch · 8 months to app store launch'],
-    screens: ['seetoo-booking', 'seetoo-order'],
-  },
-  'magnit-restaurants': {
-    title: ['Магнит · Готовые блюда', 'Magnit · Meal delivery'],
-    result: ['2 MVP переданы в разработку · Панель за 5 месяцев, приложение за 6', '2 MVPs handed off · Dashboard in 5 months, app in 6'],
-    screens: ['magnit-food-restaurants', 'magnit-food-menu'],
-  },
-  'magnit-parcels': {
-    title: ['Магнит · Доставка посылок', 'Magnit · Parcel delivery'],
-    result: ['3 месяца на проектирование · Меньше 6 месяцев до запуска PWA', '3 months for design · PWA launched in under 6 months'],
-    screens: ['parcel-home', 'parcel-delivery'],
-  },
-}
-
-function FeaturedCover({ project, language }: { project: Project; language: Language }) {
-  const { title, result, screens } = featured[project.slug]
-  const slug = project.slug === 'seetoo' ? 'seetoo-booking' : project.slug
-  return <div className={`feature-cover feature-${project.slug}`}>
-    <img className="cover-photo" src={artwork[`/src/assets/projects/${slug}.webp`]} alt="" loading="lazy" />
-    <div className="feature-art" aria-hidden="true">
-      {screens ? screens.map(screen => <span className="feature-phone" key={screen}>
-        <img src={`${import.meta.env.BASE_URL}art/${screen}.png`} alt="" loading="lazy" />
-      </span>) : <div className="feature-themes">
-        {(language === 'ru' ? ['Пятёрочка', 'Перекрёсток', 'Чижик'] : ['Pyaterochka', 'Perekrestok', 'Chizhik']).map(name =>
-          <span key={name}>{name}<b>{language === 'ru' ? 'Продолжить' : 'Continue'} →</b></span>)}
-      </div>}
-    </div>
-    <div className="feature-caption">
-      <h3>{localize(title, language)}</h3>
-      <p>{localize(result, language)}</p>
-    </div>
-    <span className="feature-arrow"><Icon name="external" /></span>
-  </div>
-}
-
-export function ProjectCover({ project, language }: { project: Project; language: Language }) {
-  const name = localize(project.name, language)
-  const source = artwork[`/src/assets/projects/${project.slug === 'seetoo' ? 'seetoo-booking' : project.slug}.webp`]
-
-  return <div className={`cover cover--${project.brand}`}>
-    {source && <img className="cover-photo" src={source} alt="" loading="lazy" decoding="async" />}
-    <div className="cover-copy">
-      <h3>{name}</h3>
-      <p>{localize(project.summary ?? project.description, language)}</p>
-    </div>
-  </div>
-}
+const featured = new Set(['x5', 'seetoo', 'magnit-restaurants', 'magnit-parcels'])
 
 export function Projects({ language, selection, setSelection, expanded, setExpanded, allPage = false }: {
   language: Language
@@ -91,8 +34,8 @@ export function Projects({ language, selection, setSelection, expanded, setExpan
     (!hasPlatform || project.platforms?.some(isSelected)),
   )
   const showcase = isUnfiltered && !allPage
-  const highlights = showcase ? matching.filter(project => featured[project.slug]) : []
-  const visible = !showcase ? matching : expanded ? matching.filter(project => !featured[project.slug]) : []
+  const highlights = showcase ? matching.filter(project => featured.has(project.slug)) : []
+  const visible = !showcase ? matching : expanded ? matching.filter(project => !featured.has(project.slug)) : []
 
   return <section className="section" id="projects" aria-labelledby="projects-heading">
     <div className="projects-heading">
@@ -122,7 +65,7 @@ export function Projects({ language, selection, setSelection, expanded, setExpan
     {showcase && <div className="project-grid feature-grid">
       {highlights.map(project => <article key={project.slug} className="project-card">
         <a href={`#/projects/${project.slug}`} className="project-link">
-          <FeaturedCover project={project} language={language} />
+          <ProjectCover highlight project={project} language={language} />
         </a>
       </article>)}
     </div>}

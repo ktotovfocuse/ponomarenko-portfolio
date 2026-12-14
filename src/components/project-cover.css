@@ -1,0 +1,100 @@
+.cover {
+  position:relative; isolation:isolate; container-type:inline-size; overflow:hidden;
+  border-radius:var(--radius-block); background:var(--base); color:#fff;
+  display:flex; flex-direction:column; height:100%; transition:box-shadow .24s;
+}
+.poster-stage { position:absolute; inset:0; overflow:hidden; background:#26262a }
+.poster-stage::after {
+  content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(to bottom,transparent 19cqw,#00000008 26cqw,#00000021 33cqw,#00000050 40cqw,#00000085 47cqw,#000000aa 54cqw,#000000bd 61cqw,#000000cc 72cqw,#000000d6);
+}
+.poster-photo { filter:saturate(.78) }
+.poster-art { filter:saturate(.88) }
+.poster-photo,.poster-art { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.poster-art { height:51cqw; transition:transform .45s cubic-bezier(.25,.7,.25,1) }
+.poster-brand,.poster-arrow { position:absolute; top:4cqw; display:flex; align-items:center; height:8cqw }
+.poster-brand { left:5cqw; gap:1.6cqw; font-size:5.7cqw; font-weight:750; letter-spacing:-.05em }
+.poster-brand img { height:7cqw; max-width:32cqw; object-fit:contain }
+.poster-arrow { right:4cqw; width:8cqw; border-radius:50%; justify-content:center; background:#ffffffeb; color:#161616; box-shadow:0 1cqw 3cqw #1112 }
+.poster-arrow svg { width:4.7cqw; height:4.7cqw }
+.poster-copy { padding:2.5cqw 5.5cqw 5cqw; min-height:26cqw; margin-top:51cqw; position:relative }
+.poster-copy h3 { font-size:7.1cqw; line-height:1.05; letter-spacing:-.04em }
+.poster-copy p { margin-top:1.7cqw; font-size:clamp(13px,4.2cqw,20px); line-height:1.3; opacity:.87; text-wrap:pretty }
+.feature-grid .poster-copy p { font-size:clamp(13px,3.55cqw,19px); max-width:42ch }
+.feature-grid .poster-copy { min-height:24cqw }
+.case .cover { margin-top:30px; height:auto; max-width:650px }
+.case .poster-arrow { display:none }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .project-link:is(:hover,:focus-visible) .poster-art { transform:scale(1.055) translateY(-1%) }
+}
+.poster-x5 { --base:#192e26 }
+.poster-x5 .poster-stage { background:linear-gradient(125deg,#d2e1cd,#98b59c 43%,#416654 85%) }
+.poster-themes { position:absolute; top:22%; left:19%; width:63%; transform:rotate(-7deg); display:grid; gap:1.4cqw }
+.poster-themes span { display:flex; justify-content:space-between; align-items:center; padding:1.4cqw 2cqw 1.4cqw 3cqw; font-size:3.5cqw; font-weight:700; letter-spacing:-.035em; color:#202020; background:white; border-radius:2.6cqw; box-shadow:0 2cqw 4cqw #103d1833 }
+.poster-themes b { width:47%; text-align:center; font-size:2.6cqw; border-radius:6cqw; padding:1.8cqw 0; color:white; background:#e5261a }
+.poster-themes span:nth-child(2) b { background:#00864d }
+.poster-themes span:last-child b { background:#ffda00; color:#202020 }
+.poster-phone { position:absolute; top:17%; width:34%; border:1cqw solid #181818; border-radius:5cqw; background:white; box-shadow:0 3cqw 6cqw #0004,0 0 0 .25cqw #ffffff80; overflow:hidden }
+.poster-phone img { width:100%; display:block }
+.poster-seetoo { --base:#23171a }
+.poster-seetoo .poster-photo { filter:brightness(.65) }
+.poster-seetoo .poster-brand img { height:8cqw }
+.poster-seetoo .poster-phone { left:19%; top:34%; transform:rotate(-10deg) }
+.poster-seetoo .poster-phone+.poster-phone { left:51%; top:13%; transform:rotate(8deg) }
+.poster-magnit-restaurants { --base:#341f1c }
+.poster-mark svg { display:block; width:31cqw; height:auto; color:white; --background:#c6121a }
+.poster-magnit-restaurants .poster-phone { left:13%; top:31%; width:36%; transform:rotate(-9deg) }
+.poster-magnit-parcels { --base:#332720 }
+.poster-magnit-parcels .poster-stage { background:linear-gradient(112deg,#efd6b8 0 53%,#dcb591 53% 54%,#eacbaa 54%) }
+.poster-magnit-parcels .poster-phone { left:18%; top:32%; transform:rotate(8deg) }
+.poster-magnit-parcels .poster-label { position:absolute; right:6%; bottom:17%; background:white; border-radius:1cqw; padding:2cqw; transform:rotate(-10deg); font:700 3.6cqw/1 system-ui; color:black; box-shadow:0 1cqw 2cqw #75360025 }
+.poster-label::after { content:''; display:block; height:6cqw; margin-top:1cqw; background:repeating-linear-gradient(90deg,black 0 .6cqw,transparent .6cqw 1cqw,black 1cqw 1.2cqw,transparent 1.2cqw 2cqw) }
+.poster-magnit-checkout { --base:#381a21 }
+.poster-count { position:absolute; left:8%; bottom:22%; background:white; color:#d81521; font-size:5cqw; font-weight:700; border-radius:6cqw; padding:2cqw 4cqw; transform:rotate(-7deg) }
+.poster-beeline { --base:#2a251b }
+.poster-beeline .poster-stage { background:repeating-radial-gradient(ellipse 96% 120% at 0 -12%,#e7c56e 0 48%,#252324 48.4% 68%,#e7c56e 68.5% 90%) }
+.poster-sheet { color:#181818; position:absolute; width:43%; top:19%; right:17%; height:100%; background:white; padding:5cqw; border-radius:2cqw; font-size:6cqw; font-weight:800; transform:rotate(11deg); box-shadow:-2cqw 2cqw #eee,0 2cqw 6cqw #0004 }
+.poster-sheet i { display:block; background:#ddd; height:1.2cqw; margin-top:3cqw }
+.poster-sheet b { position:absolute; right:10%; top:42%; width:12cqw; text-align:center; line-height:12cqw; border-radius:50%; background:#ffc800 }
+.poster-vtb { --base:#14253f }
+.poster-vtb .poster-brand img { filter:brightness(0) invert(1) }
+.poster-bars { position:absolute; bottom:10%; left:-5%; transform:skew(-22deg) }
+.poster-bars i { display:block; height:5cqw; width:54cqw; margin:2cqw; background:linear-gradient(90deg,#0473dc,#29c9ff) }
+.poster-gamebrows { --base:#1c1c30 }
+.poster-keys { position:absolute; bottom:21%; left:6%; display:flex; gap:2cqw; transform:rotate(-9deg) }
+.poster-keys i { background:#6b55fa; color:white; border-radius:2cqw; width:11cqw; text-align:center; line-height:10cqw; font-size:5cqw; font-style:normal; box-shadow:0 1.3cqw #100d25 }
+.poster-keys i:nth-child(2) { background:white; color:#5549f4 }
+.poster-keys i:last-child { background:#15142b }
+.poster-wildberries { --base:#321c3a }
+.poster-wildberries .poster-stage { background:linear-gradient(130deg,#aa4c86,#813b88 55%,#512565) }
+.poster-wildberries .poster-brand img { border-radius:2cqw }
+.poster-modes { display:flex; position:absolute; left:19%; top:30%; transform:rotate(-7deg); box-shadow:0 3cqw 6cqw #37003940; border-radius:4cqw; overflow:hidden }
+.poster-modes span { background:white; color:#20132b; padding:3cqw 5cqw; font-size:13cqw; font-weight:650; letter-spacing:-.07em }
+.poster-modes span+span { background:#23152c; color:white }
+.poster-modes i { display:block; width:12cqw; height:5.8cqw; border-radius:4cqw; background:#ddd; padding:.7cqw }
+.poster-modes i::before { content:''; display:block; border-radius:50%; width:4.4cqw; height:4.4cqw; background:white }
+.poster-modes span+span i { background:#e723b6 }
+.poster-modes span+span i::before { margin-left:auto }
+.poster-magnit-system { --base:#352025 }
+.poster-magnit-system .poster-stage { background:radial-gradient(#e3061325 .35cqw,transparent .4cqw) 0 0/4cqw 4cqw,#e4c8c8 }
+.poster-kit { position:absolute; left:17%; top:26%; display:grid; grid-template-columns:26cqw 16cqw 16cqw; gap:2cqw; transform:rotate(-6deg); font-size:7cqw }
+.poster-kit span { display:grid; place-items:center; height:14cqw; background:white; color:#e30613; border-radius:4cqw; font-weight:700; box-shadow:0 2cqw 3cqw #83030d15 }
+.poster-kit span:first-child { grid-row:span 2; height:auto; color:#262626; font-size:12cqw }
+.poster-kit span:last-child { grid-column:span 2; font-size:4cqw; background:#e30613; color:white }
+.poster-go-money { --base:#17312c }
+.poster-go-money .poster-stage { background:linear-gradient(135deg,#acd5c7,#438573); color:#17312c }
+.poster-go-money .poster-brand { color:#17312c }
+.poster-cards span { position:absolute; width:52%; height:67%; background:#144c42; transform:rotate(-17deg); left:13%; top:40%; border-radius:4cqw; box-shadow:0 2cqw 6cqw #053b2f55 }
+.poster-cards span+span { background:linear-gradient(110deg,#cdfeda,#7bebbc); left:39%; top:27%; transform:rotate(12deg); padding:3cqw 4cqw; font-size:7cqw; font-weight:850; letter-spacing:-.09em }
+.poster-cards i { position:absolute; bottom:12%; right:10%; width:9cqw; height:9cqw; background:#103d34; border-radius:50%; box-shadow:-5cqw 0 #fff }
+.poster-iyno { --base:#172a39 }
+.poster-iyno .poster-brand { background:#061b30; padding:2cqw; border-radius:1.5cqw; height:10cqw }
+.poster-iyno .poster-brand img { filter:brightness(16) grayscale(1) contrast(2); mix-blend-mode:screen; height:5.5cqw }
+.poster-iyno .poster-plan { position:absolute; inset:0; background:repeating-linear-gradient(90deg,#b2edff55 0 1px,transparent 1px 8cqw),repeating-linear-gradient(#b2edff55 0 1px,transparent 1px 8cqw),#00589880; clip-path:polygon(0 0,68% 0,35% 100%,0 100%) }
+.poster-dream-flat { --base:#332820 }
+.poster-dream-flat .poster-brand { color:white; text-shadow:0 1px 8px #0008; font-weight:550 }
+.poster-swatches { display:flex; position:absolute; left:6%; bottom:18%; padding:1.5cqw; border-radius:8cqw; gap:1cqw; background:white }
+.poster-swatches i { width:7cqw; height:7cqw; border-radius:50%; background:#c9ab91 }
+.poster-swatches i:nth-child(2) { background:#834528 }
+.poster-swatches i:nth-child(3) { background:#e7d5be }
+.poster-swatches i:last-child { background:#545a47 }

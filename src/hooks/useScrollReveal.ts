@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef } from 'react'
 const targets = [
   '.profile-overview', '.company-section', '.projects-heading', '.filters', '.project-card', '.more',
   '.about-heading', '.about-lead',
-  '.about-reason', '.about-footer', '.contact-intro', '.contact-method',
+  '.work-path', '.about-footer', '.contact-intro', '.contact-method',
   '.x5-heading', '.x5-cover', '.x5-facts > div', '.x5-body > section',
   '.x5-body > .seetoo-screen-section', '.x5-contact', '.x5-next',
   '.case > h1', '.case-coming-soon',
@@ -36,7 +36,7 @@ export function useScrollReveal(page: string) {
         if (preference.matches || element.getBoundingClientRect().top < innerHeight - 24) continue
         element.classList.add('scroll-reveal')
         const parent = element.parentElement
-        if (parent?.matches('.project-grid, .about-reasons, .contact-methods')) {
+        if (parent?.matches('.project-grid, .contact-methods')) {
           const columns = Math.max(1, getComputedStyle(parent).gridTemplateColumns.split(' ').length)
           const index = Array.from(parent.children).indexOf(element)
           element.style.setProperty('--reveal-delay', `${(index % columns) * 65}ms`)

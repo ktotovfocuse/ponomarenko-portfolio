@@ -163,6 +163,6 @@ export function MagnitParcelsCase({project,language}:{project:Project;language:L
       <p>{t('За первые три месяца я подготовил концепцию, сценарии и макеты. С разработчиками согласовал требования и порядок релизов. До запуска команда успела проработать путь от оформления до вручения, а также отмену и возврат.','In the first three months I prepared the concept, flows and designs. I agreed on requirements and release sequencing with engineering. Before launch we covered the full journey, including cancellations and returns.')}</p>{link()}
     </section>
     <aside className="x5-contact"><h2>{t('Обсудим ваш продукт','Let’s discuss your product')}</h2><a className="button" href={'https://t.me/'+contacts.telegram} target="_blank" rel="noreferrer">{t('Написать мне','Message me')}<Icon name="external"/></a></aside>
-    <a className="xp-next" href="#/projects/magnit-checkout"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('Магнит · Оформление и оплата','Magnit · Checkout and payment')} ↗</h2></div></a>
+    <a className="xp-next" href="#/projects/magnit-checkout"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('Магнит · Единая корзина','Magnit · Unified cart')} ↗</h2></div></a>
   </article>
 }
