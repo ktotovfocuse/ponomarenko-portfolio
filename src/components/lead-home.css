@@ -1,0 +1,143 @@
+.availability { display:flex; align-items:center; gap:10px; font-size:14px; font-weight:550; margin-bottom:22px }
+.availability::before { content:''; width:9px; height:9px; border-radius:50%; background:#20a665; box-shadow:0 0 0 4px #20a6651a }
+@media (prefers-reduced-motion:no-preference) {
+  .availability::before { animation:availability-pulse 2.4s ease-out infinite }
+}
+@keyframes availability-pulse {
+  0%, 100% { box-shadow:0 0 0 4px #20a6651a, 0 0 0 2px #20a66500 }
+  15% { box-shadow:0 0 0 4px #20a6651a, 0 0 0 3px #20a66545 }
+  85% { box-shadow:0 0 0 4px #20a6651a, 0 0 0 11px #20a66500 }
+}
+.lead-hero h1 { font-size:min(6.85vw,98px); letter-spacing:-.06em; line-height:.97 }
+.lead-hero .hero-intro { max-width:42ch; font-weight:400; text-wrap:pretty }
+.hero-actions.lead-actions { width:fit-content; max-width:100%; gap:8px }
+.lead-actions > div:first-child { display:flex; flex-wrap:wrap; gap:10px }
+.lead-social { display:grid; grid-template-columns:repeat(3,1fr); width:100% }
+.lead-social a {
+  position:relative; display:flex; align-items:center; justify-content:center; gap:6px;
+  min-height:44px; font-size:14px; font-weight:550; border-radius:24px;
+}
+.lead-social a + a::before {
+  content:''; position:absolute; left:0; height:16px;
+  border-left:1px solid color-mix(in srgb,var(--text) 16%,transparent);
+}
+.lead-social svg { color:var(--muted) }
+.lead-social a:hover { text-decoration:underline; text-underline-offset:4px }
+.lead-social a:hover svg { color:inherit }
+.project-grid.lead-grid {
+  --outer:clamp(26px,4vw,40px);
+  --inner:5px;
+  gap:6px;
+}
+.lead-grid .project-link { border-radius:var(--inner) }
+.lead-grid .cover { border-radius:inherit }
+.lead-grid .project-link:is(:hover,:focus-visible) { transform:none }
+.lead-grid article:first-child .project-link { border-top-left-radius:var(--outer) }
+.lead-grid article:last-child .project-link { border-bottom-right-radius:var(--outer) }
+@media (min-width:761px) {
+  .lead-grid article:nth-child(2) .project-link { border-top-right-radius:var(--outer) }
+  .lead-grid article:nth-child(3) .project-link { border-bottom-left-radius:var(--outer) }
+  .project-grid.lead-grid { grid-template-columns:repeat(12,minmax(0,1fr)) }
+  .lead-grid article { grid-column:span 5; min-height:clamp(300px,36vw,500px) }
+  .lead-grid article:first-child,.lead-grid article:last-child { grid-column:span 7 }
+  .lead-grid .poster-copy { margin-top:auto; min-height:0; padding:clamp(20px,2.4vw,36px) }
+  .lead-grid .poster-copy h3 { font-size:clamp(24px,3vw,44px) }
+  .lead-grid .poster-copy p { font-size:clamp(14px,1.52vw,20px); margin-top:8px }
+  .lead-grid .poster-stage::after { background:linear-gradient(transparent 24%,#0001 36%,#0006 54%,#000b 72%,#000d) }
+  .lead-grid .poster-art { height:64% }
+}
+@media (max-width:760px) {
+  .lead-grid article:first-child .project-link { border-top-right-radius:var(--outer) }
+  .lead-grid article:last-child .project-link { border-bottom-left-radius:var(--outer) }
+  .project-grid.lead-grid,.project-grid.lead-list { grid-template-columns:1fr }
+}
+@media (max-width:680px) {
+  .lead-hero h1 { font-size:11.2vw }
+  .lead-actions .button { padding-inline:clamp(8px,3vw,18px); font-size:clamp(13px,3.7vw,15px); gap:6px }
+  .lead-actions .button .art-icon { width:20px }
+}
+@media (max-width:365px) {
+  .hero-actions.lead-actions,.lead-actions > div:first-child,.lead-actions .button { width:100% }
+  .lead-social a { font-size:13px; gap:4px }
+}
+.lead-cards { display:grid; gap:16px; margin-top:32px }
+.career-layout { margin-top:4px }
+.career-picker .filter { gap:14px }
+@media (min-width:820px) and (max-width:980px) {
+  .career-picker .filter { padding-inline:10px }
+}
+.career-mark { width:26px; height:26px; overflow:hidden; flex:none }
+.career-mark img { width:100%; height:100%; object-fit:contain }
+/* Show just the symbol from the horizontal company lockups. */
+.career-mark:is([data-company=magnit-checkout],[data-company=iyno],[data-company=vtb],[data-company=beeline]) img { object-fit:cover; object-position:left top }
+.career-mark[data-company=beeline] { height:25px }
+.career-mark[data-company=vtb] img { height:31px }
+.career-mark[data-company=magnit-checkout] { height:23.4px }
+.career-mark[data-company=vtb] { height:16px }
+.career-mark[data-company=iyno] { width:23px; height:25px; border-radius:4px }
+.career-mark[data-company=iyno] img { filter:brightness(1.7) }
+.career-mark[data-company=x5] { width:31px }
+[data-theme=dark] .career-mark[data-company=x5] { filter:brightness(2.5) }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .career-mark { transition:transform .22s ease }
+  .career-picker button:hover .career-mark { transform:translateY(-2px) scale(1.05) }
+}
+.career-panel,.lead-cards article { background:var(--surface); border-radius:var(--radius-block); padding:clamp(24px,3.2vw,48px) }
+.career-panel { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:clamp(20px,3vw,44px); align-items:center }
+/* All descriptions share one grid cell so the longest determines the height. */
+.career-copy { display:grid; min-width:0 }
+.career-copy article { grid-area:1/1; display:flex; flex-direction:column; align-items:start }
+.career-copy article[aria-hidden=true] { visibility:hidden }
+.career-logo { display:flex; align-items:center; height:48px; margin-bottom:20px }
+.career-preview {
+  container-type:inline-size; display:flex; justify-content:center; gap:3%; align-items:center;
+  min-width:0; min-height:0; width:100%; aspect-ratio:1.55;
+}
+.career-preview a[target] { cursor:zoom-in }
+.career-preview img { display:block; width:100%; height:auto }
+.device-phone,.device-laptop {
+  display:block; position:relative; flex:none;
+  filter:drop-shadow(0 1.6cqw 1.5cqw #1112);
+}
+.device-phone { width:30% }
+.device-phone:nth-child(2) { width:32%; z-index:1 }
+[data-company=magnit-checkout] .device-phone:first-child { left:3%; rotate:-5deg }
+[data-company=magnit-checkout] .device-phone:last-child { right:3%; rotate:5deg }
+.device-laptop { width:96% }
+@media(max-width:760px) {
+  .career-panel { grid-template-columns:100%; gap:24px }
+  .career-preview { width:min(100%,440px); justify-self:center }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .career-copy article[aria-hidden=false],.career-preview a { animation:career-fade .22s ease-out }
+  @keyframes career-fade { from { opacity:0 } }
+}
+.career-logo img { width:auto; height:40px; max-width:150px; object-fit:contain; object-position:left }
+[data-theme=dark] .career-logo img { background:white; padding:8px 12px; height:56px; border-radius:12px }
+[data-theme=dark] .career-mark[data-company=beeline] { border-radius:50%; background:white }
+/* The original IYNO artwork has an opaque black matte. */
+.career-logo[data-company=iyno] { width:fit-content; background:#061b30; border-radius:12px; padding:11px 16px; isolation:isolate }
+.career-logo[data-company=iyno] img { height:26px; background:transparent; padding:0; border-radius:0; filter:brightness(16) grayscale(1) contrast(2); mix-blend-mode:screen }
+.career-panel h3,.lead-cards h3 { font-size:clamp(22px,2.2vw,32px); line-height:1.12; letter-spacing:-.04em }
+.career-panel p,.lead-cards p { color:var(--muted); line-height:1.5; margin-top:12px; font-size:clamp(16px,1.4vw,19px) }
+.career-panel .about-link { margin-top:auto; padding-top:24px }
+[data-brand=magnit] { --tone:#ed2424 }
+[data-brand=x5] { --tone:#47a332 }
+[data-brand=seetoo] { --tone:#ee335b }
+.step-result { border-left:3px solid var(--tone); padding-left:14px; margin:18px 0; font-weight:600; line-height:1.4 }
+.lead-cards { grid-template-columns:repeat(3,1fr) }
+.lead-cards article { padding:clamp(22px,2.3vw,36px) }
+.lead-cards img { width:72px; height:72px; object-fit:contain; margin-bottom:24px }
+@media (max-width:780px) {
+  .lead-cards { grid-template-columns:1fr }
+  .lead-cards article { display:grid; grid-template-columns:48px 1fr; align-items:center; gap:12px }
+  .lead-cards img { width:48px; height:48px; margin:0 }
+  .lead-cards p { grid-column:1/-1; margin:0 }
+}
+@media (max-width:560px) {
+  .lead-cards { margin-top:20px; gap:12px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .lead-list,.lead-grid { animation:lead-in .32s ease-out }
+  @keyframes lead-in { from { opacity:0; transform:translateY(8px) } }
+}

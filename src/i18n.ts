@@ -6,7 +6,7 @@ export const articlesUrl = 'https://vc.ru/u/751122-pavel-ponomarenko'
 export const copy = {
   ru: {
     name: 'Павел Пономаренко', hello: 'Привет, я Павел Пономаренко', role: 'Senior / Lead Product Designer',
-    portrait: 'Стилизованный 3D-портрет Павла Пономаренко',
+    portrait: 'Павел Пономаренко в серой толстовке',
     level: 'Уровень',
     intro: 'Создаю цифровые продукты, развиваю дизайн‑системы и собираю команды.',
     overview: {
@@ -24,9 +24,9 @@ export const copy = {
     filters: { systems: 'Дизайн-системы', product: 'Продуктовый дизайн', startups: 'Стартапы' },
     chips: { all: 'Все', systems: 'Дизайн-системы', product: 'Продукты', startups: 'Стартапы', b2b: 'B2B', b2c: 'B2C', mobile: 'Мобильные', desktop: 'Десктоп' },
     emptyProjects: 'По этим фильтрам проектов нет.',
-    showAll: 'Показать все проекты', showLess: 'Свернуть список', projectCount: 'Проектов в подборке',
+    showAll: 'Показать все проекты', projectCount: 'Проектов в подборке',
     profile: {
-      lead: 'Шесть решений из проектов «Магнита», SeeToo и X5.',
+      lead: 'На примере реальных проектов.',
       figma: 'Портфолио в Figma',
       articles: 'Мои статьи на vc.ru',
       sections: [
@@ -36,7 +36,7 @@ export const copy = {
         { icon: 'code', label: 'Собираю дизайн-систему', shortLabel: 'Создаю компоненты', title: 'Зачем рисовать одну кнопку трижды?', text: 'В X5 у трёх торговых сетей разные фирменные стили. Я объединил компоненты в одной библиотеке. Теперь дизайнер выбирает тему сети, а логика кнопки и её состояния остаются общими.', project: 'x5', link: 'X5 · Дизайн-система' },
         { icon: 'rocket', label: 'Проверяю, что может пойти не так', shortLabel: 'Проверяю риски', title: 'А если курьер не найдётся?', text: 'Перед запуском разбираю с разработчиками, где может прерваться заказ. Для доставки посылок в «Магните» я проработал поиск без результата, платную отмену и возврат. От концепции до запуска прошло меньше полугода.', project: 'magnit-parcels', link: 'Магнит · Доставка посылок' },
         { icon: 'team', label: 'Развиваю команду', shortLabel: 'Развиваю команду', title: 'Как команда растёт вместе с продуктом?', text: 'В X5 я руководил шестью дизайнерами и двумя редакторами. Ввёл дизайн-ревью, описал правила выпуска библиотеки и учил коллег работать с ней в Figma. Два дизайнера выросли до уровней Middle и Senior.', project: 'x5', link: 'X5 · Работа с командой' },
-      ],
+      ] as const,
     },
     contactTitle: 'Обсудим проект',
     contactNote: 'Расскажите о задаче. Обсудим, как запустить продукт, развить дизайн-систему или собрать команду.',
@@ -47,7 +47,7 @@ export const copy = {
   },
   en: {
     name: 'Pavel Ponomarenko', hello: 'Hi, I’m Pavel Ponomarenko', role: 'Senior / Lead Product Designer',
-    portrait: 'Stylized 3D portrait of Pavel Ponomarenko',
+    portrait: 'Pavel Ponomarenko in a grey hoodie',
     level: 'Level',
     intro: 'I design digital products, develop design systems and build teams.',
     overview: {
@@ -65,9 +65,9 @@ export const copy = {
     filters: { systems: 'Design systems', product: 'Product design', startups: 'Startups' },
     chips: { all: 'All', systems: 'Design systems', product: 'Products', startups: 'Startups', b2b: 'B2B', b2c: 'B2C', mobile: 'Mobile', desktop: 'Desktop' },
     emptyProjects: 'No projects match these filters.',
-    showAll: 'Show all projects', showLess: 'Show fewer projects', projectCount: 'Projects in this selection',
+    showAll: 'Show all projects', projectCount: 'Projects in this selection',
     profile: {
-      lead: 'Six design decisions from Magnit, SeeToo and X5.',
+      lead: 'Examples from real projects.',
       figma: 'Portfolio in Figma',
       articles: 'My articles on vc.ru',
       sections: [
@@ -77,7 +77,7 @@ export const copy = {
         { icon: 'code', label: 'Build a design system', shortLabel: 'Build a design system', title: 'Why design the same button three times?', text: 'Three retail chains at X5 had different visual identities. I brought components into one library. Designers can change the theme while keeping button behavior and states consistent.', project: 'x5', link: 'X5 · Design system' },
         { icon: 'rocket', label: 'Plan for edge cases', shortLabel: 'Check for risks', title: 'What if no courier is available?', text: 'Before launch I review with engineers where an order might stop. At Magnit I covered unsuccessful courier searches, paid cancellations and returns. We launched parcel delivery in under six months.', project: 'magnit-parcels', link: 'Magnit · Parcel delivery' },
         { icon: 'team', label: 'Grow the team', shortLabel: 'Grow the team', title: 'How does a team grow with the product?', text: 'At X5 I led six designers and two editors. I introduced design reviews, documented release rules and trained colleagues to use our Figma library. Two designers progressed to mid-level and senior roles.', project: 'x5', link: 'X5 · Team leadership' },
-      ],
+      ] as const,
     },
     contactTitle: 'Have a project in mind',
     contactNote: 'Tell me about your plans. Let’s talk about launching a product, growing a design system or building a team.',

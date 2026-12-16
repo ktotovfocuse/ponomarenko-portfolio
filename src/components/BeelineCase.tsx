@@ -99,6 +99,6 @@ export function BeelineCase({ language }: { language: Language }) {
       <p>{t('Я определил приоритеты первой версии по реальным запросам сотрудников, проверил форму с пользователями и вернулся к ним после разработки, чтобы оценить готовый сервис.','I based the first release on actual employee requests, tested the form with users and returned to evaluate the working service after development.')}</p>
       {source}
     </section>
-    <a className="xp-next" href="#/projects/vtb"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('ВТБ · Внутренний продукт','VTB · Internal product')} ↗</h2></div></a>
+    <a className="xp-next" href="#/projects/vtb"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('ВТБ · Внутренний продукт','VTB · Internal product')} <Icon name="external"/></h2></div></a>
   </article>
 }

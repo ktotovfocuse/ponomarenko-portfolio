@@ -163,7 +163,7 @@ export function SeeTooCase({language}:{language:Language}) {
         <div className={isWeb(id)?'st-web-thumb':'st-mobile-thumb'}>{screen(id)}</div><strong>{names[id]}</strong></button><div className="st-links"><button onClick={()=>open(id)}>{t('Увеличить','Enlarge')}</button>{sourceLink(id)}</div></div>)}</div>
       <dialog ref={dialog} aria-label={names[current]} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}
         onKeyDown={e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}}>
-        <div><div className="st-tools"><button aria-label={t('Предыдущий','Previous')} onClick={()=>move(-1)}>←</button>{selected+1} / {gallery.length}<button aria-label={t('Следующий','Next')} onClick={()=>move(1)}>→</button><button aria-label={t('Закрыть','Close')} onClick={()=>dialog.current?.close()}>×</button></div>
+        <div><div className="st-tools"><button aria-label={t('Предыдущий','Previous')} onClick={()=>move(-1)}><Icon name="back" size={20}/></button>{selected+1} / {gallery.length}<button aria-label={t('Следующий','Next')} onClick={()=>move(1)}><Icon name="forward" size={20}/></button><button aria-label={t('Закрыть','Close')} onClick={()=>dialog.current?.close()}><Icon name="close" size={20}/></button></div>
         <h3 aria-live="polite">{names[current]}</h3>
         <div className={isWeb(current)?'st-full-web':'st-full-phone'}>{screen(current)}</div>
         {sourceLink(current,t('Смотреть в Figma','View in Figma'))}</div>

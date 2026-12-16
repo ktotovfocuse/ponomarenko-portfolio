@@ -74,7 +74,7 @@ export function MagnitFoodCase({ project, language }: { project: Project; langua
         <button className="mf-phone" onClick={()=>open(step)} aria-label={enlarge+' · '+current.title}><img key={step} src={src(current.file)} alt={current.title}/></button>
         <div className="mf-explain" aria-live="polite">
           <h3>{current.heading}</h3><p>{current.body}</p>
-          <div className="mf-links"><button onClick={()=>setStep((step+1)%3)}>{screens[(step+1)%3].title} →</button>{link(current.node)}</div>
+          <div className="mf-links"><button onClick={()=>setStep((step+1)%3)}>{screens[(step+1)%3].title} <Icon name="forward"/></button>{link(current.node)}</div>
         </div>
       </div>
     </section>
@@ -92,7 +92,7 @@ export function MagnitFoodCase({ project, language }: { project: Project; langua
       <div className="mf-demo">
         <div><small>{t('Интерактивная схема · Покупатель','Interactive example · Customer')}</small>
           <h3>{t('Бургер','Burger')}</h3>
-          <div className="mf-counter"><button disabled={quantity===1} onClick={()=>setQuantity(quantity-1)} aria-label={t('Убрать порцию','Remove one')}>−</button>{quantity}<button disabled={quantity===9} onClick={()=>setQuantity(quantity+1)} aria-label={t('Добавить порцию','Add one')}>+</button></div>
+          <div className="mf-counter"><button disabled={quantity===1} onClick={()=>setQuantity(quantity-1)} aria-label={t('Убрать порцию','Remove one')}><Icon name="minus" size={20}/></button>{quantity}<button disabled={quantity===9} onClick={()=>setQuantity(quantity+1)} aria-label={t('Добавить порцию','Add one')}><Icon name="plus" size={20}/></button></div>
           <label><input type="checkbox" checked={sauce} onChange={e=>setSauce(e.target.checked)}/>{t('Один без соуса','One without sauce')}</label>
         </div>
         <div className="mf-ticket" aria-live="polite">
@@ -113,10 +113,10 @@ export function MagnitFoodCase({ project, language }: { project: Project; langua
       <p>{t('За пять месяцев я подготовил панель для работы с ресторанами, меню и заказами. За шесть — клиентский сценарий доставки. Команда получила макеты, интерактивные прототипы и согласованный план релизов.','I delivered the restaurant, menu and order dashboard designs in five months and the customer delivery flow in six. Engineering received the designs, interactive prototypes and an agreed release plan.')}</p>{sources}
     </section>
     <dialog ref={viewer} aria-label={screens[selected].title} onClick={e=>{if(e.target===viewer.current)viewer.current.close()}} onKeyDown={e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}}>
-      <div className="mf-bar"><button aria-label={previous} onClick={()=>move(-1)}>←</button>{selected+1} / 4<button aria-label={forward} onClick={()=>move(1)}>→</button>{link(screens[selected].node,'Figma')}<button aria-label={t('Закрыть','Close')} onClick={()=>viewer.current?.close()}>×</button></div>
+      <div className="mf-bar"><button aria-label={previous} onClick={()=>move(-1)}><Icon name="back" size={20}/></button>{selected+1} / 4<button aria-label={forward} onClick={()=>move(1)}><Icon name="forward" size={20}/></button>{link(screens[selected].node,'Figma')}<button aria-label={t('Закрыть','Close')} onClick={()=>viewer.current?.close()}><Icon name="close" size={20}/></button></div>
       <div key={selected} className="mf-scroll"><img src={src(screens[selected].file)} alt={screens[selected].title}/></div>
     </dialog>
     <aside className="x5-contact"><div><p>{t('Есть похожая задача?', 'Working on something similar?')}</p><h2>{t('Обсудим ваш продукт', 'Let’s discuss your product')}</h2></div><a className="button" href={`https://t.me/${contacts.telegram}`} target="_blank" rel="noreferrer">{t('Написать мне', 'Message me')}<Icon name="external" /></a></aside>
-    <a className="xp-next" href="#/projects/magnit-parcels"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('Магнит · Доставка посылок','Magnit · Parcel delivery')} ↗</h2></div></a>
+    <a className="xp-next" href="#/projects/magnit-parcels"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('Магнит · Доставка посылок','Magnit · Parcel delivery')} <Icon name="external"/></h2></div></a>
   </article>
 }

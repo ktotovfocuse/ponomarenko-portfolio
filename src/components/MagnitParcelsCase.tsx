@@ -62,12 +62,9 @@ function Route({t}:{t:Translate}) {
         <circle cx="150" cy="274" r="15" stroke="white" strokeWidth="6" fill="#df3025"/>
         <circle cx="750" cy="100" r="15" stroke="white" strokeWidth="6" fill="#242424"/>
         {step>=3 && <g className="mp-marker" style={{offsetPath:'path("'+courierPath+'")',offsetDistance:step===3?'4%':step===4?'12%':step===5?'62%':'100%'}}>
-          <circle r="33" fill="#242424" stroke="white" strokeWidth="5"/>
-          {step===3 ? <g fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="-13" cy="8" r="8"/><circle cx="13" cy="8" r="8"/>
-            <path d="M-13 8L-5 -7H8L13 8M-5 -7L2 8H-13M2 8L8 -7L6 -13H12M-10 -11H-4"/>
-          </g> : step===last ? <path d="M-14 0L-4 10L15 -11" fill="none" stroke="white" strokeWidth="5"/> :
-          <g stroke="#422e1e" strokeWidth="1.5"><path d="M0 -19L19 -10V10L0 20L-19 10V-10Z" fill="#dea168"/><path d="M-19 -10L0 0L19 -10L0 -19Z" fill="#ffdb9e"/><path d="M0 0V20M-10 -15L10 -5V5" fill="none"/></g>}
+          <circle r="35" fill="white" stroke="#dedbd5" strokeWidth="2"/>
+          <image x="-30" y="-30" width="60" height="60"
+            href={import.meta.env.BASE_URL+'art/miniatures/'+(step===3?'delivery':step===last?'check':'parcel')+'.webp'}/>
         </g>}
       </svg>
       <span>{t('Отправитель','Sender')}</span><span>{t('Получатель','Recipient')}</span>
@@ -92,7 +89,7 @@ function Alternatives({t}:{t:Translate}) {
   ]
   const [,from,to,text] = cases[choice]
   return <div className="mp-cases">
-    <div>{cases.map(([name],i)=><button key={name} onClick={()=>choose(i)} aria-pressed={i===choice}>{name}<span aria-hidden="true">↗</span></button>)}</div>
+    <div>{cases.map(([name],i)=><button key={name} onClick={()=>choose(i)} aria-pressed={i===choice}>{name}<span aria-hidden="true"><Icon name="external"/></span></button>)}</div>
     <div aria-live="polite"><small>{from} ↴</small><h3>{to}</h3><p>{text}</p></div>
   </div>
 }
@@ -141,7 +138,7 @@ export function MagnitParcelsCase({project,language}:{project:Project;language:L
     <section data-chapter>{chapter(4)}<h2>{t('Сначала статус, затем детали','Status first, details on demand')}</h2>
       <p>{t('В компактном виде остаются карта и индикатор этапов. Раскройте карточку, чтобы сверить адреса и условия заказа.','The compact view keeps the map and progress visible. Expand the order to check the addresses and details.')}</p>
       <div className="mp-sheet">
-        <button aria-expanded={expanded} onClick={()=>toggle(!expanded)}>{expanded?t('Свернуть заказ ↑','Collapse order ↑'):t('Раскрыть заказ ↓','Expand order ↓')}<span><img src={image(1)} alt={names[1]}/></span></button>
+        <button aria-expanded={expanded} onClick={()=>toggle(!expanded)}>{expanded?t('Свернуть заказ','Collapse order'):t('Раскрыть заказ','Expand order')} <Icon name={expanded?'up':'down'}/><span><img src={image(1)} alt={names[1]}/></span></button>
         <div><small>{t('Демонстрация на фрагменте макета','Interaction using the original design')}</small>
           <h3>{expanded?t('Два адреса, два контакта','Two addresses, two contacts'):t('Где сейчас курьер?','Where is the courier?')}</h3>
           <p>{expanded?t('У каждой точки маршрута свой подъезд, этаж и телефон. Данные курьера появятся ниже, когда он примет заказ.','Each stop has its own entrance, floor and phone number. Courier details appear below once assigned.'):t('Пока сервис ищет курьера, отправитель видит этот этап сразу под картой. По индикатору понятно, сколько шагов впереди.','The courier search is visible just below the map. The indicator shows the remaining steps.')}</p>{link(1)}
@@ -156,13 +153,13 @@ export function MagnitParcelsCase({project,language}:{project:Project;language:L
       <div className="mp-gallery">{names.map((name,i)=><div key={name}><button onClick={()=>{select(i);dialog.current?.showModal()}}>{phone(i)}{name} ＋</button>{link(i)}</div>)}</div>
     </section>
     <dialog ref={dialog} aria-label={names[selected]} onKeyDown={e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))select(1-selected)}} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
-      <div><button onClick={()=>select(1-selected)}>{selected+1} / 2 →</button>{link(selected)}<button aria-label={t('Закрыть','Close')} onClick={()=>dialog.current?.close()}>×</button></div>
+      <div><button onClick={()=>select(1-selected)}>{selected+1} / 2 <Icon name="forward"/></button>{link(selected)}<button aria-label={t('Закрыть','Close')} onClick={()=>dialog.current?.close()}><Icon name="close" size={20}/></button></div>
       {phone(selected)}
     </dialog>
     <section data-chapter className="xp-outcome">{chapter(7)}<h2>{t('Запустили PWA меньше чем за полгода','Launched the PWA in under six months')}</h2>
       <p>{t('За первые три месяца я подготовил концепцию, сценарии и макеты. С разработчиками согласовал требования и порядок релизов. До запуска команда успела проработать путь от оформления до вручения, а также отмену и возврат.','In the first three months I prepared the concept, flows and designs. I agreed on requirements and release sequencing with engineering. Before launch we covered the full journey, including cancellations and returns.')}</p>{link()}
     </section>
     <aside className="x5-contact"><h2>{t('Обсудим ваш продукт','Let’s discuss your product')}</h2><a className="button" href={'https://t.me/'+contacts.telegram} target="_blank" rel="noreferrer">{t('Написать мне','Message me')}<Icon name="external"/></a></aside>
-    <a className="xp-next" href="#/projects/magnit-checkout"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('Магнит · Единая корзина','Magnit · Unified cart')} ↗</h2></div></a>
+    <a className="xp-next" href="#/projects/magnit-checkout"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('Магнит · Единая корзина','Magnit · Unified cart')} <Icon name="external"/></h2></div></a>
   </article>
 }

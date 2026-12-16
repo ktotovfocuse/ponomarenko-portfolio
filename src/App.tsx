@@ -1,3 +1,4 @@
+import { BrandMark } from './components/BrandMark'
 import { useEffect, useState } from 'react'
 import { MotionConfig, motion, useReducedMotion } from 'motion/react'
 import { SiteFooter } from './components/SiteFooter'
@@ -15,8 +16,13 @@ import { X5Case } from './components/X5Case'
 import { SeeTooCase } from './components/SeeTooCase'
 import { MagnitFoodCase } from './components/MagnitFoodCase'
 import { BeelineCase } from './components/BeelineCase'
+import { GoMoneyCase } from './components/GoMoneyCase'
 import { MagnitCheckoutCase } from './components/MagnitCheckoutCase'
 import { MagnitParcelsCase } from './components/MagnitParcelsCase'
+
+import { Career, Leadership, LeadActions } from './components/LeadHome'
+
+const lead = new URLSearchParams(location.search).get('concept') === 'lead'
 
 type Theme = 'light' | 'dark'
 
@@ -35,15 +41,15 @@ function Header({ language, theme, toggleLanguage, toggleTheme }: {
   return <header className="header">
     <div className="container header-inner">
       <a className="brand" href="#home" aria-label={`${t.name} — ${language === 'ru' ? 'На главную' : 'Home'}`}>
-        <img src={`${import.meta.env.BASE_URL}departure-mark.svg`} alt="" width="38" height="38" />
-        <span className="brand-copy"><span>Head of Design</span><small>{language === 'ru' ? 'с 2025 года' : 'since 2025'}</small></span>
+        <BrandMark />
+        <span className="brand-copy"><span>Head of Design</span><small>{language === 'ru' ? 'с 2015 года' : 'since 2015'}</small></span>
       </a>
       <div className="settings">
         <button className="setting language" type="button" onClick={toggleLanguage} aria-label={t.language}>
-          <Icon name="globe" size={16} /><span>{language === 'ru' ? 'RU' : 'EN'}</span>
+          <Icon name="globe" size={22} /><span>{language === 'ru' ? 'RU' : 'EN'}</span>
         </button>
         <button className="setting" type="button" onClick={toggleTheme} aria-label={theme === 'dark' ? t.light : t.dark}>
-          <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={19} />
+          <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={24} />
         </button>
       </div>
     </div>
@@ -53,12 +59,13 @@ function Header({ language, theme, toggleLanguage, toggleTheme }: {
 function Hero({ language }: { language: Language }) {
   const t = copy[language]
   const reducedMotion = useReducedMotion()
-  return <section id="home" className="hero" aria-labelledby="hero-title">
+  return <section id="home" className={lead ? "hero lead-hero" : "hero"} aria-labelledby="hero-title">
     <div className="hero-copy">
+      {lead && <p className="availability">{language === 'ru' ? 'Открыт к предложениям' : 'Open to opportunities'}</p>}
       <h1 id="hero-title">{t.name}<span>.</span></h1>
       <p className="hero-level">Product Designer &amp; Design Lead</p>
-      <p className="hero-intro">{t.intro}</p>
-      <div className="hero-actions">
+      <p className="hero-intro">{lead ? (language === 'ru' ? '12 лет проектирую цифровые продукты. Запускаю сервисы с нуля, развиваю дизайн-системы и руковожу командами.' : 'I’ve spent 12 years designing digital products. I launch services, build design systems and lead teams.') : t.intro}</p>
+      {lead ? <LeadActions language={language} /> : <div className="hero-actions">
         <ContactLinks language={language} />
         <div className="hero-resume-links">
           <a className="button button--plain" href={`${import.meta.env.BASE_URL}resume-${language}.txt`} aria-label={t.resumeLabel} download>
@@ -66,18 +73,29 @@ function Hero({ language }: { language: Language }) {
           </a>
           <span className="resume-divider" aria-hidden="true" />
           <a className="button button--plain" href={headHunterResumeUrl} target="_blank" rel="noreferrer">
-            <img className="art-icon hh-logo" src={`${import.meta.env.BASE_URL}art/hh.png`} alt="" />
+            <ArtIcon name="hh" className="art-icon hh-logo" />
             {t.headHunterResume}<Icon name="external" size={16} />
           </a>
         </div>
-      </div>
+      </div>}
     </div>
     <motion.div className="hero-art"
       initial={reducedMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reducedMotion ? 0 : 0.55 }}>
-      <img src={`${import.meta.env.BASE_URL}art/portrait-red-jacket.webp`} alt={t.portrait}
-        width="683" height="1148" fetchPriority="high" />
+      <div className="print-stack">
+        {['river', 'garden'].map(photo => (
+          <div className={`instant-print print-${photo}`} key={photo}>
+            <img src={`${import.meta.env.BASE_URL}art/pavel-${photo}.webp`} alt="" width="900" height="900" />
+          </div>
+        ))}
+        <div className="instant-print print-front">
+          <div className="print-window">
+            <img src={`${import.meta.env.BASE_URL}art/pavel-portrait.webp`} alt={t.portrait}
+              width="2000" height="1333" fetchPriority="high" />
+          </div>
+        </div>
+      </div>
     </motion.div>
   </section>
 }
@@ -87,6 +105,7 @@ function ProjectPage({ project, language }: { project: Project; language: Langua
   if (project.slug === 'x5') return <X5Case language={language} />
   if (project.slug === 'magnit-restaurants') return <MagnitFoodCase project={project} language={language} />
   if (project.slug === 'beeline') return <BeelineCase language={language} />
+  if (project.slug === 'go-money') return <GoMoneyCase project={project} language={language} />
   if (project.slug === 'magnit-checkout') return <MagnitCheckoutCase language={language} />
   if (project.slug === 'magnit-parcels') return <MagnitParcelsCase project={project} language={language} />
   if (project.slug === 'seetoo') return <SeeTooCase language={language} />
@@ -112,7 +131,6 @@ export function App() {
     return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
   })
   const [selection, setSelection] = useState<Filter[]>([])
-  const [expanded, setExpanded] = useState(false)
   const [hash, setHash] = useState(window.location.hash)
   const [headerHidden, setHeaderHidden] = useState(false)
   const projectHash = ['#/projects/seetoo-booking', '#/projects/seetoo-admin'].includes(hash) ? '#/projects/seetoo' : hash
@@ -153,7 +171,7 @@ export function App() {
   useEffect(() => {
     const id = hash === '#processes' ? 'about' : hash.slice(1)
     if (project || allProjectsPage) window.scrollTo({ top: 0, behavior: 'instant' })
-    else if (['home', 'projects', 'processes', 'about', 'contact', 'main'].includes(id)) {
+    else if (['home', 'projects', 'processes', 'career', 'leadership', 'about', 'contact', 'main'].includes(id)) {
       document.getElementById(id)?.scrollIntoView()
     }
   }, [hash, project, allProjectsPage])
@@ -184,18 +202,18 @@ export function App() {
     <main ref={revealRef} id="main" className="container" tabIndex={-1}>
       {project ? <ProjectPage project={project} language={language} /> : allProjectsPage ? <div className="all-projects-page">
         <a className="case-back" href="#projects"><Icon name="back" />{t.back}</a>
-        <Projects language={language} selection={selection} setSelection={setSelection}
-          expanded={expanded} setExpanded={setExpanded} allPage />
+        <Projects language={language} selection={selection} setSelection={setSelection} allPage />
       </div> : <>
         <Hero language={language} />
-        <ProfileOverview language={language} />
         <CompanyMarquee language={language} />
-        <Projects language={language} selection={selection} setSelection={setSelection}
-          expanded={expanded} setExpanded={setExpanded} />
-        <About language={language} />
+        <Projects language={language} selection={selection} setSelection={setSelection} lead={lead} />
+        {lead && <Career language={language} />}
+        <About language={language} lead={lead} />
+        {lead && <Leadership language={language} />}
+        <ProfileOverview language={language} />
       </>}
     </main>
-    <SiteFooter language={language} />
+    <SiteFooter language={language} resetFilters={() => setSelection([])} lead={lead && !project && !allProjectsPage} />
     <a className="floating-telegram" href={`https://t.me/${contacts.telegram}`} target="_blank" rel="noreferrer" aria-label={t.floatingTelegram}>
       <ArtIcon name="telegram" /><span>{t.floatingTelegram}</span>
     </a>

@@ -1,3 +1,4 @@
+import { ArtIcon } from './ArtIcon'
 import { useState } from 'react'
 import { figma, type Language } from '../content'
 import { Chapters } from './CaseControls'
@@ -16,11 +17,11 @@ export function MagnitCheckoutCase({ language }: { language: Language }) {
   const [store, setStore] = useState(1)
   const labels = [t('Обзор','Overview'),t('Исследование','Research'),t('Решение','Design'),t('Сравнение','Comparison'),t('Макеты','Designs'),t('Итог','Outcome')]
   const stores = [
-    [t('Магнит','Magnit'),t('Молоко','Milk'),'🥛'],
-    [t('Магнит Косметик','Magnit Cosmetic'),t('Шампунь','Shampoo'),'🧴'],
-    [t('Магнит Аптека','Magnit Pharmacy'),t('Пластыри','Bandages'),'🩹'],
-    [t('Аренда инструментов','Tool rental'),t('Дрель','Drill'),'🛠️'],
-  ]
+    [t('Магнит','Magnit'),t('Молоко','Milk'),'milk'],
+    [t('Магнит Косметик','Magnit Cosmetic'),t('Шампунь','Shampoo'),'shampoo'],
+    [t('Магнит Аптека','Magnit Pharmacy'),t('Пластыри','Bandages'),'bandages'],
+    [t('Аренда инструментов','Tool rental'),t('Дрель','Drill'),'drill'],
+  ] as const
   const designs = [
     {node:'1010:24075', image:basket, label:t('Оформление и оплата','Checkout and payment')},
     {node:'2349:210208', image:beauty, label:t('Магнит Косметик','Magnit Cosmetic')},
@@ -70,13 +71,13 @@ export function MagnitCheckoutCase({ language }: { language: Language }) {
           <div className="mc-mode">{[t('Раздельные корзины','Separate carts'),t('Единая корзина','Unified cart')].map((name,i)=>
             <button key={name} aria-pressed={unified===Boolean(i)} onClick={()=>setUnified(Boolean(i))}>{name}</button>)}</div>
           <div className="mc-shops">{stores.map(([name,,icon],i)=>
-            <button key={name} aria-pressed={i===store} onClick={()=>setStore(i)}><span aria-hidden="true">{icon}</span>{name}</button>)}</div>
+            <button key={name} aria-pressed={i===store} onClick={()=>setStore(i)}><span aria-hidden="true"><ArtIcon name={icon}/></span>{name}</button>)}</div>
         </div>
         <div className="mc-receipt" aria-live="polite">
           <small>{t('Открыт раздел','Current section')} · {stores[store][0]}</small>
           <h3>{t('Корзина','Cart')} <span>{unified?4:1} {t('из 4','of 4')}</span></h3>
           {stores.map(([name,item,icon],i)=>(unified||store===i)&&
-            <div key={name}><span aria-hidden="true">{icon}</span><div>{item}<span>{name}</span></div></div>)}
+            <div key={name}><span aria-hidden="true"><ArtIcon name={icon}/></span><div>{item}<span>{name}</span></div></div>)}
           <footer>{unified?t('Все четыре товара видны, даже если сменить магазин.','All four items stay visible when you switch stores.'):t('Остальные три товара доступны только в корзинах других магазинов.','The other three items are only visible in their own stores’ carts.')}</footer>
         </div>
       </div>
@@ -106,6 +107,6 @@ export function MagnitCheckoutCase({ language }: { language: Language }) {
       </dl>
       {source}
     </section>
-    <a className="xp-next" href="#/projects/beeline"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('Билайн · Заказ справок','Beeline · Document requests')} ↗</h2></div></a>
+    <a className="xp-next" href="#/projects/beeline"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('Билайн · Заказ справок','Beeline · Document requests')} <Icon name="external"/></h2></div></a>
   </article>
 }

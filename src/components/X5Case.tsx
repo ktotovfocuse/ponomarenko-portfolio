@@ -99,7 +99,7 @@ export function X5Case({ language }: { language: Language }) {
           <div><strong>{t('На сервере','Server settings')}</strong>
             {fields.map(([name],i)=><label key={name}>{name}<input type="checkbox" role="switch" checked={details[i]} onChange={()=>setDetails(old=>old.map((on,j)=>i===j?!on:on))}/></label>)}
           </div>
-          <span aria-hidden="true">→</span>
+          <span aria-hidden="true"><Icon name="forward"/></span>
           <div><strong>{t('В приложении','In the app')}</strong>
             <div className="xshipment" aria-live="polite">
               <strong>{t('Новая поставка','New shipment')}</strong>
@@ -129,11 +129,11 @@ export function X5Case({ language }: { language: Language }) {
       <p>{t('Чтобы продуктовые команды понимали, когда можно брать новую версию, я ввёл единый порядок проверки и выпуска.','I introduced a consistent review and release process so teams know when a new version is ready.')}</p>
       <div className="xroute">
         <ol>{steps.map(([name],i)=><li key={name} className={i<step?'passed':''}>
-          <button aria-current={i===step?'step':undefined} onClick={()=>setStep(i)}><span>{i<step?'✓':'0'+(i+1)}</span>{name}</button>
+          <button aria-current={i===step?'step':undefined} onClick={()=>setStep(i)}><span>{i<step?<Icon name="check"/>:'0'+(i+1)}</span>{name}</button>
         </li>)}</ol>
         <div className="xroute-detail">
           <div aria-live="polite"><strong>{step+1} / {steps.length} · {steps[step][0]}</strong><p>{steps[step][1]}</p></div>
-          <button onClick={()=>setStep((step+1)%steps.length)}>{step===steps.length-1?t('Сначала ↺','Restart ↺'):t('Дальше →','Next →')}</button>
+          <button onClick={()=>setStep((step+1)%steps.length)}>{step===steps.length-1?t('Сначала ↺','Restart ↺'):<>{t('Дальше','Next')} <Icon name="forward"/></>}</button>
         </div>
       </div>
       <FigmaLink node={nodes.guide} label={t('Как проверить источник компонента в Figma','How to check the component source in Figma')}/>
@@ -190,7 +190,7 @@ function Gallery({language}:{language:Language}) {
       <FigmaLink node={node} label={ru?'Открыть в Figma':'Open in Figma'} context={title}/>
     </div>)}
     <dialog ref={dialog} aria-label={slides[index][0]} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
-      <div><button className="xp-close" aria-label={ru?'Закрыть':'Close'} onClick={()=>dialog.current?.close()}>×</button>
+      <div><button className="xp-close" aria-label={ru?'Закрыть':'Close'} onClick={()=>dialog.current?.close()}><Icon name="close" size={20}/></button>
       <h3>{slides[index][0]}</h3>{sample(index)}
       <p>{notes[index]}</p>
       <FigmaLink node={slides[index][1]} label={ru?'Открыть в Figma':'Open in Figma'} context={slides[index][0]}/></div>

@@ -1,0 +1,32 @@
+.brand-plane { width:42px; height:42px; object-fit:contain }
+.ui-icon { flex:none; vertical-align:middle; overflow:visible }
+.ui-icon[data-icon=external] { --shift:3px -3px }
+.ui-icon[data-icon=forward] { --shift:3px 0 }
+.ui-icon[data-icon=back] { --shift:-3px 0 }
+.site-footer-bottom .ui-icon[data-icon=back],.ui-icon[data-icon=up], [aria-expanded=true] .ui-icon[data-icon=chevron] { --shift:0 -3px }
+.ui-icon[data-icon=down],.ui-icon[data-icon=chevron] { --shift:0 3px }
+[data-art=airplane],[data-art=telegram],[data-art=startups] { --gesture:take-off }
+.ui-icon[data-icon=globe],.ui-icon[data-icon=sun],.ui-icon[data-icon=close] { --gesture:turn-icon }
+@media (prefers-reduced-motion:no-preference) {
+  .ui-icon { transition:opacity .2s,transform .28s,translate .22s }
+  :is(a,button,summary):focus-visible :is([data-art],.ui-icon),[data-art]:focus-visible {
+    animation:var(--gesture,rock-icon) .48s ease-in-out;
+    translate:var(--shift,0 0)
+  }
+  @media (hover:hover) {
+    :is(a,button,summary):hover :is([data-art],.ui-icon),.lead-cards article:hover [data-art],.overview-laurel:hover {
+      animation:var(--gesture,rock-icon) .48s ease-in-out;
+      translate:var(--shift,0 0)
+    }
+  }
+  .ui-icon:is([data-icon=back],[data-icon=forward],[data-icon=external],[data-icon=chevron],[data-icon=up],[data-icon=down]) { --gesture:none }
+  @keyframes rock-icon {
+    30% { rotate:-10deg; scale:1.1 }
+    65% { rotate:6deg; scale:1.05 }
+  }
+  @keyframes take-off {
+    22% { translate:-1px 1px; rotate:-5deg }
+    58% { translate:3px -4px; rotate:-9deg; scale:1.08 }
+  }
+  @keyframes turn-icon { 50% { rotate:30deg; scale:1.1 } }
+}

@@ -9,6 +9,7 @@ const logos = import.meta.glob<string>('../assets/brands/*', { eager:true, query
 const art = import.meta.env.BASE_URL + 'art/'
 
 const highlights: Record<string, Localized> = {
+  'magnit-checkout': ['За 3 месяца объединил корзины трёх магазинов. Конверсия в заказ выросла', 'Unified three stores’ carts in 3 months. Checkout conversion increased'],
   x5: ['5 продуктов · −50% трудозатрат на iOS и Android · 8 человек в команде', '5 products · 50% less iOS and Android development effort · Team of 8'],
   seetoo: ['2 платформы с нуля · 8 месяцев до выхода приложения в сторы', '2 platforms from scratch · 8 months to app store launch'],
   'magnit-restaurants': ['2 MVP переданы в разработку · Панель за 5 месяцев, приложение за 6', '2 MVPs handed off · Dashboard in 5 months, app in 6'],
