@@ -1,52 +1,17 @@
-.mc { --accent:#df3025; --pad:clamp(20px,4vw,60px) }
+.mc { --accent:#e31c20 }
 .mc .xp-nav button { white-space:nowrap }
-.mc-cover { background:linear-gradient(90deg,#400509de,transparent 74%),url('../assets/projects/magnit-checkout.webp') center/cover; color:white; padding:6%; border-radius:var(--radius-block); min-height:clamp(310px,41vw,560px); display:grid; align-items:center; font-size:clamp(13px,1.3vw,18px) }
-.mc-cover h2 { font-size:clamp(38px,6.4vw,90px); max-width:10ch; margin-top:20px }
-.mc-stages,.mc-demo,.mc-designs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--pad); margin-top:36px }
-.mc-stages>div { padding-top:24px; border-top:2px solid var(--line) }
-.mc-stages>div+div { border-color:var(--accent) }
-.mc-demo {
-  --background:white; --red:#e71920; padding:clamp(16px,3vw,42px); gap:clamp(20px,3vw,50px);
-  background:#f5f5f6; border-radius:var(--radius-block); color:#202124; align-items:start;
-}
-.mc-brand { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin:4px 0 24px; color:#626469; font-size:13px }
-.mc-brand svg { display:block; width:116px; height:auto; color:var(--red) }
-.mc-demo button { background:none; border:none; font-weight:600; padding:12px; border-radius:12px; -webkit-tap-highlight-color:transparent }
-.mc-mode { background:#e6e6e9; display:flex; padding:4px; border-radius:16px; font-size:14px }
-.mc-mode button { flex:1; padding-inline:6px; line-height:1.2 }
-.mc .mc-mode button[aria-pressed=true] { background:var(--red); color:white }
-.mc-shops { display:grid; gap:6px; margin-top:18px }
-.mc-shops button,.mc-receipt>div { display:flex; align-items:center; gap:12px; text-align:left }
-.mc-shops button>span,.mc-receipt>div>span { display:grid; place-items:center; font-size:23px; width:40px; height:40px; flex:none; border-radius:12px; background:white }
-.mc .mc-shops button[aria-pressed=true] { background:white; color:#202124; box-shadow:inset 0 0 0 1.5px var(--red) }
-.mc-shops button[aria-pressed=true]:after { content:'→'; margin-left:auto; color:var(--red) }
-.mc-receipt { background:white; padding:clamp(16px,2.4vw,36px); border-radius:20px; box-shadow:0 6px 24px #12151d08 }
-.mc-receipt small { margin-bottom:12px; color:#63666a }
-.mc-receipt h3 { display:flex; gap:10px; align-items:center; margin-bottom:16px }
-.mc-receipt h3 span { font-size:15px; letter-spacing:0; color:#ba1018; background:#fff0f0; border-radius:20px; padding:7px 12px }
-.mc-receipt>div { border-top:1px solid #eee; padding:10px 0; font-weight:650 }
-.mc-receipt>div>span { background:#f5f5f6 }
-.mc-receipt>div div span { display:block; font-size:13px; font-weight:450; color:#626469; margin-top:3px }
-.mc-receipt footer { margin-top:12px; padding:14px; border-radius:12px; background:#f5f5f6; color:#515459; line-height:1.45; font-size:14px }
-.mc-designs { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; font-size:clamp(17px,1.8vw,25px); font-weight:650; letter-spacing:-.03em }
-.mc-designs img { width:100%; aspect-ratio:1.5; object-fit:cover; border-radius:18px; margin-bottom:14px }
-.mc-designs span { display:block; margin-top:8px; color:var(--muted); font-size:15px; font-weight:500 }
-.mc-designs a:hover span { color:var(--accent) }
-.mc .xp-outcome { background:#212124 }
-.mc .xp-outcome small { color:#ccc }
-.mc .mc-results { margin-top:32px }
-.mc-results>div { display:grid; grid-template-columns:1fr 2fr; gap:24px; border-color:#ffffff30 }
-.mc-results dt { color:white; font-size:20px; font-weight:650; letter-spacing:-.03em }
-.mc-results dd { margin:0; font-size:17px; color:#e4e4e6; line-height:1.55 }
-.mc-results>div:last-child { border-color:#ff494f }
+.mc-cover { aspect-ratio:2.24; background:#720009 url('../assets/projects/magnit-checkout.webp') center 42% / cover; border-radius:var(--radius-block) }
+.mc-story { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; align-items:start }
+.mc-story > img { width:100%; border-radius:var(--radius-block) }
+.mc-frame { display:grid; justify-items:center; gap:16px; width:min(100%,292px); justify-self:center }
+.mc-frame img { display:block; width:100%; height:auto; box-shadow:0 0 0 1px var(--line),0 8px 32px #0000000d }
+.mc-frame span { display:flex; align-items:center; gap:6px; font-size:14px; font-weight:600 }
+.mc-frame:hover span { text-decoration:underline }
+.mc .xp-outcome { background:linear-gradient(90deg,#31060afa,#43060ac4 56%,#38060825),url('../assets/projects/magnit-cosmetic.webp') center/cover }
+.mc .xp-outcome p,.mc .xp-outcome small { color:#fff }
+.mc .xp-outcome p { max-width:52ch }
 @media(max-width:720px) {
- .mc-cover { align-items:end; background-image:linear-gradient(0deg,#360408ed,transparent 86%),url('../assets/projects/magnit-checkout.webp'); background-position:65% center }
- .mc-stages,.mc-demo,.mc-designs { grid-template-columns:1fr }
- .mc-designs { gap:28px }
- .mc-shops { grid-template-columns:repeat(2,minmax(0,1fr)); font-size:13px; margin-top:10px }
- .mc-shops button { flex-direction:column; text-align:center; gap:5px; padding:9px 2px }
- .mc-shops button[aria-pressed=true]:after { display:none }
- .mc-results>div { grid-template-columns:1fr; gap:10px }
- .mc-brand { margin-bottom:16px }
- .mc-mode { font-size:13px }
+ .mc-story { grid-template-columns:1fr }
+ .mc-cover { aspect-ratio:1.34; background-position:65% center }
+ .mc .xp-outcome { background-image:linear-gradient(#380608cc,#380608d9),url('../assets/projects/magnit-cosmetic.webp') }
 }

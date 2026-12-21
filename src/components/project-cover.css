@@ -50,7 +50,6 @@
 .poster-magnit-parcels .poster-label { position:absolute; right:6%; bottom:17%; background:white; border-radius:1cqw; padding:2cqw; transform:rotate(-10deg); font:700 3.6cqw/1 system-ui; color:black; box-shadow:0 1cqw 2cqw #75360025 }
 .poster-label::after { content:''; display:block; height:6cqw; margin-top:1cqw; background:repeating-linear-gradient(90deg,black 0 .6cqw,transparent .6cqw 1cqw,black 1cqw 1.2cqw,transparent 1.2cqw 2cqw) }
 .poster-magnit-checkout { --base:#381a21 }
-.poster-count { position:absolute; left:8%; bottom:22%; background:white; color:#d81521; font-size:5cqw; font-weight:700; border-radius:6cqw; padding:2cqw 4cqw; transform:rotate(-7deg) }
 .poster-beeline { --base:#2a251b }
 .poster-beeline .poster-stage { background:repeating-radial-gradient(ellipse 96% 120% at 0 -12%,#e7c56e 0 48%,#252324 48.4% 68%,#e7c56e 68.5% 90%) }
 .poster-sheet { color:#181818; position:absolute; width:43%; top:19%; right:17%; height:100%; background:white; padding:5cqw; border-radius:2cqw; font-size:6cqw; font-weight:800; transform:rotate(11deg); box-shadow:-2cqw 2cqw #eee,0 2cqw 6cqw #0004 }

@@ -44,7 +44,7 @@ function CoverArt({ slug, language }: { slug:string; language:Language }) {
       <svg viewBox="0 0 360 200"><path d="M-5 75 C90 15 85 169 183 122 S290 34 370 80" fill="none" stroke="#e30613" strokeWidth="3" strokeDasharray="6 5"/><circle cx="266" cy="73" r="9" fill="#e30613" stroke="white" strokeWidth="4"/></svg>
       {phone('parcel-home.png')}<span className="poster-label">{ru ? 'ПОСЫЛКА' : 'PARCEL'} ↗</span>
     </>
-    case 'magnit-checkout': return <div className="poster-count">−　 4　 +</div>
+    case 'magnit-checkout': return null
     case 'beeline': return <div className="poster-sheet">2-НДФЛ<i/><i/><i/><b>✓</b></div>
     case 'vtb': return <div className="poster-bars"><i/><i/><i/></div>
     case 'wildberries': return <div className="poster-modes"><span>Aa<i/></span><span>Aa<i/></span></div>

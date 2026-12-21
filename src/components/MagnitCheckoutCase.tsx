@@ -1,111 +1,55 @@
-import { ArtIcon } from './ArtIcon'
-import { useState } from 'react'
 import { figma, type Language } from '../content'
 import { Chapters } from './CaseControls'
 import { Icon } from './Icon'
-import magnitLogo from '../assets/company-logos/magnit.svg?raw'
-import basket from '../assets/projects/magnit-checkout.webp'
-import beauty from '../assets/projects/magnit-cosmetic.webp'
-import delivery from '../assets/projects/magnit-post-checkout.webp'
 import next from '../assets/projects/beeline.webp'
 import './case-layout.css'
 import './magnit-checkout.css'
 
 export function MagnitCheckoutCase({ language }: { language: Language }) {
   const t = (ru:string, en:string) => language === 'ru' ? ru : en
-  const [unified, setUnified] = useState(false)
-  const [store, setStore] = useState(1)
-  const labels = [t('Обзор','Overview'),t('Исследование','Research'),t('Решение','Design'),t('Сравнение','Comparison'),t('Макеты','Designs'),t('Итог','Outcome')]
-  const stores = [
-    [t('Магнит','Magnit'),t('Молоко','Milk'),'milk'],
-    [t('Магнит Косметик','Magnit Cosmetic'),t('Шампунь','Shampoo'),'shampoo'],
-    [t('Магнит Аптека','Magnit Pharmacy'),t('Пластыри','Bandages'),'bandages'],
-    [t('Аренда инструментов','Tool rental'),t('Дрель','Drill'),'drill'],
-  ] as const
-  const designs = [
-    {node:'1010:24075', image:basket, label:t('Оформление и оплата','Checkout and payment')},
-    {node:'2349:210208', image:beauty, label:t('Магнит Косметик','Magnit Cosmetic')},
-    {node:'2989:202462', image:delivery, label:t('Статус заказа','Order tracking')},
-  ]
-  const source = <a className="xp-doc" href={figma(designs[0].node)} target="_blank" rel="noreferrer">{t('Оформление заказа в Figma','Checkout in Figma')}<Icon name="external" size={16}/></a>
+  const labels = [t('Обзор','Overview'),t('Интервью','Interviews'),t('Решение','Design'),t('Макеты','Screens'),t('Итог','Outcome')]
   return <article className="xp mc">
     <header data-chapter>
       <a className="case-back" href="#projects"><Icon name="back"/>{t('Все проекты','All projects')}</a>
       <h1>{t('Магнит','Magnit')}<span>.</span> {t('Единая корзина','Unified cart')}</h1>
-      <p>{t('Примерно за три месяца я объединил корзины разных магазинов «Магнита». Теперь при переходе между разделами приложения покупатель видит все выбранные товары.','In about three months I brought Magnit’s store carts together. Shoppers can now see everything they picked as they move between sections of the app.')}</p>
-      {source}
+      <p>{t('Вы добавили молоко, перешли в «Магнит Косметик» за шампунем и открыли корзину. Шампунь на месте. А куда делось молоко?', 'You add milk, switch to Magnit Cosmetic for shampoo and open your cart. The shampoo is there. Where did the milk go?')}</p>
     </header>
     <Chapters labels={labels} name={t('Разделы кейса','Case sections')}/>
-    <div className="mc-cover">
-      <div>{t('Продуктовый дизайн · Мобильное приложение','Product design · Mobile app')}
-        <h2>{t('Куда пропали мои товары?','Where did my items go?')}</h2>
-      </div>
-    </div>
+    <div className="mc-cover" aria-hidden="true"/>
     <section data-chapter>
       <small>01 / {labels[1]}</small>
-      <h2>{t('Одно приложение, несколько корзин','One app, several carts')}</h2>
-      <p>{t('Представьте, что вы добавили молоко в корзину, перешли в «Магнит Косметик» за шампунем и открыли корзину снова. Шампунь на месте. А где молоко?','Imagine adding milk to your cart, switching to Magnit Cosmetic for shampoo and opening the cart again. The shampoo is there. Where’s the milk?')}</p>
-      <p>{t('Когда я пришёл в «Магнит», у каждого раздела приложения была своя корзина. В разделах «Магнит», «Магнит Косметик», «Магнит Аптека» и «Аренда инструментов» корзины выглядели по-разному и показывали только товары своего магазина.','When I joined Magnit, groceries, cosmetics, pharmacy and tool rental each had a separate cart. Each looked different and showed only items from that store.')}</p>
-      <p>{t('В отзывах часто жаловались на пропажу товаров. Я поговорил с покупателями и выяснил, что их тревожило ещё и резкое изменение интерфейса. Некоторые думали, что попали в другой сервис, и даже подозревали мошенничество.','Reviews often mentioned missing items. In interviews I learned that the sudden change in appearance also worried shoppers. Some thought they had left Magnit and even suspected fraud.')}</p>
+      <div className="mc-story"><div>
+        <h2>{t('Почему казалось, что товары пропали','Why items seemed to disappear')}</h2>
+        <p>{t('В отзывах покупатели писали, что теряют товары. Я разобрал путь между магазинами. Молоко оставалось в продуктовой корзине, а в разделе косметики открывалась другая.', 'Reviews mentioned missing items. I traced the journey between stores. Milk stayed in the grocery cart, but the cosmetics section opened a separate one.')}</p>
+        <p>{t('В интервью я узнал, что покупателей тревожила и резкая смена оформления. Некоторые думали, что вышли из приложения «Магнита» и попали на сайт мошенников.', 'In interviews I learned that the sudden change in design worried shoppers too. Some thought they had left Magnit and landed on a fraudulent site.')}</p>
+      </div><img src={import.meta.env.BASE_URL+'art/cases/magnit-checkout.webp'} loading="lazy" alt={t('Молоко, шампунь и свёрла в одной корзине','Milk, shampoo and drill bits in one basket')}/></div>
     </section>
     <section data-chapter>
       <small>02 / {labels[2]}</small>
       <h2>{t('Как я объединил корзины','How I brought the carts together')}</h2>
-      <div className="mc-stages">
-        <div><h3>{t('Сначала — общий дизайн','First, a consistent design')}</h3>
-          <p>{t('Я привёл корзины к одному виду и добавил пояснения, к какому магазину относится каждая из них. Так покупатель мог понять, почему в «Магнит Косметик» виден только шампунь и где искать продукты.','I gave the carts a consistent design and explained which store each belonged to. Shoppers could understand why only shampoo appeared in Cosmetics and where to find their groceries.')}</p></div>
-        <div><h3>{t('Затем — общий список','Then, a shared list')}</h3>
-          <p>{t('Корзины всё ещё оставались раздельными. Чтобы проверить все покупки, приходилось вспоминать, в каких разделах лежат товары. Я добился объединения корзин. Теперь из любого магазина можно увидеть весь список с разбивкой по магазинам.','The carts were still separate. Reviewing everything meant remembering which sections to revisit. I pushed through a unified cart where items from every store are visible together, grouped by store.')}</p></div>
-      </div>
+      <p>{t('Сначала я привёл корзины к одному виду и указал в каждой название магазина. Теперь было понятно, почему в «Магнит Косметик» виден только шампунь. Но чтобы проверить, осталось ли молоко, приходилось возвращаться в продуктовый раздел.', 'I gave the carts a consistent design and labelled each one with the store name. That explained why only shampoo appeared in Magnit Cosmetic. Checking the milk still meant going back to groceries.')}</p>
+      <p>{t('Я предложил собрать все товары в одном списке и сгруппировать их по магазинам. Так покупатель мог проверить обе покупки из любого раздела.', 'I proposed a single list grouped by store so shoppers could check both items from either section.')}</p>
     </section>
     <section data-chapter>
       <small>03 / {labels[3]}</small>
-      <h2>{t('Что видно из каждого магазина','What shoppers see in each store')}</h2>
-      <p>{t('В примере уже выбраны четыре товара. Переключайтесь между магазинами, затем включите единую корзину и попробуйте снова.','Four items are already selected in this example. Switch stores, then try the same thing with the unified cart.')}</p>
-      <div className="mc-demo">
+      <div className="mc-story">
         <div>
-          <div className="mc-brand">
-            <span aria-hidden="true" dangerouslySetInnerHTML={{__html:magnitLogo}}/>
-            {t('Интерактивная схема','Interactive diagram')}
-          </div>
-          <div className="mc-mode">{[t('Раздельные корзины','Separate carts'),t('Единая корзина','Unified cart')].map((name,i)=>
-            <button key={name} aria-pressed={unified===Boolean(i)} onClick={()=>setUnified(Boolean(i))}>{name}</button>)}</div>
-          <div className="mc-shops">{stores.map(([name,,icon],i)=>
-            <button key={name} aria-pressed={i===store} onClick={()=>setStore(i)}><span aria-hidden="true"><ArtIcon name={icon}/></span>{name}</button>)}</div>
+          <h2>{t('Что делать, если товар закончился?', 'What happens when an item sells out?')}</h2>
+          <p>{t('Представьте, что вы добавили в корзину школьный рюкзак. Пока вы выбирали другие товары, последний рюкзак купили. Если просто убрать его из корзины, как понять, что произошло?', 'Imagine adding a school backpack to your cart. While you browse, someone buys the last one. If it simply disappears, how do you know what happened?')}</p>
+          <p>{t('Я оставил рюкзак в корзине и перенёс его в раздел «Нет в наличии». Рядом с пометкой «Закончился» добавил кнопку «Заменить». Так покупатель видит причину и может сразу подобрать другой рюкзак.', 'I kept the backpack in the cart under “Out of stock” and placed a “Replace” button beside the status. Shoppers can see what happened and choose another backpack right away.')}</p>
         </div>
-        <div className="mc-receipt" aria-live="polite">
-          <small>{t('Открыт раздел','Current section')} · {stores[store][0]}</small>
-          <h3>{t('Корзина','Cart')} <span>{unified?4:1} {t('из 4','of 4')}</span></h3>
-          {stores.map(([name,item,icon],i)=>(unified||store===i)&&
-            <div key={name}><span aria-hidden="true"><ArtIcon name={icon}/></span><div>{item}<span>{name}</span></div></div>)}
-          <footer>{unified?t('Все четыре товара видны, даже если сменить магазин.','All four items stay visible when you switch stores.'):t('Остальные три товара доступны только в корзинах других магазинов.','The other three items are only visible in their own stores’ carts.')}</footer>
-        </div>
+        <a className="mc-frame" href={figma('4632:9849')} target="_blank" rel="noreferrer">
+          <img src={import.meta.env.BASE_URL+'art/checkout/4632-9849.jpg'} width="292" height="724" loading="lazy"
+            alt={t('Корзина с недоступным рюкзаком и кнопкой «Заменить»','Cart with an out-of-stock backpack and a Replace button')}/>
+          <span>{t('Открыть макет в Figma','Open design in Figma')} <Icon name="external" size={16}/></span>
+        </a>
       </div>
     </section>
-    <section data-chapter>
-      <small>04 / {labels[4]}</small>
-      <h2>{t('От оформления до получения заказа','From checkout to delivery')}</h2>
-      <div className="mc-designs">{designs.map(({node,image,label})=>
-        <a key={node} href={figma(node)} target="_blank" rel="noreferrer"><img src={image} alt="" loading="lazy"/>{label}<span>Figma ↗</span></a>)}</div>
-    </section>
     <section data-chapter className="xp-outcome">
-      <small>05 / {labels[5]}</small>
-      <h2>{t('Все покупки в одной корзине','One cart for every store')}</h2>
-      <dl className="mc-results">
-        <div>
-          <dt>{t('Что получил покупатель','For shoppers')}</dt>
-          <dd>{t('Теперь из любого раздела видно, что уже выбрано и из какого магазина каждый товар. Можно добавить шампунь в «Магнит Косметик» и сразу проверить, что молоко из «Магнита» осталось в корзине.','Shoppers can see every item and its store from any section. After adding shampoo in Magnit Cosmetic, they can check that the milk from Magnit is still in the cart.')}</dd>
-        </div>
-        <div>
-          <dt>{t('Чего я добился','My contribution')}</dt>
-          <dd>{t('В интервью я выяснил, почему покупатели считали товары потерянными. Сначала я унифицировал дизайн корзин и обозначил, к какому магазину относится каждая. Затем добился их объединения в одну. Вся работа заняла около трёх месяцев.','Interviews helped me understand why shoppers thought items had disappeared. I first unified the design and identified the store behind each cart, then brought the carts together. The work took about three months.')}</dd>
-        </div>
-        <div>
-          <dt>{t('Результат для бизнеса','Business impact')}</dt>
-          <dd>{t('После объединения корзин конверсия выросла. Стало меньше негативных отзывов о пропавших товарах. Покупатели реже опасались, что при смене магазина вышли из приложения «Магнита».','Conversion rose after the carts were unified. Fewer reviews mentioned missing items or concerns about being redirected outside the app.')}</dd>
-        </div>
-      </dl>
-      {source}
+      <small>04 / {labels[4]}</small>
+      <h2>{t('Все покупки на одном экране','Every purchase on one screen')}</h2>
+      <p>{t('Примерно за три месяца я объединил корзины в приложении «Магнита». После этого выросла конверсия в заказ, а в отзывах покупатели стали реже жаловаться на пропавшие товары.', 'I brought the carts together in about three months. Order conversion rose after the change, and fewer shoppers reported missing items in reviews.')}</p>
+      <a className="xp-doc" href={figma('2802:39229')} target="_blank" rel="noreferrer">{t('Корзина в Figma','Cart in Figma')}<Icon name="external" size={16}/></a>
     </section>
     <a className="xp-next" href="#/projects/beeline"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('Билайн · Заказ справок','Beeline · Document requests')} <Icon name="external"/></h2></div></a>
   </article>
