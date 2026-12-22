@@ -33,7 +33,7 @@ export function VtbCase({ language }: { language: Language }) {
     <header data-chapter>
       <a className="case-back" href="#projects"><Icon name="back"/>{t('Все проекты','All projects')}</a>
       <h1>{t('ВТБ','VTB')}<span>.</span> {t('Кабинет агента','Agent portal')}</h1>
-      <p>{t('Я пришёл в ВТБ тимлидом и взялся за редизайн «Кабинета агента». В нём сотрудники банка вели заявки на открытие счетов. Мне предстояло упростить их повседневную работу и привести весь кабинет к единым правилам. Интерфейс для компьютера и телефона я спроектировал сам.', 'I joined VTB as a design lead and took on the redesign of the agent portal, where bank staff managed account applications. My goal was to simplify their daily work and make the portal consistent. I designed the entire desktop and mobile interface myself.')}</p>
+      <p>{t('Я пришёл в ВТБ дизайнером, а позже меня повысили до тимлида. Я отвечал за редизайн «Кабинета агента», где сотрудники банка работали с заявками на открытие счетов. Чтобы упростить их работу, я самостоятельно переработал весь интерфейс для компьютера и телефона.', 'I joined VTB as a designer and was later promoted to team lead. I was responsible for redesigning the agent portal, where bank staff managed account applications. To make their work easier, I redesigned the entire desktop and mobile interface myself.')}</p>
     </header>
     <Chapters labels={labels} name={t('Разделы кейса','Case sections')}/>
     <div className="vtb-cover">
