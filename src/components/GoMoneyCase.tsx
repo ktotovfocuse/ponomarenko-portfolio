@@ -1,3 +1,4 @@
+import { SceneBlock } from './CaseVisual'
 import { useRef, useState } from 'react'
 import { figma, type Language, type Project } from '../content'
 import { Chapters } from './CaseControls'
@@ -153,9 +154,11 @@ export function GoMoneyCase({ project,language }: { project:Project,language:Lan
     <section data-chapter>
       <small>01 / {labels[1]}</small>
       <h2>{t('В поездке трое, а в такси ехали двое','Three on the trip. Two in the taxi.')}</h2>
+      <SceneBlock id="go-money" language={language}>
       <p>{t('Мы начали с опроса о совместных расходах. Когда перешли к прототипам, я сосредоточился на том, как добавить трату, если в ней участвовала только часть компании.','We started with a survey about shared expenses. When we moved on to prototyping, I focused on how to record an expense that involved only part of the group.')}</p>
       <p>{t('Представьте, что вы оплатили ужин за всех, а на обратном пути Алексей вызвал такси только для вас двоих. Если сложить оба чека и разделить на троих, Олег заплатит за поездку, в которой не участвовал.','You bought dinner for everyone. Later, Alex paid for a taxi for the two of you. Splitting both bills three ways would charge Oleg for a ride he never took.')}</p>
       <p>{t('Поэтому я разделил два решения. В группу добавляешь всех, кто едет в отпуск. А для каждого чека отдельно выбираешь, кто заплатил и за кого.','I separated two decisions. Everyone travelling together joins the group. For each bill, you pick who paid and who shared that expense.')}</p>
+      </SceneBlock>
     </section>
     <section data-chapter>
       <small>02 / {t('Интерактивный пример','Interactive example')}</small>
@@ -167,6 +170,7 @@ export function GoMoneyCase({ project,language }: { project:Project,language:Lan
       <small>03 / {labels[3]}</small>
       <h2>{t('Откуда взялась эта сумма?','How did we get this balance?')}</h2>
       <p>{t('Допустим, Алексей должен вам 150 ₽ за ужин, а вы ему 100 ₽ за такси. Осталось вернуть всего 50 ₽. На экране группы сразу виден баланс. Под ним идёт история, в которой покупки и возвраты денег отмечены разными значками.','Suppose Alex owes you ₽150 for dinner and you owe him ₽100 for the cab. He only needs to send you ₽50. The group balance sits above a timeline with distinct icons for purchases and repayments.')}</p>
+      <div className="cv-ledger">{[[t('Ужин','Dinner'),'+150 ₽'],[t('Такси','Taxi'),'−100 ₽'],[t('Алексей вернёт','Alexey owes you'),'50 ₽']].map(([label,sum])=><div key={label}>{label}<strong>{sum}</strong></div>)}</div>
     </section>
     <section data-chapter>
       <small>04 / {labels[4]}</small>

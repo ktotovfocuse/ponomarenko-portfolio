@@ -1,104 +1,125 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { figma, type Language } from '../content'
-import { Chapters } from './CaseControls'
+import { Chapters, Choices } from './CaseControls'
 import { Icon } from './Icon'
-import logo from '../assets/company-logos/beeline.svg?raw'
 import next from '../assets/projects/vtb.webp'
 import './case-layout.css'
 import './beeline.css'
 
-function design(node: string, label: string) {
-  return <a className="xp-doc" href={figma(node)} target="_blank" rel="noreferrer">{label}<Icon name="external" size={16}/></a>
-}
+// Crops of the original desktop frames in the employee portal flow, Figma 1718:104982.
+const art = import.meta.env.BASE_URL + 'art/beeline/'
+// Research brief and expected paths from Figma 1718:105022.
+type Screen = 'research-1' | 'research-4' | 'type' | 'income' | 'employment' | 'extras' | 'digital' | 'paper' | 'pending' | 'ready'
+type View = { file: Screen; label: string; caption: string }
 
-function RequestDemo({ language }: { language: Language }) {
-  const t = (ru: string, en: string) => language === 'ru' ? ru : en
-  const [employment, setEmployment] = useState(false)
-  const [paper, setPaper] = useState(false)
-  const [years, setYears] = useState(['2024'])
-  const [details, setDetails] = useState<number[]>([])
-  const types = [t('2-НДФЛ','Income (2-NDFL)'), t('С места работы','Employment')]
-  const formats = [t('Электронная','Digital'), t('Бумажная','Paper')]
-  const extras = [t('Планируемый отпуск','Planned leave'), t('Средняя зарплата','Average salary')]
-  const field = employment ? t('Дополнительные сведения','Optional details') : t('Отчётные годы','Reporting years')
-  const summary = employment ? details.map(i => extras[i]).join(', ') || t('Без дополнений','None') : years.join(', ')
-  return <div className="bee-demo">
-    <div className="bee-form">
-      <div className="bee-brand">
-        <span aria-label="Билайн" role="img" dangerouslySetInnerHTML={{ __html: logo }} />
-        {t('Демо · Без отправки','Demo · No submission')}
-      </div>
-      <fieldset><legend>{t('Какая справка нужна?','Which certificate?')}</legend>
-        {types.map((type,i) => <button key={type} aria-pressed={employment === !!i} onClick={() => setEmployment(!!i)}>{type}</button>)}
-      </fieldset>
-      <fieldset className="bee-multi"><legend>{field}</legend>
-        {employment ? extras.map((extra,i) => <button key={extra} aria-pressed={details.includes(i)}
-          onClick={() => setDetails(details.includes(i) ? details.filter(n => n !== i) : [...details,i])}>{extra}</button>)
-          : ['2022','2023','2024'].map(year => <button key={year} aria-pressed={years.includes(year)}
-            disabled={years.length === 1 && years.includes(year)}
-            onClick={() => setYears(years.includes(year) ? years.filter(y => y !== year) : [...years,year].sort())}>{year}</button>)}
-      </fieldset>
-      <fieldset><legend>{t('В каком виде?','Which format?')}</legend>
-        {formats.map((format,i) => <button key={format} aria-pressed={paper === !!i} onClick={() => setPaper(!!i)}>{format}</button>)}
-      </fieldset>
+function Example({ views, ru }: { views: View[]; ru: boolean }) {
+  const [index, setIndex] = useState(0)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const { file, label, caption } = views[index]
+  return <div className={'bee-example bee-'+views[0].file}>
+    {views.length > 1 && <Choices items={views.map(view=>view.label)} value={index} change={setIndex}/>}
+    <button className="bee-screen" type="button" aria-label={(ru?'Увеличить — ':'Enlarge — ')+label}
+      onClick={()=>{ dialog.current?.showModal(); dialog.current?.querySelector('.bee-scroll')?.scrollTo(0,0) }}>
+      <img src={art+file+'.jpg'} alt={label}/>
+      <span aria-hidden="true"><Icon name="plus" size={18}/></span>
+    </button>
+    <div className="bee-caption" aria-live="polite">
+      {views.map(view=><div key={view.file} aria-hidden={file!==view.file}>{view.caption}</div>)}
     </div>
-    <div className="bee-preview"><div className="bee-paper" aria-live="polite" aria-atomic="true">
-      <small>{t('Ваша заявка','Your request')}</small>
-      <h3>{types[Number(employment)]}</h3>
-      <dl>
-        <div><dt>{field}</dt><dd>{summary}</dd></div>
-        <div><dt>{t('Форма справки','Format')}</dt><dd>{formats[Number(paper)]}</dd></div>
-      </dl>
-      {design(employment ? '1802:102952' : '1802:102884', t('Форма в Figma','Form in Figma'))}
-    </div></div>
+    <dialog ref={dialog} aria-label={label} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
+      <header><strong>{label}</strong>
+        <button type="button" aria-label={ru?'Закрыть':'Close'} onClick={()=>dialog.current?.close()}><Icon name="close"/></button>
+      </header>
+      <div className="bee-hint">{ru ? 'Листайте макет по горизонтали' : 'Scroll horizontally to see the full design'}</div>
+      <div className="bee-scroll" tabIndex={0}><img src={art+file+'.jpg'} alt={label}/></div>
+    </dialog>
   </div>
 }
 
 export function BeelineCase({ language }: { language: Language }) {
-  const t = (ru: string, en: string) => language === 'ru' ? ru : en
-  const labels = [t('Обзор','Overview'),t('Исследование','Research'),t('Пример заявки','Demo'),t('Проверка','Testing'),t('Итог','Outcome')]
-  const source = design('1718:61209', t('Проект в Figma','Project in Figma'))
+  const ru = language === 'ru'
+  const t = (a: string,b: string) => ru ? a : b
+  const labels = [t('Обзор','Overview'),t('Интервью','Interviews'),t('Исследование','Research'),t('Сведения','Details'),t('Формат','Format'),t('Статус','Status'),t('Итог','Outcome')]
+  const parameters: View[] = [
+    {file:'income',label:t('2‑НДФЛ','Income'),caption:t('Для справки о доходах сотрудник выбирает организацию и отчётный год.', 'For proof of income, the employee selects an employer and a reporting year.')},
+    {file:'employment',label:t('С места работы','Employment'),caption:t('В справку уже входят ФИО, должность, стаж и реквизиты компании. Кнопка «Сведения» открывает список дополнений.', 'The certificate already includes the employee’s name, position, length of service and company details. The Details button opens optional fields.')},
+    {file:'extras',label:t('С дополнениями','With extras'),caption:t('Крестик рядом с добавленной строкой позволяет убрать её. Если нужного пункта нет, просьбу можно написать своими словами.', 'Remove any optional item with the cross beside it. If a detail is missing, describe it in the free-text field.')},
+  ]
   return <article className="xp bee">
     <header data-chapter>
       <a className="case-back" href="#projects"><Icon name="back"/>{t('Все проекты','All projects')}</a>
       <h1>{t('Билайн','Beeline')}<span>.</span> {t('Заказ справок','Document requests')}</h1>
-      <p>{t('Я спроектировал с нуля сервис, где сотрудники «Билайна» могут заказать справку о доходах или с места работы.','I designed a new service for Beeline employees to request proof of income or employment.')}</p>
-      {source}
+      <p>{t('Банк просит подтвердить доход. Сотруднику важно знать, успеет ли он получить справку к встрече. Я провёл интервью с сотрудниками «Билайна», с нуля спроектировал сервис заказа справок и проверил его сначала на прототипе, а затем в личном кабинете.', 'A bank asks for proof of income. Will the certificate be ready in time for the appointment? I interviewed Beeline employees, designed a document request service from scratch and tested it first as a prototype and then in the employee portal.')}</p>
     </header>
     <Chapters labels={labels} name={t('Разделы кейса','Case sections')}/>
-    <div className="bee-cover"><h2>{t('Какие справки нужны чаще всего?','Which documents do people request most?')}</h2></div>
+    <div className="bee-cover">
+      <div>{t('Когда забирать справку?', 'When can I pick it up?')}</div>
+      <img src={art+'pending.jpg'} alt={t('Заявка на 2‑НДФЛ в личном кабинете. До готовности осталось три дня.', 'An income certificate request with three days left until it is ready.')}/>
+    </div>
+
     <section data-chapter>
       <small>01 / {labels[1]}</small>
-      <h2>{t('Как я определил состав MVP','How I scoped the MVP')}</h2>
-      <p>{t('В «Билайне» ещё не было такого сервиса. Чтобы решить, с каких документов начать, я изучил, какие справки сотрудники заказывали чаще всего.','Beeline had no service like this yet. To decide which documents to support first, I looked at how often employees requested each type of certificate.')}</p>
-      <p>{t('Частота запросов помогла расставить приоритеты. А чтобы понять, что включить в форму заказа, я поговорил с сотрудниками. Спрашивал, какие сведения им нужны в справке и в каком виде они хотят её получить.','Request frequency helped me set priorities. To design the form, I asked employees what information they needed on the certificate and how they wanted to receive it.')}</p>
-      <div className="bee-links">{design('1718:105022',t('Исследование в Figma','Research in Figma'))}{design('1718:104982',t('Схема заказа','Request flow'))}</div>
-    </section>
-    <section data-chapter>
-      <small>02 / {labels[2]}</small>
-      <h2>{t('Одна заявка, две разные задачи','One form, two different needs')}</h2>
-      <p>{t('Попробуйте заказать 2-НДФЛ сразу за два года. Затем выберите справку с места работы. Вместо списка лет появятся дополнительные сведения, например даты отпуска. Для обеих справок можно выбрать электронную или бумажную версию.','Try requesting an income certificate for two years. Then switch to proof of employment. Optional details like planned leave replace the year selector. Both certificates are available digitally or on paper.')}</p>
-      <RequestDemo language={language}/>
-    </section>
-    <section data-chapter>
-      <small>03 / {labels[3]}</small>
-      <h2>{t('Как я проверял сценарий заказа','How I tested the request flow')}</h2>
-      <div className="bee-tests">
-        <div><h3>{t('На макетах','In the prototype')}</h3>
-          <p>{t('Я наблюдал за тем, как сотрудники заказывают справку на макетах. Отмечал, где они останавливались и какие действия отличались от тех, что я ожидал. По итогам тестирования доработал макеты и передал их разработчикам.','I watched employees request certificates using the prototype, noting where they paused or took unexpected steps. I revised the designs based on the sessions and handed them over to engineering.')}</p>
-          {design('1802:102881',t('Выбор справки в Figma','Certificate selection in Figma'))}</div>
-        <div><h3>{t('После разработки','After implementation')}</h3>
-          <p>{t('Когда появилась рабочая версия, я провёл повторное исследование. Хотел проверить, могут ли сотрудники пройти весь путь так, как я задумал, от выбора справки до поиска своей заявки в списке.','Once the working version was ready, I ran a follow-up study to check whether employees could complete the flow as intended, from choosing a certificate to finding their request in the list.')}</p>
-          {design('1802:102939',t('Список справок в Figma','Certificate list in Figma'))}</div>
+      <h2>{t('С каких документов начать?', 'Which documents came first?')}</h2>
+      <div className="bee-split">
+        <div>
+          <p>{t('Такого сервиса в «Билайне» ещё не было. Я изучил, какие справки сотрудники запрашивали чаще всего, и выбрал для первой версии две — о доходах и с места работы.', 'Beeline had no service like this yet. I looked at how often employees requested each document and chose two for the first release — proof of income and proof of employment.')}</p>
+          <p>{t('В интервью я спрашивал, какие сведения нужны в документе и как удобнее его получить. Из этих вопросов сложились три шага заказа — выбрать справку, указать подробности и определиться с форматом.', 'I asked employees what their documents needed to include and how they wanted to receive them. Those questions shaped three steps — choose a document, specify the details and pick a format.')}</p>
+        </div>
+        <Example ru={ru} views={[{file:'type',label:t('Выбор типа справки','Choosing a certificate'),caption:t('Если ни один вариант не подходит, под списком есть ссылка для отдельного запроса.', 'A link below the two options lets employees request a different document.')}]} />
       </div>
     </section>
-    <section data-chapter className="xp-outcome">
-      <small>04 / {labels[4]}</small>
-      <h2>{t('Сотрудник сам выбирает, что будет в справке','Employees choose what goes into the document')}</h2>
-      <p>{t('Теперь сотрудник может запросить сведения о доходах за несколько лет или добавить в справку с места работы среднюю зарплату. Все заявки собраны в одном списке.','Employees can request income records for several years or include their average salary in proof of employment. They can find all their requests in one list.')}</p>
-      <p>{t('Я определил приоритеты первой версии по реальным запросам сотрудников, проверил форму с пользователями и вернулся к ним после разработки, чтобы оценить готовый сервис.','I based the first release on actual employee requests, tested the form with users and returned to evaluate the working service after development.')}</p>
-      {source}
+
+    <section data-chapter>
+      <small>02 / {labels[2]}</small>
+      <h2>{t('Как я проверял прототип с сотрудниками', 'How I tested the prototype with employees')}</h2>
+      <div className="bee-study">
+        <div>
+          <p>{t('Для юзабилити-теста я подготовил четыре задания. В каждом описал ситуацию для участника, а для себя записал, как он может пройти путь от выбора справки до проверки срока выдачи.', 'I prepared four tasks for a usability test. Each had a brief for the participant and a separate path I expected them to follow, from selecting a document to checking its due date.')}</p>
+          <p>{t('Например, сотрудник сменил работодателя, а банк попросил подтвердить доход за два года. Я наблюдал, как человек выбирает организацию и отчётные годы. После отправки заявки проверял, сможет ли он найти её в списке и сказать, когда получит документ.', 'In one task, an employee had changed employers and needed two years of income records for a bank. I watched how they selected the organisation and reporting years. After submission, I checked whether they could find the request and tell me when the document would be ready.')}</p>
+          <p>{t('Я отмечал паузы и сравнивал действия участников со своим сценарием. По итогам теста доработал макеты и передал их в разработку.', 'I noted where participants paused and compared their actions with the path I had mapped. I then revised the designs and handed them to engineering.')}</p>
+          <a className="xp-doc" href={figma('1718:105022')} target="_blank" rel="noreferrer">{t('План исследования в Figma','Research plan in Figma')}<Icon name="external" size={16}/></a>
+        </div>
+        <Example ru={ru} views={[
+          {file:'research-4',label:t('Для банка','For a bank'),caption:t('Задание № 4. Выбрать работодателя и запросить электронную 2‑НДФЛ за два года.', 'Task 4. Select an employer and request a digital income certificate for two years.')},
+          {file:'research-1',label:t('Стаж и должность','Employment history'),caption:t('Задание № 1. Проверить, указаны ли в справке должность и стаж, и заказать электронную версию.', 'Task 1. Check that the certificate includes the job title and length of service, then request a digital copy.')},
+        ]}/>
+      </div>
     </section>
-    <a className="xp-next" href="#/projects/vtb"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('ВТБ · Внутренний продукт','VTB · Internal product')} <Icon name="external"/></h2></div></a>
+
+    <section data-chapter>
+      <small>03 / {labels[3]}</small>
+      <h2>{t('Что должно быть в справке?', 'What should the certificate include?')}</h2>
+      <p>{t('Банк может попросить подтвердить доход за конкретный год, а для визы может понадобиться справка с места работы с датами отпуска. Я сделал второй шаг разным для каждой справки. Сравните формы и посмотрите, какие сведения можно добавить.', 'A bank may ask for income for a specific year. A visa application might require proof of employment with leave dates. I tailored the second step to each document. Compare the forms and see which details can be added.')}</p>
+      <Example ru={ru} views={parameters}/>
+    </section>
+
+    <section data-chapter>
+      <small>04 / {labels[4]}</small>
+      <h2>{t('Скачать файл или зайти в офис?', 'Download a file or visit the office?')}</h2>
+      <p>{t('Я показал срок подготовки до отправки заявки. Уже при выборе формата можно понять, хватит ли трёх рабочих дней и нужно ли планировать поездку в офис.', 'I put the turnaround time before submission. Employees can see whether three working days fit their plans and whether they need to visit the office.')}</p>
+      <div className="bee-formats">
+        <Example ru={ru} views={[{file:'digital', label:t('Электронная справка','Digital certificate'),caption:t('Справку с электронной подписью можно скачать в течение 30 дней после подготовки.', 'The digital certificate is electronically signed. The file is available to download for 30 days.')}]} />
+        <Example ru={ru} views={[{file:'paper',label:t('Бумажная справка','Paper certificate'),caption:t('Для бумажной справки сразу видны адрес, этаж и номер кабинета. Место выдачи можно открыть на карте.', 'Paper pickup details include the address, floor and office number, with a link to the map.')}]} />
+      </div>
+    </section>
+
+    <section data-chapter>
+      <small>05 / {labels[5]}</small>
+      <h2>{t('Когда идти за справкой и к кому?', 'When should I go, and who should I see?')}</h2>
+      <p>{t('Вернёмся к встрече в банке. Сотрудник заказал бумажную 2‑НДФЛ. Переключите статус на «Готово» и сравните даты в правой части заявки.', 'Back to the bank appointment. The employee requested a paper income certificate. Switch to Ready and compare the dates on the right.')}</p>
+      <Example ru={ru} views={[
+        {file:'pending',label:t('В процессе','In progress'),caption:t('Справку подготовят до 1 августа. В карточке уже есть адрес, а имя сотрудника, который выдаст документ, появится позже.', 'The certificate is due by 1 August. The address is visible, and the pickup contact will appear later.')},
+        {file:'ready',label:t('Готово','Ready'),caption:t('Теперь дата показывает, до какого числа можно забрать справку — до 31 августа. Рядом с адресом появился контакт для получения.', 'The date now shows the pickup deadline, 31 August. The contact appears beside the address.')},
+      ]}/>
+    </section>
+
+    <section data-chapter className="xp-outcome">
+      <small>06 / {labels[6]}</small>
+      <h2>{t('Как я проверил готовый сервис', 'Testing the working service')}</h2>
+      <p>{t('Когда появилась рабочая версия, я снова провёл исследование с сотрудниками. Проверял весь путь в личном кабинете, включая поиск уже отправленной заявки.', 'Once the service was working, I ran another study with employees. I tested the full journey in the portal, including finding a submitted request.')}</p>
+      <p>{t('Для сотрудника, который собирается в банк, отправка заявки — только половина дела. Теперь в списке справок он видит, когда документ будет готов, а если выбрал бумажный экземпляр — где и у кого его забрать.', 'For someone preparing for a bank appointment, submission is only halfway there. The list now shows when the certificate will be ready and, for paper copies, where and from whom to collect it.')}</p>
+      <a className="xp-doc" href={figma('1718:104982')} target="_blank" rel="noreferrer">{t('Сценарий заказа в Figma','Request flow in Figma')}<Icon name="external" size={16}/></a>
+    </section>
+    <a className="xp-next" href="#/projects/vtb"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('ВТБ · Кабинет агента','VTB · Agent portal')} <Icon name="external"/></h2></div></a>
   </article>
 }

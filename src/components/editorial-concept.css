@@ -5,7 +5,7 @@
 .ed-signature { font-weight: 550; }
 .ed-signature span { display: block; color: var(--ed-muted); margin-top: 6px; font-size: 11px; font-weight: 400; }
 .ed-eyebrow { font-size: 10px; font-weight: 500; letter-spacing: .16em; line-height: 1.5; }
-.ed-hero { position: relative; min-height: min(940px,100svh); padding: 145px 24px 120px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+.ed-hero { position: relative; min-height: min(940px,100svh); padding: 144px 24px 120px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
 .ed-hero > .ed-eyebrow { color: var(--ed-muted); margin-bottom: 32px; }
 .ed-hero h1 { font-family: Georgia,'Times New Roman',serif; font-size: clamp(58px,7vw,104px); line-height: 1.03; font-weight: 400; letter-spacing: -.055em; }
 .editorial-concept em { font-weight: 400; color: #ceaa96; }
@@ -25,7 +25,7 @@
 .ed-story-intro > .ed-eyebrow { color: var(--ed-muted); padding-top: 8px; }
 .editorial-concept h3 { font-family: Georgia,'Times New Roman',serif; font-size: clamp(30px,3.8vw,48px); line-height: 1.16; font-weight: 400; letter-spacing: -.035em; margin: 0; }
 .editorial-concept .ed-story-intro p { margin: 24px 0 0; font-size: 15px; color: var(--ed-muted); line-height: 1.9; }
-.ed-text-link { display: inline-block; font-size: 12px; margin-top: 30px; padding-bottom: 7px; border-bottom: 1px solid #777078; }
+.ed-text-link { display: inline-block; font-size: 12px; margin-top: 30px; padding-bottom: 8px; border-bottom: 1px solid #777078; }
 .ed-system-visual { max-width: 1120px; margin: 0 auto; padding: clamp(28px,5vw,72px); background: #dce1d7; color: #28322b; }
 .ed-system-top { display: flex; justify-content: space-between; font-size: 10px; letter-spacing: .1em; padding-bottom: 24px; border-bottom: 1px solid #28322b33; }
 .ed-token-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; padding: 48px 0; }

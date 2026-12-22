@@ -18,7 +18,7 @@
 .demo-store select { appearance:none; padding:8px 38px 8px 12px; background:var(--surface); color:var(--text); border-radius:10px }
 .demo-store svg { position:absolute; top:50%; right:12px; transform:translateY(-50%); pointer-events:none; color:var(--text) }
 .demo-stage { color:var(--muted); font-size:14px }
-.demo-counter { align-items:center; padding:0; gap:5px; font-variant-numeric:tabular-nums }
+.demo-counter { align-items:center; padding:0; gap:4px; font-variant-numeric:tabular-nums }
 .demo-counter button { background:none; font-size:20px; width:40px }
 .demo-counter button:disabled { opacity:.35; cursor:default }
 .demo-actions { background:none; padding:0; gap:8px; flex-wrap:wrap }
@@ -29,12 +29,12 @@
 .demo-brand[data-network="2"] { background:#ffda00; color:#161616; border-radius:7px }
 .demo-stats { display:grid; grid-template-columns:1fr 1fr; text-align:center; font-size:14px; padding:8px 0 }
 .demo-stats div+div { border-left:1px solid var(--line) }
-.demo-stats strong { display:block; font-size:clamp(23px,8cqw,34px); letter-spacing:-.04em; margin-bottom:5px }
+.demo-stats strong { display:block; font-size:clamp(23px,8cqw,34px); letter-spacing:-.04em; margin-bottom:4px }
 @media (hover:hover) { .demo-body button:hover:not(:disabled) { opacity:.84 } }
 @container (max-width:320px) {
   .demo-body button,.demo-store select { font-size:12px }
   .demo-brand { min-width:92px }
-  .demo-row { gap:5px }
+  .demo-row { gap:4px }
   .demo-counter button { width:35px }
   .demo-store { justify-content:center }
 }

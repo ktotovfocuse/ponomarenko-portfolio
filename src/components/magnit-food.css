@@ -1,61 +1,52 @@
-.mf { --accent:#ec201c; --green:#ce1915; --pad:clamp(20px,4vw,64px) }
+.mf { --accent:#ec201c; --green:#ce1915; --pad:48px }
 .mf button { border:0; background:none; padding:0; font-weight:600 }
 .mf h1 { max-width:22ch }
 .mf .xp-nav button { padding:18px 0; white-space:nowrap; font-size:14px }
-.mf-links,.mf-caption,.mf-bar,.mf-link,.mf-tools,.mf-steps,.mf-counter,.mf-demo label { display:flex; align-items:center; gap:16px }
+.mf-links,.mf-bar,.mf-link,.mf-tools,.mf-counter,.mf-demo label { display:flex; align-items:center; gap:16px }
 .mf-links { margin-top:24px; flex-wrap:wrap; gap:18px 28px }
 .mf-link { display:inline-flex; gap:6px; font-size:15px; font-weight:600 }
-.mf-link:hover,.mf-caption button:hover { text-decoration:underline; text-underline-offset:4px }
-.mf-cover { position:relative; overflow:hidden; aspect-ratio:2; background:#dccabd; border-radius:var(--radius-block) }
-.mf-cover::before {
- content:''; position:absolute; inset:0;
- background:linear-gradient(100deg,#e1d6cb 1%,#dfcbbcde 32%,#d1b09c44 61%,transparent 78%),
-   url('../assets/projects/magnit-restaurants.webp') center 53% / cover;
- filter:saturate(.58) brightness(1.06)
-}
-.mf-cover img { position:absolute; width:71%; top:9%; left:4%; border-radius:2% / 3.5%; transform:rotate(-4deg); box-shadow:0 18px 40px #27100a33; clip-path:inset(0 39% 0 0 round 2% / 3.5%) }
-.mf-cover img+img { width:20%; top:8%; left:37%; border-radius:13% / 6%; transform:rotate(6deg); outline:clamp(2px,.4vw,6px) solid #242020; clip-path:none }
+.mf-link:hover { text-decoration:underline; text-underline-offset:4px }
+.mf-cover { position:relative; aspect-ratio:2.24; background:#640c0e url('../assets/projects/magnit-restaurants.webp') center 55% / cover; border-radius:var(--radius-block) }
+.mf-laptop { position:absolute; width:48%; left:6%; bottom:20%; border-radius:3% 3% 1% 1% / 5% 5% 2% 2%; padding:.7%; background:#191719; box-shadow:0 0 0 2px #aba4a5,0 16px 22px #19060480 }
+.mf-laptop img { width:100%; border-radius:2% / 3% }
+.mf-laptop:after { content:""; position:absolute; top:99%; left:-6%; width:112%; height:4%; background:linear-gradient(#fff,#bfbdbc 56%,#686464); border-radius:0 0 3% 3% / 0 0 100% 100% }
+.mf .mf-phone { align-self:center; display:block; position:relative; border-radius:15% / 7%; background:#171618; padding:2%; box-shadow:0 0 0 2px #888,0 16px 30px #1e0a0a30 }
+.mf-cover .mf-phone::after,.mf-gallery>div:not(:last-child) .mf-phone::after { content:""; position:absolute; bottom:2%; left:34%; width:32%; height:.64%; background:#151515; border-radius:8px }
+.mf-phone img { display:block; width:100%; border-radius:13.6% / 6.4% }
+.mf .mf-cover .mf-phone { position:absolute; bottom:10%; left:42%; width:16%; padding:.36%; transform:rotate(6deg); box-shadow:0 0 0 2px #aaa,0 12px 28px #1a000060 }
 .mf .xp-stats { grid-template-columns:repeat(3,1fr) }
-.mf-demo { display:grid; grid-template-columns:1fr 1fr; gap:6% }
-.mf .mf-brief p { max-width:72ch }
-.mf-journey,.mf-console,.mf-demo,.mf-gallery { margin-top:36px }
-.mf-journey,.mf-console,.mf-demo { padding:var(--pad); border-radius:var(--radius-block) }
-.mf-journey { background:var(--surface); display:grid; grid-template-columns:44% 1fr; grid-template-rows:1fr 1.5fr; column-gap:5%; align-items:center }
-.mf-phone { grid-area:1/1/3; justify-self:center; width:min(100%,264px); position:relative; aspect-ratio:375/933; cursor:zoom-in }
-.mf-phone img { position:absolute; width:100%; top:50%; transform:translateY(-50%); border-radius:11% / 5%; outline:6px solid #252122; box-shadow:0 20px 34px #30000030; animation:mf-enter .28s ease-out }
-@keyframes mf-enter { from { opacity:.3; transform:translate(5%,-50%) } }
-.mf-steps { align-self:end; padding-bottom:36px; flex-wrap:wrap }
-.mf-steps button { padding:12px 0; border-bottom:3px solid transparent; color:var(--muted); font-size:14px }
-.mf .mf-steps button[aria-pressed=true] { color:var(--text); background:none; border-color:var(--accent) }
-.mf-explain { align-self:start }
-.mf-explain button,.mf-tools button { padding:13px 20px; border-radius:30px; background:var(--green); color:white; font-size:15px }
-.mf-console { background:#211e20; color:white; padding:clamp(14px,2.4vw,34px) }
-.mf-tools { flex-wrap:wrap; gap:8px; margin-bottom:22px }
-.mf-tools button { background:#393638 }
-.mf-zoom { display:block; width:100%; aspect-ratio:1600/917; position:relative; overflow:hidden; border-radius:12px; cursor:zoom-in; background:white }
+.mf .cv-pair { align-items:start; margin:0 }
+.mf-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px; margin-top:40px }
+.mf-gallery>div { display:grid; grid-row:span 3; grid-template-rows:subgrid; row-gap:0; justify-items:center; align-items:center; text-align:center }
+.mf-gallery .mf-phone { width:min(80%,264px); cursor:zoom-in; padding:min(1.6%,6px); transition:transform .24s }
+.mf-gallery>div:last-child .mf-phone { width:min(70%,228px) }
+.mf-gallery>div:last-child img { border-radius:12% / 5% }
+.mf-gallery h3 { margin-top:32px; font-size:clamp(22px,2vw,28px); letter-spacing:-.03em }
+.mf-gallery p { margin-top:12px; font-size:16px; max-width:36ch; text-wrap:pretty; align-self:start }
+.mf-console,.mf-demo { background:var(--surface); padding:var(--pad); border-radius:var(--radius-block); margin-top:24px }
+.mf-tools { flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:24px }
+.mf-tools button { background:var(--background); min-height:44px; padding:10px 18px; border-radius:28px; font-size:15px }
+.mf .mf-zoom { display:block; width:100%; aspect-ratio:1600/917; position:relative; overflow:hidden; border-radius:16px; cursor:zoom-in; background:white; box-shadow:0 6px 24px #1515150a }
 .mf-zoom img { max-width:none; position:absolute; transition:width .5s,left .5s,top .5s }
-.mf-caption { justify-content:space-between; margin-top:22px; min-height:74px }
-.mf-caption p { color:#eee; margin:0; font-size:16px; max-width:55ch }
-.mf-caption .mf-links { margin:0; flex-shrink:0; font-size:15px }
-.mf-demo { background:linear-gradient(120deg,#b90909,#f12818); color:white; align-items:center }
-.mf-demo small { color:inherit }
-.mf-counter { margin:24px 0; font-size:26px; gap:22px }
-.mf-counter button,.mf-bar button { border-radius:50%; width:44px; height:44px; background:#ffffff26; font-size:24px }
-.mf-counter button:disabled { opacity:.45 }
-.mf-demo label { gap:10px; cursor:pointer; width:fit-content }
-.mf-demo input { width:22px; height:22px; accent-color:#222; margin:0 }
-.mf-demo :focus-visible { outline-color:white }
-.mf-ticket { background:white; color:#211e20; padding:28px; font:600 17px/1.35 monospace; box-shadow:0 10px 24px #64000042; transform:rotate(2deg); min-height:240px }
-.mf-ticket div { margin:10px 0 }
+.mf .mf-caption { margin:24px auto 0; text-align:center; font-size:16px; max-width:66ch; text-wrap:balance; min-height:3.2em }
+.mf-demo { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center }
+.mf-demo>div { width:100%; max-width:430px; margin:auto; padding:32px; border-radius:20px; background:var(--background); box-shadow:0 8px 26px #1a080810 }
+.mf-counter { margin:20px 0; font-size:24px; gap:20px }
+.mf-counter button,.mf-bar button { display:grid; place-items:center; border-radius:50%; width:44px; height:44px; background:#ffffff26 }
+.mf-counter button { background:var(--green); color:white }
+.mf-counter button:disabled { opacity:.4 }
+.mf-demo label { gap:10px; cursor:pointer; padding-top:16px; border-top:1px solid var(--line) }
+.mf-demo input { width:22px; height:22px; accent-color:var(--green); margin:0 }
+.mf-demo .mf-ticket { background:white; color:#211e20; border-radius:0; font:600 17px/1.35 monospace; transform:rotate(2deg); min-height:276px; position:relative }
+.mf-demo .mf-ticket { mask:radial-gradient(circle at 50% 100%,transparent 4px,#000 4.6px) center bottom / 16px 100% repeat-x }
+.mf-ticket small { color:#555; border-bottom:2px dashed #ddd; padding-bottom:16px }
+.mf-ticket div { margin:12px 0 }
 .mf-ticket span { display:block; color:#666; font-size:14px }
+.mf-ticket div:last-of-type span[data-special] { color:#c21713 }
 .mf-ticket strong { display:block; border-top:2px dashed #ddd; padding-top:14px }
-.mf-gallery { display:grid; grid-template-columns:repeat(3,1fr) 1.6fr; gap:20px }
-.mf-gallery button { display:block; width:100%; text-align:left; font-size:18px; margin-bottom:10px; cursor:zoom-in }
-.mf-gallery span { display:block; height:clamp(200px,24vw,310px); background:var(--surface); overflow:hidden; border-radius:18px; margin-bottom:16px }
-.mf-gallery img { width:80%; margin:10% auto; border-radius:10px; transition:transform .35s }
-.mf-gallery>div:last-child img { width:auto; max-width:none; height:100%; margin:6% }
-.mf-gallery button:hover img { transform:translateY(-4%) }
-.mf .xp-outcome { background:#241e20 }
+.mf .xp-outcome { background:linear-gradient(90deg,#130809fa,#130809ca 46%,#13080915),url('../assets/projects/magnit-restaurants-admin.webp') center/cover }
+.mf .xp-outcome :is(h2,p) { max-width:60% }
+.mf .xp-outcome :is(p,small) { color:#f8f8f8 }
 .mf dialog { width:fit-content; max-width:94vw; max-height:94dvh; overflow:hidden; background:#242224; color:white; border-radius:16px }
 .mf dialog>div { padding:0; container-type:normal }
 .mf dialog .mf-bar { padding:10px; font-size:14px; gap:10px; justify-content:space-between }
@@ -63,34 +54,40 @@
 .mf .mf-scroll { overflow:auto; max-height:calc(94dvh - 68px); max-width:94vw; background:white }
 .mf-scroll img { max-width:min(94vw,420px); margin:auto }
 .mf-scroll img[src*="admin"] { max-width: max(1024px,94vw) }
+
 @media(max-width:980px) {
- .mf-gallery { grid-template-columns:repeat(2,minmax(0,1fr)) }
- .mf-caption { flex-direction:column; align-items:start }
- .mf-caption p { max-width:none }
- .mf-tools button { font-size:14px; padding:11px 14px }
+ .mf { --pad:24px }
+ .mf-gallery,.mf-demo { gap:24px }
+ .mf-demo>div { padding:22px }
+ .mf .xp-outcome :is(h2,p) { max-width:80% }
 }
 @media(max-width:720px) {
- .mf-demo,.mf-journey { grid-template-columns:1fr; grid-template-rows:auto; gap:24px }
- .mf-phone { grid-area:auto; width:min(76%,206px) }
- .mf-steps { gap:10px; padding:0; justify-content:center }
- .mf-steps button { font-size:13px }
- .mf .xp-stats { gap:10px; font-size:13px; margin-top:24px }
- .mf .xp-stats strong { font-size:clamp(20px,5vw,32px) }
+ .mf { --pad:16px }
+ .mf-demo,.mf-gallery { grid-template-columns:1fr }
+ .mf-gallery { gap:40px; margin-top:28px }
+ .mf-gallery>div { grid-row:auto; grid-template-rows:auto auto auto }
+ .mf-gallery h3 { margin-top:24px }
+ .mf-gallery .mf-phone { width:212px; padding:4px }
+ .mf-gallery>div:last-child .mf-phone { width:196px }
+ .mf-tools { gap:6px; margin-bottom:16px }
+ .mf-tools button { font-size:13px; padding:8px 12px }
+ .mf .mf-caption { font-size:14px; margin-top:16px; min-height:6em }
+ .mf .xp-stats { gap:16px; font-size:14px; margin-top:24px; grid-template-columns:1fr }
+ .mf .xp-stats>div { display:grid; grid-template-columns:92px 1fr; align-items:center; gap:12px }
+ .mf .xp-stats strong { font-size:28px; margin:0 }
  .mf-cover { aspect-ratio:1.55 }
- .mf-cover img { top:10%; width:86%; left:4% }
- .mf-cover img+img { width:25%; left:36%; top:9% }
- .mf-gallery { gap:24px 12px }
- .mf-gallery button { font-size:15px }
- .mf-gallery span { height:170px }
- .mf-gallery .mf-link { font-size:13px }
- .mf-ticket { padding:18px; min-height:215px }
+ .mf-laptop { width:58%; bottom:22% }
+ .mf .mf-cover .mf-phone { width:22%; left:46%; bottom:12%; padding:.6% }
+ .mf .xp-outcome { background-image:linear-gradient(#100504d9,#100504bd),url('../assets/projects/magnit-restaurants-admin.webp') }
+ .mf .xp-outcome :is(h2,p) { max-width:none }
  .mf .mf-links { gap:14px }
  .mf .mf-link { font-size:13px }
  .mf-bar button { width:36px; height:36px }
+ .mf-demo .mf-ticket { min-height:264px; font-size:16px }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ .mf-gallery .mf-phone:hover { transform:translateY(-6px) }
 }
 @media(prefers-reduced-motion:reduce) {
- .mf img { animation:none; transition:none }
+ .mf img,.mf .mf-phone { transition:none }
 }
-.mf .x5-contact { margin-top:32px }
-.mf .x5-contact p { margin:0 }
-.mf .x5-contact h2 { font-size:clamp(26px,3vw,40px) }

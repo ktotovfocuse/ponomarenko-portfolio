@@ -1,10 +1,10 @@
 .about-section .about-heading { justify-content:space-between; align-items:baseline; flex-wrap:wrap }
 .about-section .about-lead { margin:0; font-size:clamp(16px,1.5vw,20px) }
-.work-path { --indent:clamp(66px,7vw,88px); --inset:clamp(20px,2.4vw,36px); margin-top:32px; display:grid; grid-template-columns:minmax(0,1fr); gap:12px }
+.work-path { --indent:clamp(66px,7vw,88px); --inset:18px; margin-top:32px; display:grid; grid-template-columns:minmax(0,1fr); gap:12px }
 .work-path details { border:1px solid var(--line); background:var(--background); border-radius:var(--radius-block) }
 .work-path details[open] { box-shadow:0 5px 20px #00000008 }
 .work-path summary:focus-visible { border-radius:var(--radius-block); outline-offset:2px }
-.work-path summary { display:grid; grid-template-columns:var(--indent) 1fr auto auto; align-items:center; min-height:86px; padding:16px var(--inset); cursor:pointer; font-size:clamp(22px,2.4vw,36px); font-weight:700; letter-spacing:-.035em; list-style:none; -webkit-tap-highlight-color:transparent }
+.work-path summary { display:grid; grid-template-columns:var(--indent) 1fr auto auto; align-items:center; min-height:86px; padding:var(--inset); cursor:pointer; font-size:clamp(22px,2.4vw,36px); font-weight:700; letter-spacing:-.035em; list-style:none; -webkit-tap-highlight-color:transparent }
 .work-path summary::-webkit-details-marker { display:none }
 .work-client { font-size:15px; color:var(--muted); font-weight:500; letter-spacing:0; font-variant-numeric:tabular-nums }
 .work-short-label { display:none }
@@ -39,8 +39,8 @@
 }
 @media(max-width:760px) {
   .about-section .about-heading { display:grid }
-  .work-path { margin-top:24px; --indent:clamp(50px,13vw,60px); --inset:clamp(12px,4vw,20px); gap:10px }
-  .work-path summary { grid-template-columns:var(--indent) 1fr auto; grid-template-rows:auto auto; align-content:center; row-gap:3px; min-height:72px; font-size:clamp(15px,4.7vw,20px) }
+  .work-path { margin-top:24px; --indent:clamp(50px,13vw,60px); --inset:16px; gap:10px }
+  .work-path summary { grid-template-columns:var(--indent) 1fr auto; grid-template-rows:auto auto; align-content:center; row-gap:4px; min-height:72px; font-size:clamp(15px,4.7vw,20px) }
   .work-toggle { width:34px; height:34px; margin-left:10px }
   .work-label { display:none }
   .work-client { grid-column:2; margin:0; font-size:13px }

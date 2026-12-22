@@ -116,7 +116,7 @@
 [data-theme=dark] .career-logo img { background:white; padding:8px 12px; height:56px; border-radius:12px }
 [data-theme=dark] .career-mark[data-company=beeline] { border-radius:50%; background:white }
 /* The original IYNO artwork has an opaque black matte. */
-.career-logo[data-company=iyno] { width:fit-content; background:#061b30; border-radius:12px; padding:11px 16px; isolation:isolate }
+.career-logo[data-company=iyno] { width:fit-content; background:#061b30; border-radius:12px; padding:12px 16px; isolation:isolate }
 .career-logo[data-company=iyno] img { height:26px; background:transparent; padding:0; border-radius:0; filter:brightness(16) grayscale(1) contrast(2); mix-blend-mode:screen }
 .career-panel h3,.lead-cards h3 { font-size:clamp(22px,2.2vw,32px); line-height:1.12; letter-spacing:-.04em }
 .career-panel p,.lead-cards p { color:var(--muted); line-height:1.5; margin-top:12px; font-size:clamp(16px,1.4vw,19px) }

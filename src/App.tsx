@@ -1,3 +1,5 @@
+import { aiSlugs, aiStories } from './components/ai-stories'
+import { AiProjects, AiCase } from './components/AiProjects'
 import { BrandMark } from './components/BrandMark'
 import { useEffect, useState } from 'react'
 import { MotionConfig, motion, useReducedMotion } from 'motion/react'
@@ -9,12 +11,13 @@ import { copy, localize } from './i18n'
 import { Icon } from './components/Icon'
 import { ContactLinks } from './components/ContactLinks'
 import { ArtIcon } from './components/ArtIcon'
-import { ProjectCover } from './components/ProjectCover'
+import { ProjectStudy } from './components/CaseVisual'
 import { Projects } from './components/Projects'
 import { About, ProfileOverview } from './components/About'
 import { X5Case } from './components/X5Case'
 import { SeeTooCase } from './components/SeeTooCase'
 import { MagnitFoodCase } from './components/MagnitFoodCase'
+import { VtbCase } from './components/VtbCase'
 import { BeelineCase } from './components/BeelineCase'
 import { GoMoneyCase } from './components/GoMoneyCase'
 import { MagnitCheckoutCase } from './components/MagnitCheckoutCase'
@@ -104,6 +107,7 @@ function ProjectPage({ project, language }: { project: Project; language: Langua
   const t = copy[language]
   if (project.slug === 'x5') return <X5Case language={language} />
   if (project.slug === 'magnit-restaurants') return <MagnitFoodCase project={project} language={language} />
+  if (project.slug === 'vtb') return <VtbCase language={language} />
   if (project.slug === 'beeline') return <BeelineCase language={language} />
   if (project.slug === 'go-money') return <GoMoneyCase project={project} language={language} />
   if (project.slug === 'magnit-checkout') return <MagnitCheckoutCase language={language} />
@@ -113,12 +117,8 @@ function ProjectPage({ project, language }: { project: Project; language: Langua
     <a className="case-back" href="#projects"><Icon name="back" />{t.back}</a>
     <p className="project-category">{t.filters[project.category]} · {project.role}</p>
     <h1>{localize(project.name, language)} · {localize(project.title, language)}</h1>
-    <div className="case-coming-soon">
-      <h2>{language === 'ru' ? 'Кейс скоро появится' : 'Case study coming soon'}</h2>
-      <p>{language === 'ru' ? 'Готовлю подробный рассказ о проекте. Пока можно посмотреть макеты в Figma.' : 'I’m preparing the full project story. In the meantime, you can explore the designs in Figma.'}</p>
-    </div>
     <p className="case-description">{localize(project.description, language)}</p>
-    <ProjectCover project={project} language={language} />
+    <ProjectStudy key={project.slug} id={project.slug} language={language} />
     <a className="button button--plain" href={figma(project.node)} target="_blank" rel="noreferrer">{t.caseSource}<Icon name="external" /></a>
   </article>
 }
@@ -139,7 +139,8 @@ export function App() {
   const projectRoute = resolvedHash.replace(/^#\/projects\/(x5|seetoo)-preview$/, '#/projects/$1')
   const project = projects.find(item => projectRoute === `#/projects/${item.slug}`)
   const allProjectsPage = hash === '#/projects'
-  const revealRef = useScrollReveal(project?.slug ?? (allProjectsPage ? 'all-projects' : 'home'))
+  const ai = lead ? aiSlugs.find(slug => hash === '#/ai/'+slug) : undefined
+  const revealRef = useScrollReveal(ai ?? project?.slug ?? (allProjectsPage ? 'all-projects' : 'home'))
   const t = copy[language]
 
   useEffect(() => {
@@ -148,7 +149,7 @@ export function App() {
     })
     document.querySelectorAll('#contact, #about').forEach(section => observer.observe(section))
     return () => observer.disconnect()
-  }, [project, allProjectsPage])
+  }, [project, ai, allProjectsPage])
 
   useEffect(() => {
     let previous = window.scrollY
@@ -170,18 +171,19 @@ export function App() {
 
   useEffect(() => {
     const id = hash === '#processes' ? 'about' : hash.slice(1)
-    if (project || allProjectsPage) window.scrollTo({ top: 0, behavior: 'instant' })
-    else if (['home', 'projects', 'processes', 'career', 'leadership', 'about', 'contact', 'main'].includes(id)) {
+    if (project || ai || allProjectsPage) window.scrollTo({ top: 0, behavior: 'instant' })
+    else if (['home', 'projects', 'processes', 'ai', 'career', 'leadership', 'about', 'contact', 'main'].includes(id)) {
       document.getElementById(id)?.scrollIntoView()
     }
-  }, [hash, project, allProjectsPage])
+  }, [hash, project, ai, allProjectsPage])
 
   useEffect(() => {
     persist('language', language)
     document.documentElement.lang = language
-    document.title = project ? `${localize(project.name, language)} · ${localize(project.title, language)} | ${t.name}` : `${t.name} — Product Designer`
-    document.querySelector('meta[name="description"]')?.setAttribute('content', project ? localize(project.description, language) : t.description)
-  }, [language, project, t])
+    const story = ai && aiStories(language)[ai]
+    document.title = story ? story.title + ' | ' + t.name : project ? `${localize(project.name, language)} · ${localize(project.title, language)} | ${t.name}` : `${t.name} — Product Designer`
+    document.querySelector('meta[name="description"]')?.setAttribute('content', story ? story.intro : project ? localize(project.description, language) : t.description)
+  }, [language, project, ai, t])
 
   useEffect(() => {
     persist('theme', theme)
@@ -200,22 +202,23 @@ export function App() {
         toggleTheme={() => setTheme(theme === 'light' ? 'dark' : 'light')} />
     </div>
     <main ref={revealRef} id="main" className="container" tabIndex={-1}>
-      {project ? <ProjectPage project={project} language={language} /> : allProjectsPage ? <div className="all-projects-page">
+      {ai ? <AiCase key={ai} slug={ai} language={language}/> : project ? <ProjectPage project={project} language={language} /> : allProjectsPage ? <div className="all-projects-page">
         <a className="case-back" href="#projects"><Icon name="back" />{t.back}</a>
         <Projects language={language} selection={selection} setSelection={setSelection} allPage />
       </div> : <>
         <Hero language={language} />
         <CompanyMarquee language={language} />
         <Projects language={language} selection={selection} setSelection={setSelection} lead={lead} />
+        {lead && <AiProjects language={language} />}
         {lead && <Career language={language} />}
         <About language={language} lead={lead} />
         {lead && <Leadership language={language} />}
         <ProfileOverview language={language} />
       </>}
     </main>
-    <SiteFooter language={language} resetFilters={() => setSelection([])} lead={lead && !project && !allProjectsPage} />
-    <a className="floating-telegram" href={`https://t.me/${contacts.telegram}`} target="_blank" rel="noreferrer" aria-label={t.floatingTelegram}>
+    <SiteFooter language={language} resetFilters={() => setSelection([])} lead={lead && !ai && !project && !allProjectsPage} />
+    {!ai && <a className="floating-telegram" href={`https://t.me/${contacts.telegram}`} target="_blank" rel="noreferrer" aria-label={t.floatingTelegram}>
       <ArtIcon name="telegram" /><span>{t.floatingTelegram}</span>
-    </a>
+    </a>}
   </MotionConfig>
 }

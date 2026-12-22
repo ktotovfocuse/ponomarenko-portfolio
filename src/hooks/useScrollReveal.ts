@@ -5,7 +5,7 @@ const targets = [
   '.about-heading', '.about-lead',
   '.work-path', '.about-footer', '.contact-intro', '.contact-method',
   '.x5-heading', '.x5-cover', '.x5-facts > div', '.x5-body > section',
-  '.x5-body > .seetoo-screen-section', '.x5-contact', '.x5-next',
+  '.x5-body > .seetoo-screen-section', '.x5-next',
   '.case > h1', '.case-coming-soon',
 ].join(',')
 

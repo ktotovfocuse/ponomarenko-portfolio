@@ -57,8 +57,6 @@
 .poster-sheet b { position:absolute; right:10%; top:42%; width:12cqw; text-align:center; line-height:12cqw; border-radius:50%; background:#ffc800 }
 .poster-vtb { --base:#14253f }
 .poster-vtb .poster-brand img { filter:brightness(0) invert(1) }
-.poster-bars { position:absolute; bottom:10%; left:-5%; transform:skew(-22deg) }
-.poster-bars i { display:block; height:5cqw; width:54cqw; margin:2cqw; background:linear-gradient(90deg,#0473dc,#29c9ff) }
 .poster-gamebrows { --base:#1c1c30 }
 .poster-keys { position:absolute; bottom:21%; left:6%; display:flex; gap:2cqw; transform:rotate(-9deg) }
 .poster-keys i { background:#6b55fa; color:white; border-radius:2cqw; width:11cqw; text-align:center; line-height:10cqw; font-size:5cqw; font-style:normal; box-shadow:0 1.3cqw #100d25 }
@@ -97,3 +95,4 @@
 .poster-swatches i:nth-child(2) { background:#834528 }
 .poster-swatches i:nth-child(3) { background:#e7d5be }
 .poster-swatches i:last-child { background:#545a47 }
+.poster-report { position:absolute; width:64%; top:20%; right:12%; border-radius:2cqw; transform:rotate(-6deg); box-shadow:0 2cqw 6cqw #00143966 }

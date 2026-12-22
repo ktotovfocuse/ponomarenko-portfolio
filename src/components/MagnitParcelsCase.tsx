@@ -1,5 +1,6 @@
+import { SceneBlock } from './CaseVisual'
 import { useEffect, useRef, useState } from 'react'
-import { contacts, figma, type Language, type Project } from '../content'
+import { figma, type Language, type Project } from '../content'
 import { Chapters } from './CaseControls'
 import { Icon } from './Icon'
 import next from '../assets/projects/magnit-checkout.webp'
@@ -17,12 +18,12 @@ function Source({node, children}:{node:string;children:string}) {
   return <a className="mp-source" href={figma(node)} target="_blank" rel="noopener noreferrer">{children}<Icon name="external" size={16}/></a>
 }
 
-function Route({t}:{t:Translate}) {
+function Route({t,fast}:{t:Translate;fast:boolean}) {
   const [step, setStep] = useState(0)
   const [playing, play] = useState(false)
   const steps = [
-    [t('Адреса','Addresses'),t('Откуда и куда','Pickup and destination'),t('Отправитель отмечает на карте две точки. Для каждого адреса можно указать контакт и добавить комментарий для курьера.','The sender sets two points on the map. Each address has its own contact and courier instructions.')],
-    [t('Оплата','Payment'),t('Проверка заказа','Review and pay'),t('Перед оплатой отправитель выбирает тариф и уточняет параметры посылки. Адреса и контакты остаются частью заказа.','Before paying, the sender selects a rate and confirms parcel details. Addresses and contacts stay with the order.')],
+    [t('Адреса','Addresses'),t('Откуда и куда','Pickup and destination'),t('Сначала укажите, где забрать посылку и кому её передать. В примере оба адреса уже заполнены. Проверьте маршрут и перейдите к оплате.','The sender sets two points on the map. Each address has its own contact and courier instructions.')],
+    [t('Оплата','Payment'),t('Проверка заказа','Review and pay'),t('Сверьте тариф и сумму. После оплаты начнётся поиск курьера. В демо деньги не списываются.','Before paying, the sender selects a rate and confirms parcel details. Addresses and contacts stay with the order.')],
     [t('Поиск','Search'),t('Кто заберёт посылку?','Who will collect it?'),t('Поиск начинается после оплаты. В карточке заказа есть отдельная строка для курьера. Пока идёт поиск, она объясняет, когда появятся данные.','After payment the courier search begins. A dedicated row explains when courier details will appear.')],
     [t('К отправителю','Pickup'),t('Курьер едет за посылкой','Courier on the way'),t('Этот этап я отделил от самой доставки. Отправитель видит, что посылка пока у него и пора подготовить её к передаче.','I separated pickup from delivery. The sender knows to get the parcel ready for handoff.')],
     [t('Передача','Handoff'),t('Посылка у курьера','Parcel collected'),t('Индикатор отмечает момент передачи. Теперь отправитель может следить за доставкой до второго адреса.','The progress indicator marks collection. The sender can now follow delivery to the second address.')],
@@ -36,43 +37,56 @@ function Route({t}:{t:Translate}) {
     const timer = window.setTimeout(()=>setStep(step+1),4000)
     return ()=>window.clearTimeout(timer)
   },[playing,step,last])
-  const route = 'M150 274 H299 Q315 274 315 258 V191 Q315 175 331 175 H620 Q636 175 636 159 V116 Q636 100 652 100 H750'
-  const courierPath = route.replace('M150 274','M150 175 V274')
+  const route = 'M150 303 H302 Q320 303 320 285 V198 Q320 180 338 180 H622 Q640 180 640 162 V107 Q640 89 658 89 H750'
   const progress = step===last ? 100 : step===5 ? 57 : 0
+  const actions=[t('Проверить заказ','Review order'),t('Оплатить в демо','Simulate payment'),t('Назначить курьера','Assign courier'),t('Передать посылку','Hand over parcel'),t('Начать доставку','Start delivery'),t('Вручить посылку','Deliver parcel'),t('Сначала','Restart')]
+  const details=[
+    [t('Откуда','From'),t('Масленникова, 72/2','72/2 Maslennikova St')],
+    [t('Куда','To'),t('Сергея Лазо, 3','3 Sergeya Lazo St')]
+  ]
+  const events=[
+    details,
+    [[t('Тариф','Rate'),fast?t('Быстрый','Express'):t('За 4 часа','4 hours')],[t('К оплате','Total'),fast?'542 ₽':'192 ₽']],
+    [[t('Оплата','Payment'),t('Прошла','Complete')],[t('Курьер','Courier'),t('Ищем рядом','Searching nearby')]],
+    [[t('Курьер','Courier'),t('Назначен','Assigned')],details[0]],
+    [[t('Посылка','Parcel'),t('У курьера','Collected')],details[1]],
+    [[t('Статус','Status'),t('В пути','In transit')],details[1]],
+    [[t('Статус','Status'),t('Вручено','Delivered')],details[1]]
+  ]
   return <div className="mp-route">
+    <div className="mp-track">{steps.map(([name],i)=><button key={name} aria-pressed={i===step} onClick={()=>{play(false);setStep(i)}}>{i+1} · {name}</button>)}</div>
+    <div className="mp-journey">
     <div className="mp-map">
-      <svg viewBox="0 0 900 360" aria-hidden="true">
-        <defs>
-          <pattern id="mp-block" width="162" height="100" patternUnits="userSpaceOnUse" patternTransform="rotate(-9)">
-            <rect width="162" height="100" fill="#eeeae1"/>
-            <path d="M0 100V0H162M75 0V100M75 49H162" fill="none" stroke="#fff" strokeWidth="9"/>
-            <path d="M15 14H58V30H15ZM15 42H32V85H15ZM43 54H60V85H43ZM86 10H150V34H86ZM87 62H122V86H87Z" fill="#dfdbd1"/>
-          </pattern>
-        </defs>
-        <rect width="900" height="360" fill="url(#mp-block)"/>
-        <path d="M-5 75L202 42L219 136L80 161L-5 149ZM674 264L858 234L890 360H693Z" fill="#c6dfb4"/>
-        <path d="M490 -50C330 130 665 218 477 420" stroke="#fff" strokeWidth="88" fill="none"/>
-        <path d="M490 -50C330 130 665 218 477 420" stroke="#afd8e9" strokeWidth="73" fill="none"/>
-        <g stroke="white" fill="none" strokeWidth="18">
-          <path d="M-10 274H365L442 340M315 -10V380M636 -10V380M0 175H900M580 100H900"/>
-          <path d={route} strokeWidth="24"/>
-        </g>
-        <path d={route} fill="none" stroke="#ac9c90" strokeWidth="5" strokeDasharray="7 8"/>
+      <svg viewBox="0 -90 900 540" preserveAspectRatio="none" aria-hidden="true">
+        <image x="0" y="-90" width="900" height="540" href={import.meta.env.BASE_URL+'art/cases/parcel-map.webp'} preserveAspectRatio="none" opacity=".82"/>
+        <path d={route} fill="none" stroke="white" strokeWidth="13"/>
+        <path d={route} fill="none" stroke="#ed332b" opacity=".18" strokeWidth="17"/>
+        <path d={route} fill="none" stroke="#ed332b" strokeWidth="5" strokeDasharray="7 8"/>
         <path className="mp-line" d={route} pathLength="100" fill="none" stroke="#de3024" strokeWidth="8" strokeDasharray="100" strokeDashoffset={100-progress}/>
-        <circle cx="150" cy="274" r="15" stroke="white" strokeWidth="6" fill="#df3025"/>
-        <circle cx="750" cy="100" r="15" stroke="white" strokeWidth="6" fill="#242424"/>
-        {step>=3 && <g className="mp-marker" style={{offsetPath:'path("'+courierPath+'")',offsetDistance:step===3?'4%':step===4?'12%':step===5?'62%':'100%'}}>
-          <circle r="35" fill="white" stroke="#dedbd5" strokeWidth="2"/>
-          <image x="-30" y="-30" width="60" height="60"
-            href={import.meta.env.BASE_URL+'art/miniatures/'+(step===3?'delivery':step===last?'check':'parcel')+'.webp'}/>
+        <circle cx="150" cy="303" r="15" stroke="white" strokeWidth="6" fill="#df3025"/>
+        <circle cx="750" cy="89" r="15" stroke="white" strokeWidth="6" fill="#242424"/>
+        {step===2 && <g className="mp-radar"><circle cx="150" cy="303" r="95" fill="#ff222220" stroke="#e30d16" strokeWidth="3"/><circle cx="150" cy="303" r="60" fill="#ff22221a"/></g>}
+        {step===3 && <path d="M37 303H150" stroke="#171717" strokeWidth="6" strokeDasharray="9 9" fill="none"/>}
+        {step>=3 && <g className="mp-marker" style={{offsetPath:'path("'+(step===3?'M37 303H150':route)+'")',offsetDistance:step===3?'45%':progress+'%'}}>
+          <circle r="49" fill="white" stroke="#edecec" strokeWidth="3"/>
+          <image x="-39" y="-39" width="78" height="78"
+            href={import.meta.env.BASE_URL+'art/miniatures/'+(step===4?'parcel':step===last?'check':'delivery')+'.webp'}/>
         </g>}
       </svg>
       <span>{t('Отправитель','Sender')}</span><span>{t('Получатель','Recipient')}</span>
     </div>
-    <div className="mp-track">{steps.map(([name],i)=><button key={name} aria-pressed={i===step} onClick={()=>{play(false);setStep(i)}}>{name}</button>)}</div>
     <div className="mp-status">
-      <div aria-live="polite"><h3>{steps[step][1]}</h3><p>{steps[step][2]}</p></div>
-      <button className="mp-action" onClick={()=>{if(step===last)setStep(0);play(!playing)}}>{playing?t('Ⅱ Пауза','Ⅱ Pause'):step===last?t('↻ Повторить','↻ Replay'):t('▶ Автопоказ','▶ Play')}</button>
+      <div aria-live="polite">
+        <small>{t('Демо заказа','Order demo')} · {step+1} / {steps.length}</small>
+        <h3>{steps[step][1]}</h3>
+        <dl>{events[step].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+        <p>{steps[step][2]}</p>
+      </div>
+      <div className="mp-controls">
+        <button className="mp-advance" onClick={()=>{play(false);setStep((step+1)%steps.length)}}>{actions[step]} →</button>
+        <button className="mp-action" onClick={()=>{if(step===last)setStep(0);play(!playing)}}>{playing?t('Ⅱ Пауза','Ⅱ Pause'):t('▶ Автопоказ','▶ Play')}</button>
+      </div>
+    </div>
     </div>
   </div>
 }
@@ -120,11 +134,13 @@ export function MagnitParcelsCase({project,language}:{project:Project;language:L
       <div><strong>PWA</strong>{t('Мобильное веб-приложение','Progressive web app')}</div>
     </div>
     <section data-chapter>{chapter(1)}<h2>{t('Как передать посылку другому человеку?','How do you send a parcel to someone?')}</h2>
+      <SceneBlock id="magnit-parcels" language={language}>
       <p>{t('Отправителю нужно договориться о двух встречах. В первой он участвует сам, а о второй узнаёт из приложения. Поэтому я связал каждый адрес с контактом и комментарием, а после оплаты вынес на первый план текущий этап доставки.','Sending a parcel involves two handoffs. The sender takes part in the first and follows the second in the app. I paired each address with a contact and notes, then highlighted progress after payment.')}</p>
+      </SceneBlock>
     </section>
     <section data-chapter>{chapter(2)}<h2>{t('От адреса до вручения','From pickup to handoff')}</h2>
-      <p>{t('Выберите этап или запустите автопоказ. На схеме видно, когда курьер забирает посылку и как меняется статус заказа.','Pick a stage or press play. The diagram shows when the courier collects the parcel and how the order status changes.')}</p>
-      <Route t={t}/>{link()}
+      <p>{t('Отправьте посылку по двум готовым адресам. Проверьте стоимость, запустите поиск курьера и проследите за доставкой. Оплата в примере условная.','Review the two addresses, check the price and follow the courier. Payment is simulated.')}</p>
+      <Route t={t} fast={fast}/>{link()}
     </section>
     <section data-chapter>{chapter(3)}<h2>{t('Сколько стоит срочность?','What does speed cost?')}</h2>
       <p>{t('Вынес цену и срок на первый экран. На примере маршрута из макета можно сравнить два доступных тарифа.','I put price and timing on the first screen. Compare two available rates for the route in the design.')}</p>
@@ -150,7 +166,7 @@ export function MagnitParcelsCase({project,language}:{project:Project;language:L
       <Alternatives t={t}/>{link()}
     </section>
     <section data-chapter>{chapter(6)}<h2>{t('Экраны сервиса','Service screens')}</h2>
-      <div className="mp-gallery">{names.map((name,i)=><div key={name}><button onClick={()=>{select(i);dialog.current?.showModal()}}>{phone(i)}{name} ＋</button>{link(i)}</div>)}</div>
+      <div className="mp-gallery">{names.map((name,i)=><div key={name}><button aria-label={t('Увеличить','Enlarge')+' · '+name} onClick={()=>{select(i);dialog.current?.showModal()}}>{phone(i)}</button><Source node={frames[i].node}>{name+' · Figma'}</Source></div>)}</div>
     </section>
     <dialog ref={dialog} aria-label={names[selected]} onKeyDown={e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))select(1-selected)}} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
       <div><button onClick={()=>select(1-selected)}>{selected+1} / 2 <Icon name="forward"/></button>{link(selected)}<button aria-label={t('Закрыть','Close')} onClick={()=>dialog.current?.close()}><Icon name="close" size={20}/></button></div>
@@ -159,7 +175,6 @@ export function MagnitParcelsCase({project,language}:{project:Project;language:L
     <section data-chapter className="xp-outcome">{chapter(7)}<h2>{t('Запустили PWA меньше чем за полгода','Launched the PWA in under six months')}</h2>
       <p>{t('За первые три месяца я подготовил концепцию, сценарии и макеты. С разработчиками согласовал требования и порядок релизов. До запуска команда успела проработать путь от оформления до вручения, а также отмену и возврат.','In the first three months I prepared the concept, flows and designs. I agreed on requirements and release sequencing with engineering. Before launch we covered the full journey, including cancellations and returns.')}</p>{link()}
     </section>
-    <aside className="x5-contact"><h2>{t('Обсудим ваш продукт','Let’s discuss your product')}</h2><a className="button" href={'https://t.me/'+contacts.telegram} target="_blank" rel="noreferrer">{t('Написать мне','Message me')}<Icon name="external"/></a></aside>
     <a className="xp-next" href="#/projects/magnit-checkout"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('Магнит · Единая корзина','Magnit · Unified cart')} <Icon name="external"/></h2></div></a>
   </article>
 }

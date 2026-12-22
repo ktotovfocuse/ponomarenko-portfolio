@@ -1,0 +1,35 @@
+.xp.vtb-case { --accent:#245be8; --space:88px }
+.vtb-case .xp-nav button { white-space:nowrap }
+.vtb-screen { display:block; padding:0; border:0; cursor:zoom-in; width:100%; overflow:hidden; border-radius:16px; background:transparent }
+.vtb-screen img { display:block; width:100%; height:auto }
+.vtb-screen:hover { outline:2px solid #649cff; outline-offset:2px }
+.vtb-cover { background:linear-gradient(125deg,#00267391,#0066f534),url('../assets/projects/vtb.webp') center/cover; border-radius:var(--radius-block); padding:6% 10%; display:flex; align-items:end; justify-content:center; container-type:inline-size }
+.vtb-list { width:88%; border:solid 1cqw #161c2b; border-radius:2cqw; box-shadow:0 18px 40px #00174366 }
+.vtb-status { width:236px; border:6px solid #15191f; border-radius:32px; justify-self:center; box-shadow:0 0 0 2px #909398,0 16px 32px #09142730 }
+.vtb-cover .vtb-status { width:22%; margin-left:-10%; position:relative; transform:translateY(6%); border-width:.6cqw; border-radius:3cqw }
+.vtb-demo { margin-top:24px; padding:32px; border-radius:var(--radius-block); background:var(--surface); text-align:center; color:var(--muted); line-height:1.5 }
+.vtb-case .xp-options { margin-bottom:20px; gap:8px }
+.vtb-case .xp-options button { min-height:44px; color:var(--text); border:1px solid var(--line) }
+.vtb-case .xp-options button[aria-pressed=true] { background:var(--accent); color:white; border-color:transparent }
+.vtb-demo .vtb-screen { max-width:932px; margin:0 auto 20px; box-shadow:0 8px 26px #0f244614 }
+.vtb-mobile,.vtb-result { display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:start }
+.vtb-case .vtb-charts,.vtb-case .vtb-team { max-width:1076px; margin:24px auto 0 }
+.vtb-case .vtb-charts+p { margin-top:40px }
+.vtb-note { color:var(--muted); margin-top:12px; text-align:center; font-size:14px }
+.vtb-case .vtb-result { padding:48px; background:linear-gradient(115deg,#061938,#114cae) }
+.vtb-result :is(p,small),.vtb-result .xp-doc:hover { color:#dfecff }
+.vtb-case dialog { width:fit-content; margin:auto; max-width:96vw; max-height:94dvh; border-radius:16px }
+.vtb-case dialog header { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:8px 12px 8px 20px; margin:0; font-weight:600 }
+.vtb-case dialog button { display:grid; place-items:center; width:44px; height:44px; border:0; border-radius:50%; color:inherit; background:var(--background) }
+.vtb-case dialog>div { padding:0; overflow:auto; max-height:calc(94dvh - 84px); container-type:normal }
+.vtb-case dialog img { max-width:none; display:block; width:auto }
+.vtb-case dialog img[src$="status.jpg"] { width:min(80vw,320px) }
+@media(max-width:800px) {
+  .xp.vtb-case { --space:64px }
+  .vtb-mobile,.vtb-result { grid-template-columns:1fr; gap:24px }
+  .vtb-case .vtb-result { padding:24px }
+  .vtb-demo { padding:16px 10px; font-size:14px }
+  .vtb-cover { padding:10% 4% }
+  .vtb-demo .vtb-screen,.vtb-case .vtb-charts,.vtb-case .vtb-team { border-radius:8px }
+}
+@media(min-width:801px) { .vtb-hint { display:none } }

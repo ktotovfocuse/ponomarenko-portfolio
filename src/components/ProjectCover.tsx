@@ -19,14 +19,12 @@ const titles: Record<string, Localized> = {
   seetoo: ['Бронь столиков','Table reservations'],
   'magnit-restaurants': ['Готовые блюда','Meal delivery'],
   'go-money': ['Общие расходы','Shared expenses'],
-  vtb: ['Работа с лидами','Lead management'],
 }
 const captions: Record<string, Localized> = {
   gamebrows: ['Три темы для двух продуктов','Three themes for two products'],
   'magnit-parcels': ['От выбора пункта до отправки посылки','From selecting a drop-off point to sending a parcel'],
   'go-money': ['Приложение для взаиморасчётов','An app for splitting bills'],
   beeline: ['Сервис для сотрудников','Employee self-service'],
-  vtb: ['Внутренний сервис банка','Internal banking platform'],
   'dream-flat': ['Приложение для создания интерьеров','An app for designing interiors'],
 }
 
@@ -46,7 +44,7 @@ function CoverArt({ slug, language }: { slug:string; language:Language }) {
     </>
     case 'magnit-checkout': return null
     case 'beeline': return <div className="poster-sheet">2-НДФЛ<i/><i/><i/><b>✓</b></div>
-    case 'vtb': return <div className="poster-bars"><i/><i/><i/></div>
+    case 'vtb': return <img className="poster-report" src={import.meta.env.BASE_URL+"art/vtb/vtb-overview.jpg"} alt="" loading="lazy"/>
     case 'wildberries': return <div className="poster-modes"><span>Aa<i/></span><span>Aa<i/></span></div>
     case 'gamebrows': return <div className="poster-keys"><i>▲</i><i>●</i><i>✕</i></div>
     case 'magnit-system': return <div className="poster-kit"><span>Aa</span><span>♥</span><span>✓</span><span>+　{ru ? 'В корзину' : 'Add to cart'}</span></div>

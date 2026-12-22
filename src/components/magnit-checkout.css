@@ -1,17 +1,78 @@
-.mc { --accent:#e31c20 }
+.mc { --accent:#e31c20; --space:96px }
 .mc .xp-nav button { white-space:nowrap }
-.mc-cover { aspect-ratio:2.24; background:#720009 url('../assets/projects/magnit-checkout.webp') center 42% / cover; border-radius:var(--radius-block) }
-.mc-story { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; align-items:start }
-.mc-story > img { width:100%; border-radius:var(--radius-block) }
-.mc-frame { display:grid; justify-items:center; gap:16px; width:min(100%,292px); justify-self:center }
-.mc-frame img { display:block; width:100%; height:auto; box-shadow:0 0 0 1px var(--line),0 8px 32px #0000000d }
-.mc-frame span { display:flex; align-items:center; gap:6px; font-size:14px; font-weight:600 }
-.mc-frame:hover span { text-decoration:underline }
-.mc .xp-outcome { background:linear-gradient(90deg,#31060afa,#43060ac4 56%,#38060825),url('../assets/projects/magnit-cosmetic.webp') center/cover }
+.mc-cover { display:flex; flex-direction:column; justify-content:center; min-height:clamp(380px,40vw,620px); padding:64px; background:linear-gradient(90deg,#470006bf,transparent 72%),url('../assets/projects/magnit-checkout.webp') center 40% / cover; border-radius:var(--radius-block); color:white }
+.mc-cover div { max-width:10ch; font-size:clamp(46px,6vw,88px); letter-spacing:-.06em; font-weight:800; line-height:1 }
+.mc .mc-cover p { color:white; max-width:36%; margin-top:24px }
+.mc-story,.mc-compare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px; align-items:start; margin-top:24px }
+.mc .mc-story p:first-child { margin:0 }
+.mc-map { display:grid; justify-items:center; gap:16px }
+.mc-map img { width:100%; border-radius:var(--radius-block) }
+.mc-map span { display:flex; align-items:center; gap:6px; font-size:14px; font-weight:600 }
+.mc-map:hover span { text-decoration:underline }
+.mc-compare { padding:32px; border-radius:var(--radius-block); background:var(--surface); gap:32px }
+.mc-compare img { width:100%; height:100%; aspect-ratio:1.55; object-fit:cover; border-radius:16px }
+.mc-explanation { display:grid }
+.mc-explanation > div { grid-area:1/1 }
+.mc-explanation [aria-hidden=true] { visibility:hidden }
+.mc-prompt { font-size:16px; font-weight:600 }
+.mc-compare .xp-options { margin:16px 0 32px; justify-content:start; gap:8px }
+.mc-compare .xp-options button[aria-pressed=true] { color:white; background:#d2111b }
+.mc-compare .xp-options button:hover { box-shadow:inset 0 0 0 1px var(--accent) }
+.mc-compare strong { display:block; font-size:clamp(24px,2.4vw,36px); letter-spacing:-.04em; line-height:1.1; text-wrap:balance }
+.mc .mc-compare p { margin-top:12px; font-size:18px }
+.mc .xp-outcome { background:linear-gradient(110deg,#8e0011,#df0c19); padding:56px }
 .mc .xp-outcome p,.mc .xp-outcome small { color:#fff }
-.mc .xp-outcome p { max-width:52ch }
-@media(max-width:720px) {
- .mc-story { grid-template-columns:1fr }
- .mc-cover { aspect-ratio:1.34; background-position:65% center }
- .mc .xp-outcome { background-image:linear-gradient(#380608cc,#380608d9),url('../assets/projects/magnit-cosmetic.webp') }
+.mc .xp-outcome p { max-width:58ch }
+@media(max-width:1000px) {
+ .mc { --space:72px }
+ .mc-cover,.mc .xp-outcome { padding:36px }
+ .mc .mc-cover p { max-width:44% }
+ .mc-story,.mc-compare { gap:24px }
+ .mc-compare { padding:24px }
+}
+@media(max-width:760px) {
+ .mc { --space:60px }
+ .mc-story,.mc-compare { grid-template-columns:1fr; margin-top:20px }
+ .mc-cover { justify-content:end; padding:24px; min-height:480px; background-image:linear-gradient(0deg,#400007 0%,#490007cf 35%,transparent 68%),url('../assets/projects/magnit-checkout.webp'); background-position:center,74% 0; background-size:cover,auto 76%; background-repeat:no-repeat; background-color:#400007 }
+ .mc .mc-cover p { max-width:34ch; margin-top:16px }
+ .mc .xp-outcome { padding:24px }
+ .mc-compare { padding:16px; gap:16px }
+ .mc .mc-compare p { font-size:16px }
+ .mc-compare .xp-options { margin:12px 0 24px }
+ .mc-compare .xp-options button { flex:auto; padding:12px 6px; font-size:13px }
+}
+.mc .mc-transition { margin-top:48px }
+.mc-shots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; margin:32px auto 0; max-width:860px }
+.mc-shots figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:20px; min-width:0 }
+.mc-shots button { display:block; padding:0; border:0; background:none; cursor:zoom-in; max-width:100%; border-radius:16px }
+.mc-shots img { display:block; width:100%; border-radius:inherit; box-shadow:0 0 0 1px var(--line),0 8px 26px #0001 }
+.mc-shots figcaption { width:100%; max-width:34ch; color:var(--muted); line-height:1.5; font-size:16px }
+.mc-shots strong { display:block; color:var(--text); font-size:20px; letter-spacing:-.03em; margin-bottom:6px; line-height:1.2 }
+.mc-stock { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:none }
+.mc-shots .mc-phone { border:5px solid #19191b; border-radius:32px; box-shadow:0 0 0 2px #848484,0 12px 28px #0002; margin-top:auto }
+.mc-phone img { height:min(44vw,596px); width:auto; max-width:100%; border-radius:26px }
+.mc-actions .mc-fragment { width:100%; max-width:352px }
+.mc-warning { margin-top:64px; max-width:none; align-items:start; gap:48px }
+.mc-warning .mc-fragment { width:min(100%,324px) }
+.mc-warning figcaption { display:none }
+.mc-pickup .mc-phone img { height:min(60vw,520px) }
+.mc .mc-view { margin:auto; width:fit-content; max-width:96vw; padding:48px 16px 16px; text-align:center }
+.mc-view img { display:block; width:auto; height:min(78dvh,960px); max-width:calc(96vw - 32px); object-fit:contain; border-radius:12px; margin:0 auto 16px }
+.mc-view img:is([src*="cart-swipe"],[src*="cart-remove"],[src*="cart-warning"]) { height:auto; width:min(56dvh,520px) }
+.mc-view button { position:absolute; top:0; right:0; width:48px; height:48px; display:grid; place-items:center; background:none; border:none; color:inherit }
+@media(max-width:980px) {
+ .mc-stock { gap:16px }
+ .mc-stock .mc-phone img { height:min(43vw,510px) }
+}
+@media(max-width:760px) {
+ .mc-shots { gap:32px 16px }
+ .mc-shots figcaption { font-size:15px }
+ .mc-shots strong { font-size:18px }
+ .mc-shots .mc-phone img { height:auto; width:auto; max-width:min(100%,240px) }
+ .mc-stock,.mc-warning { grid-template-columns:1fr }
+ .mc-stock .mc-phone img { height:510px; max-width:100% }
+}
+@media(max-width:560px) {
+ .mc-shots { grid-template-columns:1fr }
+ .mc-shots figcaption { width:min(100%,300px) }
 }
