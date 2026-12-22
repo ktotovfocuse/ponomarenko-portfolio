@@ -107,10 +107,6 @@ body:has(.xp dialog[open]) { overflow:hidden }
 .xp-doc { margin-top:26px }
 .xp-doc:hover,.xp dialog a:hover { color:var(--accent) }
 .xp-nav button:focus-visible { outline-offset:-3px }
-@media(max-width:1050px){
-  body:has(.xp) .floating-telegram { width:48px; height:48px; padding:10px }
-  body:has(.xp) .floating-telegram span { display:none }
-}
 
 .xlab,.xbuilder,.xcompare,.xroute { padding:clamp(20px,3vw,40px); border-radius:var(--radius-block); container-type:inline-size }
 .xlab { color:#14352b; background:radial-gradient(#bed9cd 1px, transparent 1px) 0 0/14px 14px,#edf7ef }

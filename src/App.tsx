@@ -144,14 +144,6 @@ export function App() {
   const t = copy[language]
 
   useEffect(() => {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) entry.target.classList.toggle('in-view', entry.isIntersecting)
-    })
-    document.querySelectorAll('#contact, #about').forEach(section => observer.observe(section))
-    return () => observer.disconnect()
-  }, [project, ai, allProjectsPage])
-
-  useEffect(() => {
     let previous = window.scrollY
     const onScroll = () => {
       const current = window.scrollY
@@ -217,8 +209,8 @@ export function App() {
       </>}
     </main>
     <SiteFooter language={language} resetFilters={() => setSelection([])} lead={lead && !ai && !project && !allProjectsPage} />
-    {!ai && <a className="floating-telegram" href={`https://t.me/${contacts.telegram}`} target="_blank" rel="noreferrer" aria-label={t.floatingTelegram}>
+    <a className="floating-telegram" href={`https://t.me/${contacts.telegram}`} target="_blank" rel="noreferrer" aria-label={t.floatingTelegram}>
       <ArtIcon name="telegram" /><span>{t.floatingTelegram}</span>
-    </a>}
+    </a>
   </MotionConfig>
 }

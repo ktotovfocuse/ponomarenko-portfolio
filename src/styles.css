@@ -243,8 +243,7 @@ main.container { --intro-gap: clamp(28px, 4vw, 52px); }
 
 }
 @media (max-width: 520px) {
-  .floating-telegram { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); width: 56px; height: 56px; padding: 12px; }
-  .floating-telegram span { display: none; }
+  .floating-telegram { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
   .container { width: calc(100% - 32px); }
 }
 @media (max-width: 680px) {
@@ -559,8 +558,6 @@ main.container { --intro-gap: clamp(28px, 4vw, 52px); }
 .merged-case-sources { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
 .case .merged-case-sources .button { margin-top: 0; }
 
-main:has(#about.in-view) ~ .floating-telegram,
-.site-footer.in-view + .floating-telegram { visibility:hidden }
 @media (max-width: 860px) {
   .hero-actions .contact-links { gap: 6px; width: 100%; flex-wrap: nowrap; }
   .hero-actions .contact-links .button { flex: 1 1 auto; padding-inline: 4px; max-width: 128px; white-space: nowrap; gap: 4px; font-size: 13px; }
