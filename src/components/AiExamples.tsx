@@ -1,15 +1,48 @@
 import { Icon } from './Icon'
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { AiSlug } from './ai-stories'
 
 type Shot = [file:string, title:string, caption:string]
 const counterRepo = 'https://github.com/ktotovfocuse/counter'
-const counterVersion = '1.35'
+const releasePage = counterRepo+'/releases/latest'
+const refreshInterval = 5 * 60 * 1000
+let pendingDownload: Promise<string> | undefined
+
+// Both download buttons on the page share a single request.
+function latestDownload() {
+  if (pendingDownload) return pendingDownload
+  pendingDownload = fetch('https://api.github.com/repos/ktotovfocuse/counter/releases/latest', {
+    cache: 'no-cache', signal: AbortSignal.timeout?.(8000)
+  }).then(async response => {
+    if (!response.ok) return releasePage
+    const release = await response.json()
+    const assets: {browser_download_url:string}[] = release.assets
+    const apk = assets.find(({browser_download_url:url}) =>
+      url.startsWith(counterRepo+'/releases/download/') && /\/Counter(?:-[\d.]+)?\.apk$/i.test(url))
+    return apk?.browser_download_url ?? releasePage
+  }).catch(() => releasePage).finally(() => { pendingDownload = undefined })
+  return pendingDownload
+}
 const art = import.meta.env.BASE_URL+'art/'
 
 export function CounterActions({ru}:{ru:boolean}) {
+  const [download,setDownload] = useState(releasePage)
+  useEffect(() => {
+    let active = true
+    const refresh = () => {
+      if (!document.hidden) latestDownload().then(url => { if (active) setDownload(url) })
+    }
+    refresh()
+    const timer = window.setInterval(refresh,refreshInterval)
+    document.addEventListener('visibilitychange',refresh)
+    return () => {
+      active = false
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange',refresh)
+    }
+  },[])
   return <div className="android-file">
-    <a className="android-download" href={`${counterRepo}/releases/download/v${counterVersion}/Counter-${counterVersion}.apk`}>
+    <a className="android-download" href={download}>
       <Icon name="down" size={18}/>{ru ? 'Скачать «Счётчик» на Android' : 'Download Counter for Android'}
     </a>
     <a className="android-repo" href={counterRepo} target="_blank" rel="noopener noreferrer">
