@@ -46,7 +46,7 @@
 .mc-shots figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:20px; min-width:0 }
 .mc-shots button { display:block; padding:0; border:0; background:none; cursor:zoom-in; max-width:100%; border-radius:16px }
 .mc-shots img { display:block; width:100%; border-radius:inherit; box-shadow:0 0 0 1px var(--line),0 8px 26px #0001 }
-.mc-shots figcaption { width:100%; max-width:34ch; color:var(--muted); line-height:1.5; font-size:16px }
+.mc-shots figcaption { text-align:center; text-wrap:balance; width:100%; max-width:34ch; color:var(--muted); line-height:1.5; font-size:16px }
 .mc-shots strong { display:block; color:var(--text); font-size:20px; letter-spacing:-.03em; margin-bottom:6px; line-height:1.2 }
 .mc-stock { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:none }
 .mc-shots .mc-phone { border:5px solid #19191b; border-radius:32px; box-shadow:0 0 0 2px #848484,0 12px 28px #0002; margin-top:auto }

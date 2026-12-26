@@ -1,11 +1,10 @@
 import { Icon } from './Icon'
-import { SceneBlock, FocusShot } from './CaseVisual'
 import { useRef, useState, type ReactNode } from 'react'
 import type { AiSlug } from './ai-stories'
 
 type Shot = [file:string, title:string, caption:string]
 const counterRepo = 'https://github.com/ktotovfocuse/counter'
-const counterVersion = '1.13'
+const counterVersion = '1.35'
 const art = import.meta.env.BASE_URL+'art/'
 
 export function CounterActions({ru}:{ru:boolean}) {
@@ -26,7 +25,7 @@ function Screens({shots,ru}:{shots:Shot[],ru:boolean}) {
   const src=(file:string)=>art+'ai/'+file+'.webp'
   const screen=(file:string,alt:string)=> {
     const img=<img src={src(file)} alt={alt} loading="lazy"/>
-    return shots.length===3 ? <Phone dim={file==='add'||file==='create'}>{img}</Phone> : img
+    return shots.length===3 ? <Phone dim={['add','create','schedule','award'].includes(file)}>{img}</Phone> : img
   }
   return <div className="story-shots" data-count={shots.length}>
     {shots.map(([file,title,caption],i)=><figure key={file}>
@@ -52,48 +51,30 @@ function Screens({shots,ru}:{shots:Shot[],ru:boolean}) {
   </div>
 }
 
-function ComponentLab({ru}:{ru:boolean}) {
-  const [large,setLarge]=useState(true)
-  const [mode,choose]=useState(0)
-  const states=ru?['Обычное','Ошибка','Загрузка','Готово']:['Default','Error','Loading','Done']
-  return <div className="story-lab">
-    <div>
-      <div className="story-switch">{['S','M'].map((size,i)=>
-        <button key={size} aria-pressed={large===!!i} onClick={()=>setLarge(!!i)}>{size} · {i?44:32} px</button>)}</div>
-      <div className="story-switch">{states.map((label,i)=>
-        <button key={label} aria-pressed={mode===i} onClick={()=>choose(i)}>{label}</button>)}</div>
-    </div>
-    <div className="lab-form" data-mode={mode} style={{'--size':large?'44px':'32px'} as React.CSSProperties}>
-      <strong>{ru?'Название привычки':'Habit name'}</strong>
-      <div><span>{mode===1?'':ru?'Чтение':'Reading'}</span>
-        <button disabled={mode===2} onClick={()=>choose(mode===3?0:3)}>{mode===2?'•••':mode===3?'✓':ru?'Сохранить':'Save'}</button></div>
-      <small aria-live="polite">{[ru?'До 48 символов':'Up to 48 characters',ru?'Введите название':'Enter a name',ru?'Сохраняю…':'Saving…',ru?'Сохранено':'Saved'][mode]}</small>
-    </div>
-  </div>
-}
-
 export function AiExamples({slug,step,ru}:{slug:AiSlug,step:number,ru:boolean}) {
   const t=(a:string,b:string)=>ru?a:b
-  const language=ru?'ru':'en'
-  if(slug==='workflow'){
-    if(step===0)return <HabitGuide ru={ru}/>
-    if(step===1)return <div className="habit-guide">
-      <div><h3>{t('Добавьте стакан воды','Log a glass of water')}</h3>
-      <p>{t('Нажмите «+» у воды. Оставьте 250 мл и нажмите «Применить». Проверьте, как изменился итог на карточке.','Tap + next to Вода, keep 250 ml and tap Применить. Check the new total on the card.')}</p>
-      <strong>{t('1 000 мл → 1 250 мл','1,000 ml → 1,250 ml')}</strong></div>
-      <CounterDemo ru={ru}/>
+  if(step===0 && slug!=='design-system')return <HabitGuide ru={ru}/>
+  if(slug==='workflow' && step===1)return <div className="habit-guide">
+    <div className="workflow-tests">
+      <strong>{t('Сначала отмените запись','Cancel an entry first')}</strong>
+      <p>{t('Нажмите «+» у воды, затем «+200» и закройте панель крестиком. На карточке должно остаться 1 000 мл.', 'Tap + next to Вода, tap +200 and close the sheet with the cross. The total should stay at 1,000 ml.')}</p>
+      <strong>{t('Теперь добавьте стакан','Now add a glass')}</strong>
+      <p>{t('Снова нажмите «+». Прибавьте 200 мл к начальным 100 мл. Нажмите «Добавить».', 'Tap + again. Tap +200 to make 300 ml, then tap Добавить.')}</p>
+      <output>{t('1 000 мл → 1 300 мл','1,000 ml → 1,300 ml')}</output>
     </div>
-    if(step===2)return <ServingTest ru={ru}/>
-  }
-  if((slug==='workflow'||slug==='counter')&&step===5)return <CounterActions ru={ru}/>
-  if(step===0)return <SceneBlock id={slug} language={language}/>
-  if((slug==='counter'&&step===4)||(slug==='design-system'&&step===5))
-    return <FocusShot id={slug} language={language}/>
+    <CounterDemo ru={ru}/>
+  </div>
+  if((slug==='workflow'&&step===3)||(slug==='counter'&&step===4))return <CounterActions ru={ru}/>
   if(slug==='counter'){
     if(step===1)return <Screens ru={ru} shots={[
       ['ideas',t('Идеи для старта','Ideas'),t('Категории помогают выбрать привычку, если пока нет конкретной цели.','Categories help you pick a habit before you have a goal.')],
       ['create',t('Создание счётчика','New counter'),t('Для отжиманий приложение делит 90 повторений на три подхода по 30.','A goal of 90 push-ups is split into three sets of 30.')],
-      ['add',t('Быстрая запись','Quick entry'),t('Уже выбрано 250 мл. Другой объём можно указать одним нажатием.','250 ml is selected. One tap changes the amount.')]
+      ['schedule',t('Цель и расписание','Goal and schedule'),t('Для воды я задал два литра в день и восемь подходов по 250 мл.','My water goal is two litres a day in eight servings of 250 ml.')]
+    ]}/>
+    if(step===2)return <Screens ru={ru} shots={[
+      ['yesterday',t('Прошлый день','Previous day'),t('В ленте выбрано 25 декабря. Из сводки можно вернуться к сегодняшнему дню.','December 25 is selected. A shortcut takes you back to today.')],
+      ['added',t('Отмена записи','Undo an entry'),t('Сразу после сохранения внизу появляется кнопка «Отменить».','The Undo action appears at the bottom after saving.')],
+      ['award',t('Новая награда','New award'),t('За 12 активных недель зарядки открылась награда «Крепкие корни».','Twelve active weeks of exercise unlocked Strong Roots.')]
     ]}/>
     if(step===3)return <Screens ru={ru} shots={[
       ['done',t('Итог дня','Day summary'),t('Зарядка выполнена. Два других счётчика ещё в процессе.','The workout is complete. Two habits are still in progress.')],
@@ -102,27 +83,29 @@ export function AiExamples({slug,step,ru}:{slug:AiSlug,step:number,ru:boolean}) 
     ]}/>
   }
   if(slug==='design-system'){
-    if(step===1)return <Screens ru={ru} shots={[
-      ['colors',t('Палитра','Palette'),t('123 оттенка в десяти шкалах. Два акцентных цвета вынесены отдельно.','123 shades across ten scales, with two distinct brand colors.')],
+    if(step===0)return <Screens ru={ru} shots={[
+      ['colors',t('Палитра','Palette'),t('138 оттенков в 11 шкалах. Отдельно показаны три продуктовых цвета.','138 shades across 11 scales, with three product colours.')],
       ['type',t('Шкала текста','Type scale'),t('Один текст в разных стилях помогает сравнить размер и высоту строки.','One text sample shows how size and line height work together.')]
     ]}/>
-    if(step===2)return <ComponentLab ru={ru}/>
-    if(step===3)return <Screens ru={ru} shots={[
-      ['buttons',t('Кнопки в Storybook','Buttons in Storybook'),t('В каждой строке можно сравнить размеры, загрузку и недоступное действие.','Each row compares sizes, loading and disabled states.')],
+    if(step===1)return <Screens ru={ru} shots={[
+      ['buttons',t('Кнопки в Storybook','Buttons in Storybook'),t('В строках видны варианты кнопки и их размеры.','Compare button variants and dimensions row by row.')],
       ['inputs',t('Поля ввода','Inputs'),t('Две размерные сетки с подсказкой, подтверждением, предупреждением и ошибкой.','Two sizes with hints, confirmation, warning and error states.')]
     ]}/>
-    if(step===4)return <Screens ru={ru} shots={[
+    if(step===2)return <Screens ru={ru} shots={[
       ['catalog',t('Каталог компонентов','Component catalog'),t('Общие правила видны сразу на кнопках, фильтрах, поиске и полях.','Actions, filters, search and fields share the same visual rules.')],
-      ['headers',t('Заголовки экранов','Screen headers'),t('Варианты для главного экрана и вложенной страницы с возвратом назад.','A main screen and a nested screen with back navigation.')]
+      ['headers',t('Заголовки экранов','Screen headers'),t('При прокрутке заголовок становится компактнее.','The header becomes more compact on scroll.')]
     ]}/>
   }
-  if(slug==='workflow'){
-    if(step===4)return <Screens ru={ru} shots={[
+  if(slug==='design-system'&&step===3)return <Screens ru={ru} shots={[
+    ['home',t('До записи','Before'),t('В карточке воды уже есть 1 000 мл.','The water total starts at 1,000 ml.')],
+    ['add',t('Панель ввода','Entry sheet'),t('В поле уже 300 мл. Светлый сегмент показывает, как вырастет итог.','The field shows 300 ml. The lighter segment previews the increase.')],
+    ['detail',t('После записи','After'),t('В истории воды видно пять порций из восьми и итог за день — 1 300 мл.','Water details show five of eight servings and a total of 1,300 ml.')]
+  ]}/>
+  if(slug==='workflow'&&step===2)return <Screens ru={ru} shots={[
       ['home',t('Исходные данные','Starting point'),t('Три привычки с разными целями уже на экране.','Three habits with different goals are ready.')],
-      ['add',t('Выбор порции','Serving size'),t('Стандартный объём можно подтвердить сразу.','The default serving is ready to confirm.')],
+      ['add',t('Выбор порции','Serving size'),t('К 100 мл я прибавил 200. Пока запись не сохранена.','I added 200 to 100 ml. The entry is still pending.')],
       ['charts',t('Проверка истории','Checking history'),t('Для графика подготовил примеры за несколько недель.','Weeks of sample data make the chart usable immediately.')]
     ]}/>
-  }
   return null
 }
 function Phone({children,dim=false}:{children:ReactNode;dim?:boolean}) {
@@ -155,28 +138,9 @@ function HabitGuide({ru}:{ru:boolean}) {
       <div className="story-switch">{examples.map(([name],i)=><button key={i} aria-pressed={i===index} onClick={()=>set(i)}>{name}</button>)}</div>
       <div aria-live="polite">
         <h3>{examples[index][1]}</h3>
-        <div className="habit-detail"><img style={{objectPosition:'50% '+[46.4,59.15,71.9][index]+'%'}} src={art+'ai/home.webp'} alt=""/></div>
+        <div className="habit-detail"><img style={{objectPosition:'50% '+[46.4,59.5,72.8][index]+'%'}} src={art+'ai/home.webp'} alt=""/></div>
         <p>{examples[index][2]}</p>
       </div>
-    </div>
-  </div>
-}
-
-function ServingTest({ru}:{ru:boolean}) {
-  const [value,set]=useState(250)
-  const [saved,save]=useState(false)
-  const t=(a:string,b:string)=>ru?a:b
-  const unit=t('мл','ml')
-  return <div className="habit-guide serving-test">
-    <div><h3>{t('А если стакан меньше?','What if the glass is smaller?')}</h3>
-      <p>{t('Вы выпили 150 мл. Выберите порцию и сохраните её. Посмотрите, когда изменится итог за день.','You drank 150 ml. Select a serving and save it. Watch when the daily total changes.')}</p>
-      <output>{t('За день','Today')} · {1000+(saved?value:0)} / 2000 {unit}</output>
-    </div>
-    <div className="serving-panel">
-      <strong>{t('Объём порции','Serving size')}</strong>
-      <div className="story-switch">{[100,150,250].map(n=><button key={n} disabled={saved} aria-pressed={n===value} onClick={()=>set(n)}>{n} {unit}</button>)}</div>
-      <p aria-live="polite">{saved?(value===150?t('Верно. К литру добавилось 150 мл.','Correct. You added 150 ml to one litre.'):t('Вы записали '+value+' мл вместо 150 мл. Попробуйте ещё раз.','You logged '+value+' ml instead of 150 ml. Try again.')):t('Выбрано '+value+' мл. Итог пока не изменился.',value+' ml selected. The total is unchanged.')}</p>
-      <button className="workflow-apply" onClick={()=>{if(saved)set(250);save(!saved)}}>{saved?t('Повторить','Try again'):t('Применить','Apply')}</button>
     </div>
   </div>
 }

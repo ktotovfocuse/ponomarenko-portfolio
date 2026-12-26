@@ -1,0 +1,17 @@
+.study .study-cover,.study iframe { display:block; width:100%; border-radius:var(--radius-block); border:0 }
+.study .study-cover { aspect-ratio:2.6; object-fit:cover }
+.study .study-copy { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:24px }
+.study .study-copy p { margin:0 }
+.study .cv-picture,.study iframe { margin-top:24px }
+.study iframe { height:clamp(460px,52vw,720px); background:var(--surface) }
+.study .xp-outcome { background:var(--study-dark) }
+.study .xp-outcome :is(small,p) { color:#ffffffdb }
+.study-order { display:grid; grid-template-columns:1fr 3fr; gap:32px; align-items:start }
+.study-order .cv-picture>button { background:transparent }
+.study-order .cv-picture>button img { width:100%; object-fit:contain; max-height:540px }
+.study .xp-figma { margin-top:20px }
+@media(max-width:760px) {
+  .study .study-cover { aspect-ratio:1.55 }
+  .study .study-copy,.study-order { grid-template-columns:1fr; gap:16px }
+  .study-order .cv-picture:first-child { width:min(80%,260px); justify-self:center }
+}

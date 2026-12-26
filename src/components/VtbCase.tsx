@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { figma, type Language } from '../content'
 import { Chapters, Choices } from './CaseControls'
 import { Icon } from './Icon'
-import next from '../assets/projects/go-money.webp'
+import next from '../assets/projects/gamebrows.webp'
 import './case-layout.css'
 import './vtb.css'
 
@@ -33,7 +33,7 @@ export function VtbCase({ language }: { language: Language }) {
     <header data-chapter>
       <a className="case-back" href="#projects"><Icon name="back"/>{t('Все проекты','All projects')}</a>
       <h1>{t('ВТБ','VTB')}<span>.</span> {t('Кабинет агента','Agent portal')}</h1>
-      <p>{t('Я пришёл в ВТБ дизайнером, а позже меня повысили до тимлида. Я отвечал за редизайн «Кабинета агента», где сотрудники банка работали с заявками на открытие счетов. Чтобы упростить их работу, я самостоятельно переработал весь интерфейс для компьютера и телефона.', 'I joined VTB as a designer and was later promoted to team lead. I was responsible for redesigning the agent portal, where bank staff managed account applications. To make their work easier, I redesigned the entire desktop and mobile interface myself.')}</p>
+      <p>{t('В ВТБ я пришёл дизайнером, а позже меня повысили до тимлида. Я сам переработал весь «Кабинет агента» для компьютера и телефона. Теперь сотрудник мог найти заявку даже без номера, а руководитель — увидеть, сколько открытых счетов стали активными.','I joined VTB as a designer and was promoted to team lead. I redesigned the entire agent portal for desktop and mobile. Agents could find applications without a reference number, and managers could see how many accounts became active.')}</p>
     </header>
     <Chapters labels={labels} name={t('Разделы кейса','Case sections')}/>
     <div className="vtb-cover">
@@ -45,9 +45,9 @@ export function VtbCase({ language }: { language: Language }) {
 
     <section data-chapter>
       <small>01 / {labels[1]}</small>
-      <h2>{t('Как найти заявку без номера?', 'How do you find an application without its number?')}</h2>
-      <p>{t('Представьте, что клиент звонит узнать, открыли ли ему счёт. Номера заявки под рукой нет. Известны только город и примерная дата обращения.', 'Imagine a client calling to ask whether their account is open. They only remember the city and roughly when they applied.')}</p>
-      <p>{t('Я хотел, чтобы агент мог ответить ещё во время разговора. Над таблицей я оставил поиск и выбор дат, а дополнительные условия спрятал под кнопкой «Фильтры». Так на экране осталось больше места для заявок.', 'I wanted the agent to be able to answer during the call. I kept search and dates above the table and tucked the other fields under Filters, leaving more room for applications.')}</p>
+      <h2>{t('Клиент звонит, а номера заявки нет','A caller has no reference number')}</h2>
+      <p>{t('Клиент хочет узнать, открыли ли ему счёт. Он помнит город и примерно когда подал заявку. Этого должно хватить агенту, чтобы сузить список прямо во время разговора.','The caller wants to know if their account is open. They remember the city and roughly when they applied. That should be enough for the agent to narrow down the list during the call.')}</p>
+      <p>{t('Я оставил поиск и выбор дат над таблицей. Остальные условия убрал в фильтры. Статус вывел в отдельный столбец, чтобы ответ можно было прочитать в найденной строке.','I kept search and dates above the table and moved other criteria into filters. A dedicated status column puts the answer in the matching row.')}</p>
       <div className="vtb-demo">
         <Choices items={modes} value={mode} change={setMode}/>
         {screen(mode?'filters':'search',modes[mode])}
@@ -58,8 +58,8 @@ export function VtbCase({ language }: { language: Language }) {
     <section data-chapter className="vtb-mobile">
       <div>
         <small>02 / {labels[2]}</small>
-        <h2>{t('А если под рукой только телефон?', 'What if the agent only has a phone?')}</h2>
-        <p>{t('На компьютере агент видит и фильтры, и список заявок. На телефоне одна только форма заняла бы почти весь экран. Поэтому я вынес фильтры на отдельный экран, а выбор статуса — на панель внизу.', 'On desktop, agents can see both the filters and the applications. On a phone, the form alone would fill most of the screen. I gave filters their own screen and put status options in a bottom sheet.')}</p>
+        <h2>{t('Как отобрать заявки на телефоне','Filtering on a phone')}</h2>
+        <p>{t('На компьютере я мог показать форму и результаты рядом. На телефоне поля вытесняли список. Я отвёл фильтрам отдельный экран, а варианты статуса вынес в нижнюю панель.','On desktop there was space for filters next to results. On a phone the fields crowded out the list. I moved filters to a separate screen and status options to a bottom sheet.')}</p>
         <p>{t('Допустим, агент хочет вернуться ко всем заявкам, по которым ещё нет решения. Он может отметить «На проверке» и «В работе КЦ» и увидеть обе группы в одном списке.', 'An agent following up on pending applications can select Under review and With the call centre together to see both groups in one list.')}</p>
       </div>
       {screen('status',t('Фильтр по нескольким статусам','Selecting multiple statuses'))}
@@ -67,8 +67,8 @@ export function VtbCase({ language }: { language: Language }) {
 
     <section data-chapter>
       <small>03 / {labels[3]}</small>
-      <h2>{t('Счёт открыт. Что дальше?', 'The account is open. What happens next?')}</h2>
-      <p>{t('Для клиента вопрос решён. А руководителю важно понять, сколько клиентов начали пользоваться счётом. В отчёте я показал весь путь от принятой заявки до активного счёта. Рядом с воронкой добавил график по дням.', 'That answers the client’s question. The manager also needs to know how many clients started using their accounts. I showed the path from accepted applications to active accounts, with a daily chart beside the funnel.')}</p>
+      <h2>{t('Открыли счёт. А пользоваться им начали?','An open account, but is it active?')}</h2>
+      <p>{t('Агент уже ответил клиенту. Руководителю нужен другой срез тех же данных. Я разделил принятые заявки, открытые и активные счета в воронке, а рядом показал динамику по дням.','The caller has an answer. Managers need a different view. I separated accepted applications, open accounts and active accounts in a funnel, with a daily trend alongside.')}</p>
       {screen('charts',t('Воронка и динамика по дням','Funnel and daily trends'))}
       <p>{t('Те же три показателя я перенёс в рейтинг сотрудников. Зачем разделять их, видно по первым двум строкам. Первый сотрудник принял больше заявок, а у второго больше активных счетов.', 'I carried the same three measures into the team ranking. The first two rows show why the distinction matters. The first agent accepted more applications, while the second has more active accounts.')}</p>
       {screen('team',t('Рейтинг сотрудников','Team ranking'))}
@@ -78,14 +78,14 @@ export function VtbCase({ language }: { language: Language }) {
     <section data-chapter className="xp-outcome vtb-result">
       <div>
         <small>04 / {labels[4]}</small>
-        <h2>{t('Что изменилось в кабинете и в команде', 'What changed for staff and the design team')}</h2>
-        <p>{t('В итоге я переработал весь кабинет. Теперь агент может найти заявку без номера и сразу увидеть её статус в таблице. В отчётах я сохранил знакомый по поиску порядок — сверху условия отбора, под ними результат.', 'I redesigned the entire portal. Agents can now find an application without its number and read the status directly in the table. Reports follow the same familiar layout, with filters above the results.')}</p>
-        <p>{t('Чтобы команде было проще поддерживать единый стиль, я помог упростить дизайн-систему и автоматизировать часть работы с ней. Параллельно провёл собеседования и подобрал в команду двух дизайнеров.', 'To help the team keep the interface consistent, I helped simplify the design system and automate parts of the workflow. Alongside the redesign, I interviewed candidates and selected two designers for the team.')}</p>
+        <h2>{t('От редизайна кабинета к работе с командой','From redesigning the portal to leading the team')}</h2>
+        <p>{t('Я привёл поиск и отчёты к одному порядку. Сверху сотрудник задаёт условия, ниже видит результат. Чтобы это правило было проще поддерживать, я помог упростить дизайн-систему и автоматизировать часть работы с ней.','I gave search and reports a shared structure. Staff set criteria above and read results below. I helped simplify the design system and automate parts of its workflow so the team could maintain that consistency.')}</p>
+        <p>{t('Когда стал тимлидом, к работе над интерфейсом добавился подбор людей. Я провёл собеседования и выбрал для команды двух дизайнеров.','As team lead I took on hiring alongside design. I interviewed candidates and selected two designers for the team.')}</p>
         <a className="xp-doc" href={figma('814:22718')} target="_blank" rel="noreferrer">{t('Макеты в Figma','Designs in Figma')}<Icon name="external" size={16}/></a>
       </div>
       {screen('overview',t('Главная страница с аналитикой','Analytics home page'))}
     </section>
-    <a className="xp-next" href="#/projects/go-money"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>GO money · {t('Общие расходы','Shared expenses')} <Icon name="external"/></h2></div></a>
+    <a className="xp-next" href="#/projects/gamebrows"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>GameBrows · {t('Дизайн-система','Design system')} <Icon name="external"/></h2></div></a>
     <dialog ref={dialog} aria-label={zoom?.label} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}>
       <header>{zoom?.label}<button aria-label={t('Закрыть','Close')} onClick={()=>dialog.current?.close()}><Icon name="close"/></button></header>
       <div tabIndex={0}>{zoom && <img src={art+zoom.file+'.jpg'} alt={zoom.label}/>}</div>

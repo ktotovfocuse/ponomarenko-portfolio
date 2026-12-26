@@ -160,6 +160,7 @@ main.container { --intro-gap: clamp(28px, 4vw, 52px); }
   background:var(--background); box-shadow:0 4px 18px #0000000e; font-size:13px;
   font-weight:550; transition:box-shadow .2s, border-color .2s;
 }
+#projects .filter { padding-left:20px; }
 .filter .art-icon { width:22px; height:22px; margin-right:8px; }
 .filter-count { margin-left:4px; font-weight:400; color:var(--muted); }
 @media (hover:hover) { .filter:hover { border-color:var(--muted); box-shadow:0 6px 20px #00000016; } }
@@ -551,7 +552,7 @@ main.container { --intro-gap: clamp(28px, 4vw, 52px); }
 .brand-copy { display: flex; flex-direction: column; gap: 4px; white-space: nowrap; font-size: 19px; line-height: 1.15; font-weight: 650; letter-spacing: -.035em; }
 .brand-copy small { color: var(--muted); font-size: 12px; font-weight: 400; letter-spacing: 0; }
 @media (max-width: 520px) {
-  .brand-copy { font-size: 17px; }
+  .brand-copy { font-size: clamp(14px, 3.8vw, 17px); white-space: normal; gap: 2px; }
   .brand-copy small { font-size: 11px; }
 }
 

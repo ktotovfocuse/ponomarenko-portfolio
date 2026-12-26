@@ -6,12 +6,12 @@ import { MotionConfig, motion, useReducedMotion } from 'motion/react'
 import { SiteFooter } from './components/SiteFooter'
 import { CompanyMarquee } from './components/CompanyMarquee'
 import { useScrollReveal } from './hooks/useScrollReveal'
-import { contacts, figma, headHunterResumeUrl, projects, type Filter, type Language, type Project } from './content'
+import { contacts, headHunterResumeUrl, projects, type Filter, type Language, type Project } from './content'
 import { copy, localize } from './i18n'
 import { Icon } from './components/Icon'
 import { ContactLinks } from './components/ContactLinks'
 import { ArtIcon } from './components/ArtIcon'
-import { ProjectStudy } from './components/CaseVisual'
+import { ProjectStudy } from './components/ProjectStudy'
 import { Projects } from './components/Projects'
 import { About, ProfileOverview } from './components/About'
 import { X5Case } from './components/X5Case'
@@ -45,7 +45,7 @@ function Header({ language, theme, toggleLanguage, toggleTheme }: {
     <div className="container header-inner">
       <a className="brand" href="#home" aria-label={`${t.name} — ${language === 'ru' ? 'На главную' : 'Home'}`}>
         <BrandMark />
-        <span className="brand-copy"><span>Head of Design</span><small>{language === 'ru' ? 'с 2015 года' : 'since 2015'}</small></span>
+        <span className="brand-copy"><span>{language === 'ru' ? 'Продуктовый дизайнер' : 'Product Designer'}</span><small>{language === 'ru' ? 'с 2015 года' : 'since 2015'}</small></span>
       </a>
       <div className="settings">
         <button className="setting language" type="button" onClick={toggleLanguage} aria-label={t.language}>
@@ -104,7 +104,6 @@ function Hero({ language }: { language: Language }) {
 }
 
 function ProjectPage({ project, language }: { project: Project; language: Language }) {
-  const t = copy[language]
   if (project.slug === 'x5') return <X5Case language={language} />
   if (project.slug === 'magnit-restaurants') return <MagnitFoodCase project={project} language={language} />
   if (project.slug === 'vtb') return <VtbCase language={language} />
@@ -113,14 +112,7 @@ function ProjectPage({ project, language }: { project: Project; language: Langua
   if (project.slug === 'magnit-checkout') return <MagnitCheckoutCase language={language} />
   if (project.slug === 'magnit-parcels') return <MagnitParcelsCase project={project} language={language} />
   if (project.slug === 'seetoo') return <SeeTooCase language={language} />
-  return <article className="case">
-    <a className="case-back" href="#projects"><Icon name="back" />{t.back}</a>
-    <p className="project-category">{t.filters[project.category]} · {project.role}</p>
-    <h1>{localize(project.name, language)} · {localize(project.title, language)}</h1>
-    <p className="case-description">{localize(project.description, language)}</p>
-    <ProjectStudy key={project.slug} id={project.slug} language={language} />
-    <a className="button button--plain" href={figma(project.node)} target="_blank" rel="noreferrer">{t.caseSource}<Icon name="external" /></a>
-  </article>
+  return <ProjectStudy key={project.slug} project={project} language={language}/>
 }
 
 export function App() {

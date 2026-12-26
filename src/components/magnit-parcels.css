@@ -24,7 +24,7 @@
 .mp-status { padding:28px var(--pad); justify-content:space-between; gap:24px; min-height:200px }
 .mp-status p,.mp-sheet p,.mp-cases p { font-size:17px; margin-top:12px }
 .mp .mp-action { padding:14px 20px; color:var(--background); background:var(--text); border-radius:30px; white-space:nowrap }
-.mp-rates,.mp-sheet,.mp-cases,.mp-gallery { padding:var(--pad); display:grid; align-items:center; grid-template-columns:1fr 1fr; gap:var(--pad) }
+.mp-rates,.mp-sheet,.mp-cases,.mp-gallery { padding:var(--pad); display:grid; align-items:start; grid-template-columns:1fr 1fr; gap:var(--pad) }
 .mp-rates { background:#312a25; color:white; grid-template-columns:1.35fr 1fr }
 .mp-rates small { color:#eee0d5 }
 .mp-options button { flex:1; background:#534940; padding:18px 6px; border-radius:14px; font-size:15px }
@@ -37,13 +37,12 @@
 .mp-sheet button { width:min(100%,360px); justify-self:center; font-size:15px }
 .mp-sheet button span { display:block; height:auto; aspect-ratio:393/435; overflow:hidden; border-radius:20px; box-shadow:0 12px 24px #32180b20; margin-top:20px; transition:aspect-ratio .42s }
 .mp-sheet button[aria-expanded=true] span { aspect-ratio:393/851 }
-.mp-sheet>div { margin-top:10% }
 .mp-cases { background:none; padding:0; grid-template-columns:2fr 3fr }
 .mp-cases button { width:100%; display:flex; justify-content:space-between; padding:16px 8px; border-top:1px solid var(--line); text-align:left }
 .mp .mp-cases button[aria-pressed=true] { color:var(--text); background:transparent; border-color:var(--accent) }
 .mp-cases button[aria-pressed=true] span { color:var(--accent); transform:rotate(45deg) }
 .mp-cases button[aria-pressed=false] { color:var(--muted) }
-.mp-cases>div+div { background:var(--surface); padding:var(--pad); border-radius:24px; align-self:stretch; display:grid; align-content:center }
+.mp-cases>div+div { background:var(--surface); padding:var(--pad); border-radius:24px; align-self:stretch; display:grid; align-content:start }
 .mp-gallery { text-align:center; background:none; padding:0; gap:clamp(16px,5vw,86px); max-width:790px; margin:44px auto 0 }
 .mp-gallery button { width:100%; font-size:18px; cursor:zoom-in }
 .mp-gallery .mp-phone { box-sizing:content-box; width:min(calc(100% - 14px),290px); margin:auto; border:clamp(3px,.5vw,7px) solid #141417; border-radius:14% / 6.5%; box-shadow:0 0 0 1px #999,0 12px 24px #15152522 }
@@ -69,7 +68,6 @@
  .mp-status { flex-direction:column; align-items:start; padding:22px var(--pad) }
  .mp-rates,.mp-sheet,.mp-cases { grid-template-columns:1fr }
  .mp-options button { font-size:13px; padding:14px 2px }
- .mp-sheet>div { margin:0 }
  .mp-gallery { gap:12px }
  .mp-gallery button,.mp-gallery .mp-source { font-size:13px }
 }

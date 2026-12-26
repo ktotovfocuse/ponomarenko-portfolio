@@ -123,7 +123,7 @@ export function MagnitParcelsCase({project,language}:{project:Project;language:L
     <header data-chapter>
       <a className="case-back" href="#projects"><Icon name="back"/>{t('Все проекты','All projects')}</a>
       <h1>{t('Магнит','Magnit')}<span>.</span> {t('Доставка посылок','Parcel delivery')}</h1>
-      <p>{t('Спроектировал мобильный веб-сервис, в котором можно вызвать курьера, оплатить отправку и проследить путь посылки до получателя.','I designed a mobile web service for booking a courier, paying for delivery and tracking a parcel to its destination.')}</p>
+      <p>{t('Вы передали посылку курьеру. Как узнать, получил ли её адресат? Я спроектировал для «Магнита» мобильный сервис от выбора двух адресов до вручения или возврата. Вместе с командой мы запустили его меньше чем за полгода.','Once you hand a parcel to a courier, how do you know it reached the recipient? I designed Magnit’s mobile web service from address entry through delivery or return. Our team launched it in under six months.')}</p>
       {link()}
     </header>
     <Chapters labels={labels} name={t('Разделы кейса','Case sections')}/>
@@ -133,17 +133,17 @@ export function MagnitParcelsCase({project,language}:{project:Project;language:L
       <div><strong>&lt; 6 {t('мес.','mo.')}</strong>{t('До запуска сервиса','Time to launch')}</div>
       <div><strong>PWA</strong>{t('Мобильное веб-приложение','Progressive web app')}</div>
     </div>
-    <section data-chapter>{chapter(1)}<h2>{t('Как передать посылку другому человеку?','How do you send a parcel to someone?')}</h2>
-      <SceneBlock id="magnit-parcels" language={language}>
-      <p>{t('Отправителю нужно договориться о двух встречах. В первой он участвует сам, а о второй узнаёт из приложения. Поэтому я связал каждый адрес с контактом и комментарием, а после оплаты вынес на первый план текущий этап доставки.','Sending a parcel involves two handoffs. The sender takes part in the first and follows the second in the app. I paired each address with a contact and notes, then highlighted progress after payment.')}</p>
+    <section data-chapter>{chapter(1)}<h2>{t('Две встречи с одним курьером','Two handoffs, one courier')}</h2>
+      <SceneBlock plain id="magnit-parcels" language={language}>
+      <p>{t('У отправителя и получателя разные телефоны, подъезды и домофоны. Я собрал данные каждой встречи рядом с её адресом. Когда заказ оплачен, на первый план выходит другой вопрос — где сейчас курьер?','Pickup and delivery have different contacts, entrances and access codes. I grouped each set of details with its address. Once payment goes through, the question becomes where the courier is.')}</p>
       </SceneBlock>
     </section>
     <section data-chapter>{chapter(2)}<h2>{t('От адреса до вручения','From pickup to handoff')}</h2>
-      <p>{t('Отправьте посылку по двум готовым адресам. Проверьте стоимость, запустите поиск курьера и проследите за доставкой. Оплата в примере условная.','Review the two addresses, check the price and follow the courier. Payment is simulated.')}</p>
+      <p>{t('Пройдите маршрут по шагам. Сначала курьер едет к отправителю. Только после передачи посылки начинается путь к получателю. Я разделил эти этапы, чтобы было понятно, кому пора выходить.','Follow the route step by step. The courier goes to the sender first. The trip to the recipient begins after pickup. I separated those stages so both people know when to head outside.')}</p>
       <Route t={t} fast={fast}/>{link()}
     </section>
     <section data-chapter>{chapter(3)}<h2>{t('Сколько стоит срочность?','What does speed cost?')}</h2>
-      <p>{t('Вынес цену и срок на первый экран. На примере маршрута из макета можно сравнить два доступных тарифа.','I put price and timing on the first screen. Compare two available rates for the route in the design.')}</p>
+      <p>{t('На маршруте из макета быстрая доставка стоит 542 ₽, а доставка за четыре часа — 192 ₽. Я поставил цену рядом со сроком, чтобы ещё до оплаты можно было решить, стоит ли спешить.','On this route, express costs ₽542 and four-hour delivery costs ₽192. I paired the price and timing so the sender could decide whether to pay extra before checkout.')}</p>
       <div className="mp-rates">
         <div><small>{t('Сравнение тарифов · Пример','Rate comparison · Example')}</small>
           <div className="mp-options">{[t('Быстрый','Express'),t('За 4 часа','In 4 hours'),t('За 1 день','In 1 day')].map((name,i)=><button key={name} disabled={i===2} aria-pressed={i===(fast?0:1)} onClick={()=>setFast(i===0)}>{name}<span>{i===2?t('Скоро','Soon'):i===0?'542 ₽':'192 ₽'}</span></button>)}</div>
@@ -151,8 +151,8 @@ export function MagnitParcelsCase({project,language}:{project:Project;language:L
         <div aria-live="polite"><strong>{fast?542:192} ₽</strong>{fast?t('На 350 ₽ дороже доставки за 4 часа','₽350 more than 4-hour delivery'):t('На 350 ₽ дешевле быстрой доставки','₽350 less than express')}</div>
       </div>{link(0)}
     </section>
-    <section data-chapter>{chapter(4)}<h2>{t('Сначала статус, затем детали','Status first, details on demand')}</h2>
-      <p>{t('В компактном виде остаются карта и индикатор этапов. Раскройте карточку, чтобы сверить адреса и условия заказа.','The compact view keeps the map and progress visible. Expand the order to check the addresses and details.')}</p>
+    <section data-chapter>{chapter(4)}<h2>{t('Где искать контакты, пока курьер в пути','Keeping contact details close')}</h2>
+      <p>{t('Для быстрой проверки я оставил на виду карту и этап заказа. Раскройте карточку, чтобы сверить телефоны и инструкции для каждого адреса.','I kept the map and delivery stage visible at a glance. Expand the order to check the phone numbers and instructions at each address.')}</p>
       <div className="mp-sheet">
         <button aria-expanded={expanded} onClick={()=>toggle(!expanded)}>{expanded?t('Свернуть заказ','Collapse order'):t('Раскрыть заказ','Expand order')} <Icon name={expanded?'up':'down'}/><span><img src={image(1)} alt={names[1]}/></span></button>
         <div><small>{t('Демонстрация на фрагменте макета','Interaction using the original design')}</small>
@@ -161,11 +161,11 @@ export function MagnitParcelsCase({project,language}:{project:Project;language:L
         </div>
       </div>
     </section>
-    <section data-chapter>{chapter(5)}<h2>{t('Если доставка пошла не по плану','When delivery goes off track')}</h2>
-      <p>{t('Я разобрал, на каком этапе может прерваться заказ и что в этот момент нужно знать отправителю. Выберите ситуацию.','I mapped where an order might stop and what the sender needs to know. Choose a situation.')}</p>
+    <section data-chapter>{chapter(5)}<h2>{t('Курьера ещё ищут или уже не нашли?','Still searching or no courier available?')}</h2>
+      <p>{t('Пока идёт поиск, отправитель ждёт. Если поиск закончился без результата, ожидание уже ничего не изменит. Я разделил эти состояния и проверил, чем ещё может закончиться каждый этап — от ошибки оплаты до возврата.','While the search runs, the sender waits. When it ends without a courier, waiting no longer helps. I separated these states and mapped other outcomes, from a failed payment to a return.')}</p>
       <Alternatives t={t}/>{link()}
     </section>
-    <section data-chapter>{chapter(6)}<h2>{t('Экраны сервиса','Service screens')}</h2>
+    <section data-chapter>{chapter(6)}<h2>{t('Что меняется после оплаты','What changes after payment')}</h2>
       <div className="mp-gallery">{names.map((name,i)=><div key={name}><button aria-label={t('Увеличить','Enlarge')+' · '+name} onClick={()=>{select(i);dialog.current?.showModal()}}>{phone(i)}</button><Source node={frames[i].node}>{name+' · Figma'}</Source></div>)}</div>
     </section>
     <dialog ref={dialog} aria-label={names[selected]} onKeyDown={e=>{if(['ArrowLeft','ArrowRight'].includes(e.key))select(1-selected)}} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}}>
@@ -173,7 +173,7 @@ export function MagnitParcelsCase({project,language}:{project:Project;language:L
       {phone(selected)}
     </dialog>
     <section data-chapter className="xp-outcome">{chapter(7)}<h2>{t('Запустили PWA меньше чем за полгода','Launched the PWA in under six months')}</h2>
-      <p>{t('За первые три месяца я подготовил концепцию, сценарии и макеты. С разработчиками согласовал требования и порядок релизов. До запуска команда успела проработать путь от оформления до вручения, а также отмену и возврат.','In the first three months I prepared the concept, flows and designs. I agreed on requirements and release sequencing with engineering. Before launch we covered the full journey, including cancellations and returns.')}</p>{link()}
+      <p>{t('За первые три месяца я подготовил концепцию, сценарии и макеты. С разработчиками согласовал требования и порядок выпуска. В запущенном сервисе отправитель мог проследить и ту часть пути, в которой сам не участвовал, — от передачи курьеру до вручения.','I prepared the concept, flows and designs in three months and agreed on requirements and release order with engineering. In the live service, senders could follow the part of the trip they could not see, from pickup to handoff.')}</p>{link()}
     </section>
     <a className="xp-next" href="#/projects/magnit-checkout"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('Магнит · Единая корзина','Magnit · Unified cart')} <Icon name="external"/></h2></div></a>
   </article>

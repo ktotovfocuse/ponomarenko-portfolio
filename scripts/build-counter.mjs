@@ -13,28 +13,14 @@ const result = await build({
     name:'portfolio-counter', enforce:'pre',
     transform(source,id) {
       if (id.endsWith('/src/Icon.tsx')) return source.replace('?url&no-inline','?url&inline')
-      // Adapt defaults in the portfolio build only. Keep the application checkout untouched.
-      if (id === resolve(root,'App.tsx')) {
-        const edits = [
-          ["setText(value);setPanel(mode)", `setText(value);setPanel(mode)
-            if(mode==='create'){
-              const example=ideas.find(idea=>!items.some(item=>item.name===idea.name))
-              if(example)preset(example)
-              else {setText('Привычка '+(items.length+1));setGoal('10')}
-            }`],
-          ["show('add',String(resultStep(item)))", "show('add',String(item.repeats ? item.goal : resultStep(item)))"],
-          ["[5,10,15,20,25,30].map(value", "(target.unit==='мл'?[100,150,200,250,300,500]:[5,10,15,20,25,30]).map(value"]
-        ]
-        for (const [from,to] of edits) {
-          if (!source.includes(from)) throw Error('Review counter defaults: '+from)
-          source=source.replace(from,to)
-        }
-        return source
-      }
+      // Only seed demo data. Keep the app and its input behaviour intact.
       if (id !== entry) return
       return `
         import {createRoot} from 'react-dom/client'
         import {App,counterView,localDay} from './App'
+        import * as patterns from '../../src/kit/PatternExamples'
+        import {applyColorScheme,applyFont} from '../../src/theme'
+        import {applyRounding} from '../../src/rounding'
         const items=[
           {name:'Вода',goal:250,unit:'мл',emoji:'💧',repeats:8,mode:'sets',amount:250},
           {name:'Чтение',goal:30,unit:'мин',emoji:'📚',amount:15},
@@ -48,7 +34,19 @@ const result = await build({
           }))
         })}))
         const initial={items,index:0,introDone:true}
-        createRoot(document.getElementById('root')!).render(counterView(<App initial={initial} persist={()=>{}}/>))
+        const root=createRoot(document.getElementById('root')!)
+        const render=()=>{
+          const id=location.hash.slice(1)
+          const Pattern=patterns[id+'Demo']
+          if(Pattern){
+            applyFont()
+            applyRounding()
+            applyColorScheme(false,'blue')
+            root.render(<main className="ex-pattern"><Pattern/></main>)
+          }else root.render(counterView(<App initial={initial} persist={()=>{}}/>))
+        }
+        render()
+        addEventListener('hashchange',render)
       `
     }
   }],

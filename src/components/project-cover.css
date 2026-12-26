@@ -27,13 +27,8 @@
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
   .project-link:is(:hover,:focus-visible) .poster-art { transform:scale(1.055) translateY(-1%) }
 }
-.poster-x5 { --base:#192e26 }
-.poster-x5 .poster-stage { background:linear-gradient(125deg,#d2e1cd,#98b59c 43%,#416654 85%) }
-.poster-themes { position:absolute; top:22%; left:19%; width:63%; transform:rotate(-7deg); display:grid; gap:1.4cqw }
-.poster-themes span { display:flex; justify-content:space-between; align-items:center; padding:1.4cqw 2cqw 1.4cqw 3cqw; font-size:3.5cqw; font-weight:700; letter-spacing:-.035em; color:#202020; background:white; border-radius:2.6cqw; box-shadow:0 2cqw 4cqw #103d1833 }
-.poster-themes b { width:47%; text-align:center; font-size:2.6cqw; border-radius:6cqw; padding:1.8cqw 0; color:white; background:#e5261a }
-.poster-themes span:nth-child(2) b { background:#00864d }
-.poster-themes span:last-child b { background:#ffda00; color:#202020 }
+.poster-x5 { --base:#871314 }
+.poster-x5 .poster-stage { background:linear-gradient(125deg,#9e0a13,#ed3024 60%,#c10a19) }
 .poster-phone { position:absolute; top:17%; width:34%; border:1cqw solid #181818; border-radius:5cqw; background:white; box-shadow:0 3cqw 6cqw #0004,0 0 0 .25cqw #ffffff80; overflow:hidden }
 .poster-phone img { width:100%; display:block }
 .poster-seetoo { --base:#23171a }
@@ -56,7 +51,7 @@
 .poster-sheet i { display:block; background:#ddd; height:1.2cqw; margin-top:3cqw }
 .poster-sheet b { position:absolute; right:10%; top:42%; width:12cqw; text-align:center; line-height:12cqw; border-radius:50%; background:#ffc800 }
 .poster-vtb { --base:#14253f }
-.poster-vtb .poster-brand img { filter:brightness(0) invert(1) }
+.poster-x5 .poster-brand img,.poster-vtb .poster-brand img { filter:brightness(0) invert(1) }
 .poster-gamebrows { --base:#1c1c30 }
 .poster-keys { position:absolute; bottom:21%; left:6%; display:flex; gap:2cqw; transform:rotate(-9deg) }
 .poster-keys i { background:#6b55fa; color:white; border-radius:2cqw; width:11cqw; text-align:center; line-height:10cqw; font-size:5cqw; font-style:normal; box-shadow:0 1.3cqw #100d25 }
@@ -96,3 +91,5 @@
 .poster-swatches i:nth-child(3) { background:#e7d5be }
 .poster-swatches i:last-child { background:#545a47 }
 .poster-report { position:absolute; width:64%; top:20%; right:12%; border-radius:2cqw; transform:rotate(-6deg); box-shadow:0 2cqw 6cqw #00143966 }
+
+.poster-x5-library { position:absolute; width:128%; max-width:none; left:4%; top:20%; transform:rotate(-7deg); border-radius:2cqw; box-shadow:0 2cqw 6cqw #4b03064d }

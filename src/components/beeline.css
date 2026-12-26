@@ -1,6 +1,6 @@
 .xp.bee { --accent:#ffc800; --space:96px }
 .bee .xp-nav button { white-space:nowrap }
-.bee-cover { position:relative; isolation:isolate; display:grid; grid-template-columns:34% 1fr; align-items:center; gap:32px; border-radius:var(--radius-block); padding:80px 48px; color:#151515; background:linear-gradient(124deg,#ffda39,#ffc800 50%,#ffb900); overflow:hidden }
+.bee-cover { position:relative; isolation:isolate; display:grid; grid-template-columns:34% 1fr; align-items:start; gap:32px; border-radius:var(--radius-block); padding:80px 48px; color:#151515; background:linear-gradient(124deg,#ffda39,#ffc800 50%,#ffb900); overflow:hidden }
 .bee-cover::before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse 66% 126% at 108% -34%,transparent 42%,#161616 42.2% 60%,transparent 60.2% 78%,#161616 78.2% 96%,transparent 96.2%) }
 .bee-cover div { font-size:clamp(36px,4.6vw,72px); font-weight:800; letter-spacing:-.06em; line-height:1 }
 .bee-cover img { width:100%; border:6px solid #191919; border-radius:18px; box-shadow:0 20px 36px #45290042; transform:rotate(-3deg) }

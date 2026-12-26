@@ -13,8 +13,6 @@ export function MagnitFoodCase({ project, language }: { project: Project; langua
   const t = (ru: string, en: string) => language === 'ru' ? ru : en
   const [area, setArea] = useState(0)
   const [selected, select] = useState(0)
-  const [quantity, setQuantity] = useState(2)
-  const [sauce, setSauce] = useState(false)
   const viewer = useRef<HTMLDialogElement>(null)
   const labels = [t('Обзор','Overview'), t('Задача','Challenge'), t('Покупатель','Customer'), t('Ресторан','Restaurant'), t('Состав заказа','Order details'), t('Итог','Outcome')]
   const screens = [
@@ -49,8 +47,8 @@ export function MagnitFoodCase({ project, language }: { project: Project; langua
   return <article className="xp mf">
     <header data-chapter>
       <a className="case-back" href="#projects"><Icon name="back"/>{t('Все проекты','All projects')}</a>
-      <h1>{t('Магнит','Magnit')}<span>.</span> {t('Доставка из ресторанов','Restaurant delivery')}</h1>
-      <p>{t('Вы заказали два бургера и попросили один приготовить без соуса. Как повар узнает о вашей просьбе? Я спроектировал заказ в приложении «Магнита» и панель, в которой ресторан принимает заказы.','Two burgers, one without sauce. How does the kitchen know which is which? I designed ordering in the Magnit app and the dashboard restaurants use to accept orders.')}</p>
+      <h1>{t('Магнит','Magnit')}<span>.</span> {t('Доставка готовых блюд','Meal delivery')}</h1>
+      <p>{t('Два человека заказали одинаковые бургеры, но только один любит острое. Как передать эту разницу на кухню? В «Магните» я спроектировал обе стороны заказа. За пять месяцев передал в разработку панель ресторана, за шесть — сценарий покупки в приложении.','Two people order the same burger. Only one likes it spicy. How does the kitchen tell them apart? At Magnit I designed both sides of the order. I handed the restaurant dashboard to engineering in month five and the customer flow in month six.')}</p>
     </header>
     <Chapters labels={labels} name={t('Разделы проекта','Case sections')}/>
     <div className="mf-cover" aria-hidden="true">
@@ -64,21 +62,21 @@ export function MagnitFoodCase({ project, language }: { project: Project; langua
     </div>
     <section data-chapter className="mf-brief">
       {chapter(1)}
-      <SceneBlock id="magnit-restaurants" language={language}>
-        <h2>{t('Один заказ глазами трёх человек','One order, three perspectives')}</h2>
-        <p>{t('Покупатель хочет успеть пообедать до конца перерыва. Повару нужно сверить добавки к каждому блюду. Курьеру «Магнита» — найти нужный подъезд.','The customer needs lunch before the break ends. The cook needs the right extras for each dish. The Magnit courier needs to find the right entrance.')}</p>
-        <p>{t('В приложении я показал время доставки ещё до выбора блюд. В панели ресторана разделил пожелания к еде и комментарий к доставке.','I showed delivery estimates before customers choose a dish and kept food preferences separate from delivery notes in the dashboard.')}</p>
+      <SceneBlock plain id="magnit-restaurants" language={language}>
+        <h2>{t('Что нужно знать до обеда','Before the lunch break')}</h2>
+        <p>{t('Представьте, что до конца перерыва осталось полчаса. Сначала хочется узнать, кто успеет привезти еду. Когда ресторан уже выбран, важнее другое — можно ли заказать два разных варианта одного блюда.','Imagine having half an hour left for lunch. First you need to know which restaurants can deliver in time. Once you pick one, you want to customise two portions of the same dish.')}</p>
+        <p>{t('В ресторане этот же заказ читают иначе. Повару нужны добавки к каждой порции, курьеру — адрес и комментарий к доставке. Я разделил эти сведения в панели ресторана.','At the restaurant, the cook needs the extras for each portion. The courier needs an address and delivery instructions. I separated those details on the dashboard.')}</p>
       </SceneBlock>
     </section>
-    <section data-chapter>{chapter(2)}<h2>{t('Успеют привезти к обеду?', 'Will lunch arrive on time?')}</h2>
-      <p>{t('На выбор влияют и срок, и цена. Я распределил подсказки по трём экранам, чтобы покупатель мог оценить условия до оформления заказа.','Timing and cost both matter. I spread the information across three screens so customers can check the terms before checkout.')}</p>
+    <section data-chapter>{chapter(2)}<h2>{t('Сколько ждать и во сколько обойдётся заказ','How long will it take and what will it cost?')}</h2>
+      <p>{t('Я показал время доставки уже в списке ресторанов. В меню добавил условия заказа, а в корзине оставил последнюю проверку — все ли блюда и добавки доступны.','I put delivery times in the restaurant list and order terms in the menu. The cart handles a final check for unavailable dishes and extras.')}</p>
       <div className="mf-gallery">{screens.slice(0,3).map((s,i)=><div key={s.file}>
         <button className="mf-phone" onClick={()=>open(i)} aria-label={enlarge+' · '+s.title}><img loading="lazy" src={src(s.file)} alt={s.title}/></button>
         <h3>{s.heading}</h3><p>{s.body}</p>
       </div>)}</div>
     </section>
-    <section data-chapter>{chapter(3)}<h2>{t('Как ресторан принимает заказ','How restaurants handle orders')}</h2>
-      <p>{t('Пока сотрудник проверяет один заказ, в очереди появляются другие. Я оставил список с таймерами слева, а детали открыл справа. Выберите часть панели, чтобы рассмотреть её ближе.','New orders arrive while staff check the current one. I kept timers on the left and details on the right. Select a part of the dashboard to zoom in.')}</p>
+    <section data-chapter>{chapter(3)}<h2>{t('Как проверить заказ и не потерять очередь','Checking one order while watching the queue')}</h2>
+      <p>{t('Когда сотрудник открывает заказ, таймеры остальных продолжают идти. Я оставил очередь слева, а справа собрал всё для принятия решения. Выберите «Состав», чтобы увидеть, как кухня получит наш заказ.','The other timers keep running while a staff member reviews one order. I kept the queue on the left and the order details on the right. Select Items to see what the kitchen gets.')}</p>
       <div className="mf-console">
         <div className="mf-tools">{zones.map(([title],i)=><button key={title} aria-pressed={area===i} onClick={()=>setArea(i)}>{title}</button>)}</div>
         <button className="mf-zoom" onClick={()=>open(3)} aria-label={enlarge+' · '+screens[3].title}>
@@ -87,24 +85,19 @@ export function MagnitFoodCase({ project, language }: { project: Project; langua
         <p className="mf-caption" aria-live="polite">{description}</p>
       </div>
     </section>
-    <section data-chapter>{chapter(4)}<h2>{t('А если один бургер без соуса?', 'What if one burger needs no sauce?')}</h2>
-      <p>{t('В панели я привязал пожелания к конкретному блюду. В этом примере отметьте «Один без соуса» и посмотрите, как изменится список блюд на кухне.','I attached requests to individual dishes. In this example, select “One without sauce” to see the kitchen get two separate lines for the burgers.')}</p>
-      <div className="mf-demo">
-        <div><small>{t('Покупатель · Корзина','Interactive example · Customer')}</small>
-          <h3>{t('Бургер','Burger')}</h3>
-          <div className="mf-counter"><button disabled={quantity===1} onClick={()=>setQuantity(quantity-1)} aria-label={t('Убрать порцию','Remove one')}><Icon name="minus" size={20}/></button>{quantity}<button disabled={quantity===9} onClick={()=>setQuantity(quantity+1)} aria-label={t('Добавить порцию','Add one')}><Icon name="plus" size={20}/></button></div>
-          <label><input type="checkbox" checked={sauce} onChange={e=>setSauce(e.target.checked)}/>{t('Один без соуса','One without sauce')}</label>
+    <section data-chapter>{chapter(4)}<h2>{t('Почему в заказе две строки «Бургер»','Why the bill lists two burgers separately')}</h2>
+      <div className="xp-pair">
+        <div>
+          <p>{t('Если написать «Бургер × 2» и добавить пометку «Острый», повару придётся угадывать, к какой порции она относится. Поэтому я оставил каждую порцию со своими добавками и ценой.', 'A single line reading “Burger × 2” with a spicy note leaves the cook guessing. I kept each variation on its own line with its extras and price.')}</p>
+          <p>{t('На макете оба бургера маленькие. У первого есть доплата за остроту — 20 ₽. Он стоит 250 ₽, второй — 230 ₽. Сотрудник может сверить и состав, и сумму до того, как примет заказ.', 'Both burgers are small. The spicy one costs ₽250 including a ₽20 extra. The other costs ₽230. Staff can check the ingredients and the total before accepting.')}</p>
         </div>
-        <div className="mf-ticket" aria-live="polite">
-          <small>{t('Кухня · Состав заказа','Restaurant · Order details')}</small>
-          {quantity>Number(sauce)&&<div>{quantity-Number(sauce)} × {t('Бургер','Burger')}<span>{t('Обычный','Regular')}</span></div>}
-          {sauce&&<div>1 × {t('Бургер','Burger')}<span data-special>{t('Без соуса','No sauce')}</span></div>}
-          <strong>{t('Всего порций','Total servings')} · {quantity}</strong>
-        </div>
+        <button className="mf-items" onClick={()=>{setArea(3);open(3)}} aria-label={t('Открыть состав заказа в панели ресторана','Open order details in the dashboard')}>
+          <img src={src('admin')} alt={t('Две порции бургера с разными добавками','Two burgers with different extras')}/>
+        </button>
       </div>
     </section>
-    <section data-chapter className="xp-outcome">{chapter(5)}<h2>{t('Два MVP переданы в разработку','Two MVPs handed off to engineering')}</h2>
-      <p>{t('На пятом месяце я передал разработчикам панель для управления меню и заказами, на шестом — сценарий покупки в приложении. Вместе с макетами команда получила интерактивные прототипы и согласованный план релизов.','I delivered the restaurant, menu and order dashboard designs in five months and the customer delivery flow in six. Engineering received the designs, interactive prototypes and an agreed release plan.')}</p>{sources}
+    <section data-chapter className="xp-outcome">{chapter(5)}<h2>{t('Панель ресторана передал первой','The restaurant dashboard went first')}</h2>
+      <p>{t('Сначала я передал разработчикам сценарии работы с меню и заказами. Через месяц — макеты покупательского приложения. К обоим комплектам приложил интерактивные прототипы и согласовал с командой порядок выпуска.','I handed off menu and order management first. The customer flow followed a month later. Both handoffs included interactive prototypes and a release sequence agreed with the team.')}</p>{sources}
     </section>
     <dialog ref={viewer} aria-label={screens[selected].title} onClick={e=>{if(e.target===viewer.current)viewer.current.close()}} onKeyDown={e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}}>
       <div className="mf-bar"><button aria-label={previous} onClick={()=>move(-1)}><Icon name="back" size={20}/></button>{selected+1} / {screens.length}<button aria-label={forward} onClick={()=>move(1)}><Icon name="forward" size={20}/></button>{link(screens[selected].node,'Figma')}<button aria-label={t('Закрыть','Close')} onClick={()=>viewer.current?.close()}><Icon name="close" size={20}/></button></div>

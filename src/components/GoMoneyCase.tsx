@@ -121,7 +121,7 @@ export function GoMoneyCase({ project,language }: { project:Project,language:Lan
     <header data-chapter>
       <a className="case-back" href="#projects"><Icon name="back"/>{t('Все проекты','All projects')}</a>
       <h1>GO money<span>.</span> {t('Общие расходы','Shared expenses')}</h1>
-      <p>{t('За ужин заплатил я, за такси — Алексей. Олег ужинал с нами, но обратно пошёл пешком. Сколько каждый должен вернуть? Мы с друзьями сделали GO money для таких поездок. Я спроектировал, как записать покупку, разделить чек и позже проверить расчёт.', 'I paid for dinner. Alex covered the taxi. Oleg ate with us but walked back. Who owes what? My friends and I built GO money for trips like this. I designed the flow for recording an expense, splitting the bill and checking the balance later.')}</p>
+      <p>{t('За ужин на троих заплатил я. За такси на двоих — Алексей. Олег пошёл домой пешком. Кто кому должен? Для таких поездок мы сделали GO money. Я спроектировал запись расходов и расчёт долей.','I paid for dinner for three. Alex paid for a taxi for two. Oleg walked home. My friends and I built GO money to work out who owes whom after trips like this. I designed the expense entry and split flows.')}</p>
       <a className="xp-doc" href={figma(project.node)} target="_blank" rel="noreferrer">{t('Макеты в Figma','Designs in Figma')}<Icon name="external" size={16}/></a>
     </header>
     <Chapters labels={labels} name={t('Разделы кейса','Case sections')}/>
@@ -129,16 +129,16 @@ export function GoMoneyCase({ project,language }: { project:Project,language:Lan
     <section data-chapter className="gm-story">
       <div>
         <small>01 / {labels[1]}</small>
-        <h2>{t('В поездке трое, в такси двое','Three on the trip, two in the taxi')}</h2>
-        <p>{t('Мы начали с опроса о том, как друзья делят расходы. В прототипе я взялся за случай с такси. Как исключить Олега из одного расчёта, сохранив его в группе?', 'We started with a survey about how friends share expenses. As I worked on the prototype, I had to account for people who sat out one of the group activities.')}</p>
-        <p>{t('Я разделил настройку поездки и запись покупки. Друзей и валюту выбираем один раз при создании группы. В каждом чеке уточняем, за кого заплатили. Для ужина отмечаем всех троих, для такси — только нас с Алексеем.', 'I separated trip setup from individual expenses. We choose friends and a currency once, then select who shared each bill. Oleg stays in the group while only Alex and I split the ride.')}</p>
+        <h2>{t('Как исключить Олега только из поездки на такси','Leaving Oleg out of just the taxi fare')}</h2>
+        <p>{t('Мы начали с опроса о том, как друзья делят расходы. В прототипе я проверял один частный случай. Если убрать Олега из всей группы, что станет с его долей за ужин?','We surveyed friends about shared expenses. My prototype focused on one question. If I remove Oleg from the whole group, what happens to his share of dinner?')}</p>
+        <p>{t('Я разделил состав группы и участников покупки. В начале поездки мы выбираем друзей и валюту. Для такси достаточно снять одну отметку в самой записи. Ужин по-прежнему делится на троих.','I separated group membership from participation in an expense. We choose friends and currency once. Unticking Oleg on the taxi entry leaves dinner split three ways.')}</p>
       </div>
       {pair('create','groups')}
     </section>
     <section data-chapter className="gm-story">
       <div>
         <small>02 / {labels[2]}</small>
-        <h2>{t('Кто заплатил за ужин?','Who paid for dinner?')}</h2>
+        <h2>{t('Как записать расход за столом','Logging dinner before we leave')}</h2>
         <p>{t('Пока все собираются уходить, я хочу записать ужин и убрать телефон. Поэтому в форме оставил два поля для ввода — название и сумму. Ниже собрал в одну строку, кто платил и за скольких друзей.', 'As everyone gets ready to leave, I want to log dinner and put my phone away. I kept just two text fields, the name and amount. A single line below shows who paid and how many people shared the bill.')}</p>
         <p>{t('За ужин платил я, поэтому оставляю «Вы». Для такси открываю список и выбираю Алексея. Осталось указать, кто ехал с ним.', 'For dinner I leave the payer set to You. For the taxi I open the list and choose Alex. Now I just need to pick who rode with him.')}</p>
       </div>
@@ -146,11 +146,11 @@ export function GoMoneyCase({ project,language }: { project:Project,language:Lan
     </section>
     <section data-chapter>
       <small>03 / {labels[3]}</small>
-      <h2>{t('Куда делись ещё 150 ₽?','Where did the other ₽150 go?')}</h2>
+      <h2>{t('Куда делись 150 ₽ за десерт?','Why is ₽150 still unallocated?')}</h2>
       <div className="gm-check">
         <div>
-          <p>{t('Вернёмся к ужину. Возьмём чек на 450 ₽. Если делить поровну, с каждого по 150 ₽. Но у меня был ещё и десерт, поэтому я выбираю «По-разному» и ввожу суммы вручную.', 'Back to dinner. The bill is ₽450, or ₽150 each if we split it evenly. I also had dessert, so I choose a custom split and enter each share.')}</p>
-          <p>{t('Я добавил проверку прямо в форму. Сравните два варианта и посмотрите, когда становится доступна кнопка «Применить».', 'I added a check inside the form. Compare the two splits to see when Apply becomes available.')}</p>
+          <p>{t('Ужин стоил 450 ₽. По 100 ₽ на каждого и ещё 150 ₽ за мой десерт. Если вписать только три доли по 100 ₽, часть чека останется нераспределённой.','Dinner cost ₽450. That’s ₽100 each plus ₽150 for my dessert. Three shares of ₽100 would leave part of the bill unallocated.')}</p>
+          <p>{t('Я добавил в форму проверку суммы. Нажмите «Учесть десерт» и посмотрите, когда станет доступна кнопка «Применить».','I added a total check. Select Include dessert and watch when Apply becomes available.')}</p>
           <Choices items={[t('По 100 ₽','₽100 each'),t('Учесть десерт','Include dessert')]} value={fixed} change={fix}/>
           <div className="gm-math" aria-live="polite">
             <strong>{fixed?'250':'100'} + 100 + 100 = {fixed?'450':'300'} ₽</strong>
@@ -163,7 +163,7 @@ export function GoMoneyCase({ project,language }: { project:Project,language:Lan
     <section data-chapter>
       <small>04 / {labels[4]}</small>
       <h2>{t('Кто кому переводит деньги?','Who pays whom?')}</h2>
-      <p>{t('Алексей должен мне 100 ₽ за ужин, а я ему столько же за такси. Остаётся один перевод от Олега. В калькуляторе выберите «Такси» и добавьте Олега к пассажирам. Как изменится итог?', 'Alex owes me ₽100 for dinner, and I owe him the same for the taxi. Only Oleg needs to send money. Choose Taxi in the calculator and add Oleg as a passenger. How does that change the balance?')}</p>
+      <p>{t('Алексей оплатил такси за 200 ₽. Моя половина покрывает его долг за ужин. Теперь только Олег должен мне 100 ₽. Выберите «Такси» и добавьте Олега, чтобы проверить, что изменилось бы, поедь он с нами.','Alex paid ₽200 for the taxi. My half cancels out his dinner debt. Only Oleg owes me ₽100. Select Taxi and include Oleg to see what would change if he rode with us.')}</p>
       <Settlement ru={ru}/>
       <div className="gm-story">
         <div>
@@ -176,9 +176,9 @@ export function GoMoneyCase({ project,language }: { project:Project,language:Lan
     </section>
     <section data-chapter className="xp-outcome">
       <small>05 / {labels[5]}</small>
-      <h2>{t('Из прототипа — в приложение для друзей','From prototype to an app for our group')}</h2>
-      <p>{t('Мы с друзьями собрали интерактивные прототипы, сверстали экраны и провели юзабилити-тестирование. В итоге у нас появилось рабочее приложение для своих поездок.', 'My friends and I built interactive prototypes, implemented the screens and ran usability tests. We ended up with a working app for our own trips.')}</p>
-      <p>{t('Вернёмся к поездке вдвоём. Моя доля за такси покрыла долг Алексея за ужин. Олегу осталось вернуть мне 100 ₽ за ужин. Если он захочет проверить сумму, достаточно открыть одну запись в истории группы.', 'When Alex and I share the taxi, my fare cancels out his share of dinner. Oleg only owes me ₽100 for dinner. To check the amount, he can open a single entry in the group history.')}</p>
+      <h2>{t('Два чека, один перевод','Two bills, one transfer')}</h2>
+      <p>{t('Мы с друзьями собрали прототипы, провели юзабилити-тестирование и сделали работающее приложение, которым могли пользоваться сами.','My friends and I built prototypes, ran usability tests and made a working app for our own trips.')}</p>
+      <p>{t('В нашем примере остался один перевод от Олега. Если через неделю он спросит, откуда взялись 100 ₽, я открою ужин в истории группы. Там видна его доля, а в записи о такси — только мы с Алексеем.','In this example only Oleg needs to send money. If he asks about the ₽100 a week later, I can open dinner in the history and show his share. The taxi entry lists only Alex and me.')}</p>
     </section>
     <a className="xp-next" href="#/projects/iyno"><img src={next} alt="" loading="lazy"/><div>{t('Смотреть следующий кейс','View next case')}<h2>IYNO · {t('Проектирование зданий','Building design')} <Icon name="external"/></h2></div></a>
     <dialog ref={dialog} aria-label={label(gallery[index])} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}

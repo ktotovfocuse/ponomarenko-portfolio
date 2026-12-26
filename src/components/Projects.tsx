@@ -13,11 +13,6 @@ const counts = new Map(chips.map(key => [key, projects.filter(project =>
   key === 'all' || project.category === key || project.audiences?.some(a => a === key) ||
   project.platforms?.some(p => p === key)
 ).length]))
-const orderedProjects = [
-  ...projects.filter(project => project.slug === 'x5'),
-  ...projects.filter(project => project.slug !== 'x5' && project.category === 'product'),
-  ...projects.filter(project => project.slug !== 'x5' && project.category !== 'product'),
-]
 const defaultFeatured = new Set(['x5', 'seetoo', 'magnit-restaurants', 'magnit-parcels'])
 
 export function Projects({ language, selection, setSelection, allPage = false, lead = false }: {
@@ -34,7 +29,7 @@ export function Projects({ language, selection, setSelection, allPage = false, l
   const hasCategory = categories.some(isSelected)
   const hasAudience = audiences.some(isSelected)
   const hasPlatform = platforms.some(isSelected)
-  const matching = orderedProjects.filter(project =>
+  const matching = projects.filter(project =>
     (!hasCategory || isSelected(project.category)) &&
     (!hasAudience || project.audiences?.some(isSelected)) &&
     (!hasPlatform || project.platforms?.some(isSelected)),

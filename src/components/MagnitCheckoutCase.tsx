@@ -46,7 +46,7 @@ export function MagnitCheckoutCase({ language }: { language: Language }) {
     <header data-chapter>
       <a className="case-back" href="#projects"><Icon name="back"/>{t('Все проекты','All projects')}</a>
       <h1>{t('Магнит','Magnit')}<span>.</span> {t('Единая корзина','Unified cart')}</h1>
-      <p>{t('Покупатели «Магнита» жаловались, что из корзины пропадают товары. Я отвечал за дизайн корзины. За три месяца я разобрался в причине и объединил покупки из разных магазинов в одном списке.', 'Magnit shoppers kept reporting that items disappeared from their carts. I traced the problem and brought the stores’ carts together in three months.')}</p>
+      <p>{t('Покупатели писали, что из корзины «Магнита» исчезают товары. В интервью я выяснил, почему так казалось, и за три месяца объединил покупки из трёх магазинов в одном списке. После этого выросла конверсия в заказ.','Shoppers reported that items were disappearing from Magnit carts. I investigated through interviews and brought three stores into one list in three months. Order conversion rose after the change.')}</p>
     </header>
     <Chapters labels={labels} name={t('Разделы кейса','Case sections')}/>
     <div className="mc-cover">
@@ -56,11 +56,11 @@ export function MagnitCheckoutCase({ language }: { language: Language }) {
 
     <section data-chapter>
       <small>01 / {labels[1]}</small>
-      <h2>{t('У каждого магазина была своя корзина','Each store had its own cart')}</h2>
+      <h2>{t('Куда делось молоко?','Where did the milk go?')}</h2>
       <div className="mc-story">
         <div>
-          <p>{t('Из интервью я узнал, что покупатели ждали увидеть молоко и в «Магнит Косметик». Они выбирали товары в одном приложении и рассчитывали найти их в одной корзине.', 'In interviews, shoppers told me they expected to find their groceries in the cosmetics section too. They were shopping in one app, so they expected one cart.')}</p>
-          <p>{t('Молоко по-прежнему лежало в продуктовой корзине. В разделе косметики менялись и список, и само оформление. Некоторые покупатели даже опасались, что попали на сайт мошенников.', 'The milk was still in the grocery cart. In the cosmetics section, both the contents and the design changed. Some shoppers worried they had landed on a fraudulent site.')}</p>
+          <p>{t('На интервью покупатели объяснили, чего ждали от корзины. Молоко и шампунь они выбрали в одном приложении, поэтому хотели проверить обе покупки вместе.','Shoppers explained what they expected in interviews. They picked milk and shampoo in the same app, so they expected to review them together.')}</p>
+          <p>{t('Я проследил путь между разделами. Молоко по-прежнему лежало в продуктовой корзине. При переходе в «Магнит Косметик» приложение открывало другую корзину, а первая оставалась за пределами экрана.','I traced the switch between sections. The milk was still in the grocery cart. Opening Magnit Cosmetic brought up a different cart and hid the first one.')}</p>
         </div>
         <a className="mc-map" href={figma('1010:24075')} target="_blank" rel="noreferrer">
           <img src={art+'checkout/1010-24075.png'} alt={t('Схема переходов при оформлении и оплате заказа','Checkout and payment flow')} loading="lazy"/>
@@ -71,9 +71,9 @@ export function MagnitCheckoutCase({ language }: { language: Language }) {
 
     <section data-chapter>
       <small>02 / {labels[2]}</small>
-      <h2>{t('Одного названия магазина оказалось мало','A store label only solved part of the problem')}</h2>
-      <p>{t('Сначала я привёл корзины к одному виду и подписал каждую. Стало понятно, в каком магазине находится покупатель. Но за молоком всё ещё приходилось возвращаться.', 'I first gave the carts a consistent design and labelled each one. Shoppers could tell which cart they had opened, but still had to go back to check on the milk.')}</p>
-      <p>{t('Я предложил перенести названия магазинов внутрь общего списка. Теперь из любого раздела можно проверить все покупки и увидеть, откуда привезут каждый товар.', 'I moved the store names into a shared list as group headings. From any section, shoppers could review all their items and see which store each came from.')}</p>
+      <h2>{t('Сначала я подписал каждую корзину','First I labelled each cart')}</h2>
+      <p>{t('Я привёл корзины к одному виду и добавил названия магазинов. Теперь было понятно, почему в списке только шампунь. Чтобы проверить молоко, всё ещё приходилось возвращаться в продуктовый раздел.','I gave the carts a consistent layout and added store names. That explained why shoppers saw only shampoo. Checking the milk still meant going back to groceries.')}</p>
+      <p>{t('Тогда я перенёс названия магазинов внутрь одной корзины. У каждого магазина появился свой раздел, а весь список стал доступен из любой точки приложения.','I moved the store names inside a shared cart. Each store got its own section and the full list became available from every store.')}</p>
       <div className="mc-compare">
         <div>
           <div className="mc-prompt">{t('Что видно из «Магнит Косметик»?','What can you see from Magnit Cosmetic?')}</div>
@@ -98,7 +98,7 @@ export function MagnitCheckoutCase({ language }: { language: Language }) {
     <section data-chapter>
       <small>03 / {labels[3]}</small>
       <h2>{t('А если товар действительно закончился?', 'What if an item really does sell out?')}</h2>
-      <p>{t('Пока покупатель собирал заказ, последний рюкзак могли купить. Я оставил его в списке с пометкой «Закончился» и кнопкой «Заменить». Сравните, что можно сделать в каждой из трёх ситуаций.', 'Someone else might buy the last backpack. I kept it in the list with an out-of-stock label and a Replace button. Compare the actions available in these three situations.')}</p>
+      <p>{t('Иногда товар и правда нельзя купить. Я оставил закончившийся рюкзак в списке, указал причину и предложил замену. Сравните, как меняется действие внизу экрана в зависимости от того, что ещё лежит в корзине.','Sometimes an item really is unavailable. I kept the sold-out backpack visible, explained why and offered a replacement. Compare the bottom action as the rest of the cart changes.')}</p>
       <div className="mc-shots mc-stock">
         {shot('cart-mixed',t('Часть товаров в наличии','Some items are available'),t('Щётки можно заказать, а для рюкзака подобрать замену.', 'The toothbrushes can be ordered and the backpack replaced.'))}
         {shot('4632-9849',t('Остался только рюкзак','Only the backpack remains'),t('Оформить заказ пока нельзя. Причина указана прямо на кнопке.', 'The checkout button explains why the order cannot go ahead.'))}
@@ -116,7 +116,7 @@ export function MagnitCheckoutCase({ language }: { language: Language }) {
     <section data-chapter>
       <small>04 / {labels[4]}</small>
       <h2>{t('Где забрать заказ?', 'Where can I pick up my order?')}</h2>
-      <p>{t('После проверки корзины покупатель выбирает пункт выдачи. На карте важно понять, где искать ближайший магазин и что делать, если поблизости ничего нет.', 'At pickup selection, shoppers need to find a nearby store or know where to look if there are none in view.')}</p>
+      <p>{t('Следующий вопрос после проверки списка — где забрать покупки. Я сгруппировал соседние магазины на карте. Если в выбранном районе нет точек выдачи, подсказка объясняет, как продолжить поиск.','After reviewing the list, shoppers need a pickup point. I grouped nearby stores on the map and added guidance when no locations are visible.')}</p>
       <div className="mc-shots mc-pickup">
         {shot('pickup-clusters',t('Несколько магазинов рядом','Nearby stores'),t('Число в кружке показывает, сколько точек в этой части города.', 'Each circle shows the number of stores in that area.'))}
         {shot('pickup-missing',t('В этом районе нет магазинов','No stores in view'),t('Подсказка предлагает передвинуть карту и поискать в другом районе.', 'A message suggests moving the map to check another area.'))}
@@ -132,9 +132,9 @@ export function MagnitCheckoutCase({ language }: { language: Language }) {
     </dialog>
     <section data-chapter className="xp-outcome">
       <small>05 / {labels[5]}</small>
-      <h2>{t('Молоко осталось на виду','The milk stays in sight')}</h2>
+      <h2>{t('Молоко и шампунь в одном списке','Milk and shampoo in one list')}</h2>
       <p>{t('После объединения корзин выросла конверсия в заказ. В отзывах покупатели реже писали, что товары пропали.', 'After we combined the carts, order conversion rose and fewer reviews mentioned missing items.')}</p>
-      <p>{t('Для меня главным изменением стала роль названия магазина. Раньше оно объясняло, почему в корзине видна только часть покупок. Теперь оно помогает разобраться во всём списке.', 'For me, the key change was the role of the store name. It used to explain why only some purchases were visible. Now it helps shoppers make sense of the entire list.')}</p>
+      <p>{t('В этом проекте я дважды использовал один и тот же элемент — название магазина. Сначала подпись объясняла, куда попал покупатель. В общей корзине она помогает понять, откуда привезут каждый товар.','The same store label did two jobs in this project. At first it told shoppers where they were. In the shared cart it tells them where each item comes from.')}</p>
     </section>
     <a className="xp-next" href="#/projects/beeline"><img src={next} alt="" loading="lazy"/><div>{t('Следующий проект','Next project')}<h2>{t('Билайн · Заказ справок','Beeline · Document requests')} <Icon name="external"/></h2></div></a>
   </article>

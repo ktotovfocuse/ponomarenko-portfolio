@@ -13,7 +13,7 @@ const art = (id:string) => import.meta.env.BASE_URL + (isWeb(id) ? `art/seetoo-$
 export function SeeTooCase({language}:{language:Language}) {
   const t = (ru:string,en:string) => language==='ru' ? ru : en
   const [stage,go] = useState(0)
-  const [event,send] = useState(0)
+  const [event,send] = useState(2)
   const [part,setPart] = useState(3)
   const [selected,select] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -62,10 +62,10 @@ export function SeeTooCase({language}:{language:Language}) {
       copy:t('Статус сменился на «Подтверждено». Я оставил адрес, время и пожелания на своих местах. Перед выходом достаточно открыть бронь и проверить, куда ехать и к какому часу.', 'The status changes to “Confirmed”. I kept the address, time and requests in place so guests can check where to go and when before they leave.'),
       next:t('Мы за столиком','Take a seat')},
     {id:'arrival', title:t('Теперь мы за столиком № 18', 'Now we’re at table 18'),
-      copy:t('За столиком адрес уже не нужен. На его месте я показал номер стола и имя официанта. Остальные данные свернул. Ниже пока пусто, поэтому прямо там предложил сделать первый заказ.', 'At the table the address has served its purpose. I replaced it with the table number and waiter’s name, tucked away the booking details and put the first order action in the empty order area.'),
+      copy:t('На прототипе я проверял, понятно ли гостю, как сделать первый заказ. Когда гость садится за столик, я показываю вместо адреса номер стола и имя официанта. Детали брони сворачиваю, чтобы освободить место для кнопки «Сделать заказ».', 'I used the prototype to check whether guests could see how to place their first order. Once they sit down, the table number and waiter’s name replace the address. I collapsed the booking details to make room for the Place order button.'),
       next:t('Посмотреть счёт','See the bill')},
     {id:'order', title:t('А депозит учли?', 'What about the deposit?'),
-      copy:t('При бронировании гость уже внёс деньги. Чтобы перед оплатой он мог сверить счёт, я показал депозит отдельной строкой рядом с итогом. Ниже оставил выбор между СБП и оплатой официанту.', 'Guests have already paid a deposit. I gave it a separate line in the breakdown so they can check the bill before choosing between an in-app payment via SBP and paying the waiter.'),
+      copy:t('В макете заказ стоит 3 200 ₽. Гость уже внёс 1 000 ₽, осталось заплатить 2 200 ₽. Я показал депозит отдельной строкой над итогом, чтобы расчёт можно было проверить.', 'The bill comes to ₽3,200. With a ₽1,000 deposit, the guest owes ₽2,200. I put the deposit on its own line above the total so guests can check the maths.'),
       next:t('Показать результат оплаты','See payment result')},
     {id:'paid', title:t('Можно уходить', 'Free to go'),
       copy:t('После оплаты я вынес подтверждение наверх. Гостю сразу видно, что счёт закрыт. А если захочется сверить заказ, список блюд остался в этой же карточке.', 'I moved payment confirmation to the top. Guests know immediately that the bill is settled and can still review the dishes in the same card.'),
@@ -116,8 +116,8 @@ export function SeeTooCase({language}:{language:Language}) {
   return <article className="xp st">
     <header data-chapter>
       <a className="case-back" href="#projects"><Icon name="back"/>{t('Все проекты','All projects')}</a>
-      <h1>SeeToo<span>.</span> {t('Как бронь становится счётом','From reservation to bill')}</h1>
-      <p>{t('По дороге в ресторан я открываю бронь, чтобы сверить адрес. За столиком открываю её снова. Что я хочу увидеть теперь? В SeeToo я спроектировал приложение для гостей и панель ресторана. Их связь проще всего показать на одной брони.', 'On my way to dinner I open my reservation to check the address. At the table I open it again. What do I want to see now? I designed the guest app and restaurant dashboard for SeeToo. One reservation shows how they work together.')}</p>
+      <h1>SeeToo<span>.</span> {t('От брони до оплаты','From booking to payment')}</h1>
+      <p>{t('В SeeToo я с нуля спроектировал приложение для гостей и веб-панель для ресторанов. В одной карточке гость может проверить бронь, заказать ужин и оплатить счёт. За восемь месяцев мы с командой прошли путь от первых прототипов до публикации приложения.','At SeeToo, I designed the guest app and restaurant dashboard from scratch. Guests can check a reservation, order dinner and pay the bill from a single card. Our team took the app from the first prototypes to the app stores in eight months.')}</p>
       <div className="x5-tags">{['Product Designer','B2C','B2B','Mobile','Web'].map(tag=><span key={tag}>{tag}</span>)}</div>
       {sources}
     </header>
@@ -133,17 +133,17 @@ export function SeeTooCase({language}:{language:Language}) {
       ['1',t('дизайн-система для приложения и веб-панели','design system for mobile and web')],
     ].map(([n,s])=><div key={n}><strong>{n}</strong>{s}</div>)}</div>
     <section data-chapter>
-      <small>01 / {labels[1]}</small><h2>{t('Что происходит, когда гость нажимает «Забронировать»?','What happens after you tap Book?')}</h2>
-      <SceneBlock id="seetoo" language={language}>
-      <div className="st-columns">
-        <div><h3>{t('Гость ждёт ответа','The guest needs an answer')}</h3><p>{t('Представьте, что вы выбрали ресторан на двоих. Внесли депозит и попросили столик подальше от окна. Как понять, что вас ждут, без звонка в ресторан?', 'Imagine booking dinner for two. You’ve paid a deposit and asked for a table away from the window. How do you know the restaurant is expecting you without calling?')}</p></div>
-        <div><h3>{t('Ресторан видит весь зал','Staff see the whole room')}</h3><p>{t('Для администратора это одна заявка среди многих. Ему нужно увидеть пожелание, а когда гости придут, связать их заказ с конкретным столиком. Поэтому я проектировал оба интерфейса вместе.', 'For the host, this is one request among many. They need to see the seating preference and later match the order to a table. That’s why I designed the two interfaces together.')}</p></div>
-      </div>
+      <small>01 / {labels[1]}</small><h2>{t('Депозит внесён. Столик уже за нами?','We paid the deposit. Is the table ours?')}</h2>
+      <SceneBlock plain id="seetoo" language={language}>
+        <div className="st-brief">
+          <p>{t('Представьте, что вы бронируете столик на двоих и просите место подальше от окна. Деньги уже списали, а ресторан ещё не ответил. Можно ли собираться в дорогу?', 'Imagine booking a table for two away from the window. Your card has been charged, but the restaurant hasn’t replied. Is it time to leave?')}</p>
+          <p>{t('Для администратора это одна из многих заявок. Ему нужно проверить, свободен ли столик, а позже следить за заказом и оплатой. Я разделил эти задачи между двумя интерфейсами. У гостя появилась карточка визита, у ресторана — общий список заказов.', 'For the host, this is one request among many. They need to check availability, then track orders and payments. I designed a visit card for the guest and an order list for the entire dining room for staff.')}</p>
+        </div>
       </SceneBlock>
     </section>
     <section data-chapter>
-      <small>02 / {labels[2]}</small><h2>{t('Что меняется за один вечер','How the card changes over dinner')}</h2>
-      <p>{t('До визита я вынес ближайшую бронь на главную. Теперь к ней можно вернуться, даже если вы закрыли приложение и забыли название ресторана.', 'I put the upcoming reservation on the home screen. Even if you close the app and forget the restaurant name, you can get back to the booking.')}</p>
+      <small>02 / {labels[2]}</small><h2>{t('Одна карточка на весь вечер','One card for the whole evening')}</h2>
+      <p>{t('Выбрать ресторан можно по фотографиям, отзывам или событиям. Но если столик уже забронирован, искать ресторан заново незачем. Поэтому я вынес ближайшую бронь на главный экран.','Guests can explore photos, reviews and events to pick a restaurant. Once they book, they need a shortcut back. I put the next reservation on the home screen.')}</p>
       <div className="st-gallery st-intro">
         {preview('home',t('Выбор места','Discover'))}
         {preview('venue',t('Страница ресторана','Restaurant page'))}
@@ -151,7 +151,7 @@ export function SeeTooCase({language}:{language:Language}) {
       </div>
       <div className="st-journey">
         <div className="st-story">
-          <small>{t('Демо по макетам SeeToo','SeeToo design walkthrough')} · {stage+1} / {steps.length}</small>
+          <small>{t('Карточка визита','Visit card')} · {stage+1} / {steps.length}</small>
           <div aria-live="polite" aria-atomic="true"><h3>{steps[stage].title}</h3><p>{steps[stage].copy}</p></div>
           <div className="st-controls">
             <button disabled={!stage} onClick={()=>go(stage-1)} aria-label={t('На шаг назад','Previous step')}><Icon name="back"/></button>
@@ -164,8 +164,8 @@ export function SeeTooCase({language}:{language:Language}) {
       </div>
     </section>
     <section data-chapter>
-      <small>03 / {labels[3]}</small><h2>{t('Как администратор следит за заказами','How staff see orders across the room')}</h2>
-      <p>{t('Гость следит за своим ужином. Администратору важно быстро найти столики, за которыми ещё не расплатились. Я собрал заказы в таблицу и выделил статусы цветом. Переключитесь с «Оплаты» на «Завершение» и сравните выделенные строки. На макетах показаны разные заказы.','Guests follow their own dinner. Staff need to find all outstanding payments. I grouped orders in a table with color-coded statuses. Choose Payment, then Complete and compare the highlighted rows. The designs show different sample orders.')}</p>
+      <small>03 / {labels[3]}</small><h2>{t('За какими столиками ещё не расплатились?','Which tables still need to pay?')}</h2>
+      <p>{t('Чтобы администратору не приходилось открывать каждый заказ, я собрал их в таблицу и выделил статусы цветом. Переключитесь с «Оплаты» на «Завершение» и сравните выделенные строки. В макетах показаны разные заказы.','I put all orders in one table and colour-coded their statuses so staff could scan the room without opening each order. Switch from Payment to Complete and compare the highlighted rows. The mockups show different orders.')}</p>
       <div className="st-sync">
         <Choices items={events.map(e=>e.name)} value={event} change={send}/>
         <div className="st-devices" key={event}>
@@ -179,7 +179,7 @@ export function SeeTooCase({language}:{language:Language}) {
     </section>
     <section data-chapter>
       <small>04 / {labels[4]}</small><h2>{t('Что, если блюдо закончилось?','What if a dish sells out?')}</h2>
-      <p>{t('Пока гости выбирали ужин, на кухне мог закончиться один из ингредиентов. Мне было важно сохранить то, что уже выбрали. Так в корзине появился отдельный блок для замены. Здесь можно рассмотреть его и другие детали сценария.','The kitchen might run out of an ingredient while guests are ordering. I wanted to keep the rest of the order intact, so I added a substitution area to the cart. Explore it and other details below.')}</p>
+      <p>{t('Допустим, вы уже выбрали ужин на двоих, а салат закончился. Если он просто исчезнет из корзины, вы можете заметить это только за столом. Я оставил блюдо в корзине и добавил рядом кнопку «Заменить».','Imagine picking dinner for two just as the salad sells out. If it disappears from the cart, you might only notice when the food arrives. I kept the dish in the cart with a Replace button next to it.')}</p>
       <div className="st-kit">
         <Choices items={parts.map(item=>item.label)} value={part} change={setPart}/>
         <div className="st-inspect" key={part}>
@@ -193,8 +193,8 @@ export function SeeTooCase({language}:{language:Language}) {
       </div>
     </section>
     <section data-chapter>
-      <small>05 / {labels[5]}</small><h2>{t('Интерфейсы крупным планом','Interface details')}</h2>
-      <p>{t('Здесь собрал 14 экранов приложения и два экрана веб-панели. Откройте любой макет, чтобы увидеть его целиком.','Explore 14 mobile screens and two dashboard views. Open any design to see it in full.')}</p>
+      <small>05 / {labels[5]}</small><h2>{t('Как устроены приложение и веб-панель','Inside the app and dashboard')}</h2>
+      <p>{t('Для обеих платформ я создал общую дизайн-систему. В этих 16 макетах можно проследить путь блюда от меню ресторана до счёта гостя.','I built a shared design system for both platforms. Explore 16 screens to trace a dish from the restaurant’s menu to the guest’s bill.')}</p>
       <Choices items={groups.map(g=>g.label)} value={group} change={setGroup}/>
       <p aria-live="polite">{groupNotes[group]}</p>
       <div className="st-gallery">{groups[group].ids.map(id=>preview(id))}</div>
@@ -206,9 +206,9 @@ export function SeeTooCase({language}:{language:Language}) {
         {sourceLink(current,t('Смотреть в Figma','View in Figma'))}</div>
       </dialog>
     </section>
-    <section data-chapter className="xp-outcome"><small>06 / {labels[6]}</small><h2>{t('От идеи до публикации за 8 месяцев','From idea to app stores in 8 months')}</h2>
-    <p>{t('За восемь месяцев мы с командой прошли путь от первых прототипов до публикации приложения в магазинах. Я спроектировал путь гостя, рабочую панель ресторана и общую дизайн-систему для обеих платформ.','Our team shipped the app. I designed the guest journey, restaurant dashboard and shared design system.')}</p>
-    <h3>{t('Что я вынес из проекта','What I learned')}</h3><p>{t('На прототипе я проверял, понятно ли гостю, что делать дальше. Лучше всего это видно в момент посадки. Человек всё ещё открывает ту же бронь, но теперь ему нужно заказать ужин. Именно поэтому я свернул детали визита и освободил место для заказа.','I used the prototype to check whether the next action was clear. Taking a seat was the turning point. Guests open the same booking but now they want to order dinner. That’s why I collapsed the visit details to make room for the order.')}</p></section>
+    <section data-chapter className="xp-outcome"><small>06 / {labels[6]}</small><h2>{t('Восемь месяцев до запуска','Eight months to launch')}</h2>
+    <p>{t('За это время мы с командой выпустили приложение. Я связал бронирование, заказ и онлайн-оплату в один сценарий для гостя и спроектировал панель, в которой ресторан управляет меню и следит за заказами.','We shipped the app in eight months. I brought booking, ordering and online payment together in one guest flow and designed the dashboard staff use to manage menus and track orders.')}</p>
+    <p>{t('Из этого проекта я вынес простое правило. Прежде чем менять экран, стоит понять, с каким вопросом человек откроет его снова. До ужина гостю важно знать, когда ресторан может удержать депозит. После ужина — вычли ли его из счёта.', 'I learned to ask what brings someone back to the same screen. Before dinner, guests want to know when the restaurant might keep their deposit. After dinner, they want to check that it came off the bill.')}</p></section>
     <a className="xp-next" href="#/projects/magnit-restaurants"><img src={next} alt="" loading="lazy"/><div>
       <h2>{t('Магнит · Доставка готовых блюд','Magnit · Meal delivery')}</h2>
       <span className="st-next-link">{t('Смотреть следующий кейс','View next case')} <Icon name="forward" size={20}/></span>

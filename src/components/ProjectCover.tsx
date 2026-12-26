@@ -1,3 +1,4 @@
+import themes from '../assets/x5-themes.png'
 import type { Language, Localized, Project } from '../content'
 import { localize } from '../i18n'
 import { Icon } from './Icon'
@@ -10,32 +11,29 @@ const art = import.meta.env.BASE_URL + 'art/'
 
 const highlights: Record<string, Localized> = {
   'magnit-checkout': ['За 3 месяца объединил корзины трёх магазинов. Конверсия в заказ выросла', 'Unified three stores’ carts in 3 months. Checkout conversion increased'],
-  x5: ['5 продуктов · −50% трудозатрат на iOS и Android · 8 человек в команде', '5 products · 50% less iOS and Android development effort · Team of 8'],
-  seetoo: ['2 платформы с нуля · 8 месяцев до выхода приложения в сторы', '2 platforms from scratch · 8 months to app store launch'],
+  x5: ['5 продуктов · Команда из 8 человек · MVP на четвёртом месяце', '5 products · Team of 8 · MVP in month four'],
+  seetoo: ['2 платформы с нуля · 8 месяцев до запуска', '2 platforms from scratch · 8 months to app store launch'],
   'magnit-restaurants': ['2 MVP переданы в разработку · Панель за 5 месяцев, приложение за 6', '2 MVPs handed off · Dashboard in 5 months, app in 6'],
   'magnit-parcels': ['3 месяца на проектирование · Меньше 6 месяцев до запуска PWA', '3 months for design · PWA launched in under 6 months'],
 }
 const titles: Record<string, Localized> = {
-  seetoo: ['Бронь столиков','Table reservations'],
+  seetoo: ['От брони до оплаты','From booking to payment'],
   'magnit-restaurants': ['Готовые блюда','Meal delivery'],
   'go-money': ['Общие расходы','Shared expenses'],
 }
 const captions: Record<string, Localized> = {
-  gamebrows: ['Три темы для двух продуктов','Three themes for two products'],
-  'magnit-parcels': ['От выбора пункта до отправки посылки','From selecting a drop-off point to sending a parcel'],
-  'go-money': ['Приложение для взаиморасчётов','An app for splitting bills'],
-  beeline: ['Сервис для сотрудников','Employee self-service'],
-  'dream-flat': ['Приложение для создания интерьеров','An app for designing interiors'],
+  gamebrows: ['Две темы и локальная инверсия','Two themes and local inversion'],
+  'magnit-parcels': ['От вызова курьера до вручения или возврата','From courier pickup to delivery or return'],
+  'go-money': ['Как разделить расходы на ужин и такси','Splitting the cost of dinner and a taxi'],
+  beeline: ['От интервью до проверки прототипа с сотрудниками','From interviews to prototype testing with employees'],
+  'dream-flat': ['От выбора квартиры до настройки мебели','From picking an apartment to customising furniture'],
 }
 
 function CoverArt({ slug, language }: { slug:string; language:Language }) {
   const ru = language === 'ru'
   const phone = (file:string) => <span className="poster-phone"><img src={art + file} alt="" loading="lazy"/></span>
   switch (slug) {
-    case 'x5': return <div className="poster-themes">
-      {(ru ? ['Пятёрочка','Перекрёсток','Чижик'] : ['Pyaterochka','Perekrestok','Chizhik']).map(name =>
-        <span key={name}>{name}<b>{ru ? 'Продолжить' : 'Continue'} →</b></span>)}
-    </div>
+    case 'x5': return <img className="poster-x5-library" src={themes} alt="" loading="lazy"/>
     case 'seetoo': return <>{phone('seetoo/venue.webp')}{phone('seetoo-booking.png')}</>
     case 'magnit-restaurants': return phone('magnit-food-restaurants.png')
     case 'magnit-parcels': return <>

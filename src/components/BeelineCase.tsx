@@ -49,7 +49,7 @@ export function BeelineCase({ language }: { language: Language }) {
     <header data-chapter>
       <a className="case-back" href="#projects"><Icon name="back"/>{t('Все проекты','All projects')}</a>
       <h1>{t('Билайн','Beeline')}<span>.</span> {t('Заказ справок','Document requests')}</h1>
-      <p>{t('Банк просит подтвердить доход. Сотруднику важно знать, успеет ли он получить справку к встрече. Я провёл интервью с сотрудниками «Билайна», с нуля спроектировал сервис заказа справок и проверил его сначала на прототипе, а затем в личном кабинете.', 'A bank asks for proof of income. Will the certificate be ready in time for the appointment? I interviewed Beeline employees, designed a document request service from scratch and tested it first as a prototype and then in the employee portal.')}</p>
+      <p>{t('До встречи в банке осталось три рабочих дня. Успеет ли сотрудник получить справку о доходах? Я с нуля спроектировал для «Билайна» сервис заказа справок. Начал с интервью, проверил прототип с сотрудниками и вернулся к ним, когда сервис заработал.','There are three working days until a bank appointment. Will proof of income be ready? I designed Beeline’s document service from scratch, starting with interviews, testing a prototype and returning to employees once it was live.')}</p>
     </header>
     <Chapters labels={labels} name={t('Разделы кейса','Case sections')}/>
     <div className="bee-cover">
@@ -59,11 +59,11 @@ export function BeelineCase({ language }: { language: Language }) {
 
     <section data-chapter>
       <small>01 / {labels[1]}</small>
-      <h2>{t('С каких документов начать?', 'Which documents came first?')}</h2>
+      <h2>{t('Какие справки нужны чаще всего','Which documents come first?')}</h2>
       <div className="bee-split">
         <div>
-          <p>{t('Такого сервиса в «Билайне» ещё не было. Я изучил, какие справки сотрудники запрашивали чаще всего, и выбрал для первой версии две — о доходах и с места работы.', 'Beeline had no service like this yet. I looked at how often employees requested each document and chose two for the first release — proof of income and proof of employment.')}</p>
-          <p>{t('В интервью я спрашивал, какие сведения нужны в документе и как удобнее его получить. Из этих вопросов сложились три шага заказа — выбрать справку, указать подробности и определиться с форматом.', 'I asked employees what their documents needed to include and how they wanted to receive them. Those questions shaped three steps — choose a document, specify the details and pick a format.')}</p>
+          <p>{t('Когда я взялся за проект, заказать справку через такой сервис было нельзя. По частоте запросов я выбрал два документа для первой версии — справку о доходах и справку с места работы.','There was no dedicated service when I started. Request frequency led me to prioritise two documents, proof of income and proof of employment.')}</p>
+          <p>{t('На интервью я выяснял, какие сведения нужны сотрудникам и как они хотят получить документ. Так появился порядок вопросов в форме. Сначала выбираем справку, затем уточняем содержание и в конце — формат выдачи.','I asked employees what the document had to include and how they wanted to receive it. That shaped the form sequence. Choose a document, specify its contents and then choose a format.')}</p>
         </div>
         <Example ru={ru} views={[{file:'type',label:t('Выбор типа справки','Choosing a certificate'),caption:t('Если ни один вариант не подходит, под списком есть ссылка для отдельного запроса.', 'A link below the two options lets employees request a different document.')}]} />
       </div>
@@ -71,12 +71,12 @@ export function BeelineCase({ language }: { language: Language }) {
 
     <section data-chapter>
       <small>02 / {labels[2]}</small>
-      <h2>{t('Как я проверял прототип с сотрудниками', 'How I tested the prototype with employees')}</h2>
+      <h2>{t('Четыре задания для проверки прототипа','Four tasks for the prototype test')}</h2>
       <div className="bee-study">
         <div>
-          <p>{t('Для юзабилити-теста я подготовил четыре задания. В каждом описал ситуацию для участника, а для себя записал, как он может пройти путь от выбора справки до проверки срока выдачи.', 'I prepared four tasks for a usability test. Each had a brief for the participant and a separate path I expected them to follow, from selecting a document to checking its due date.')}</p>
-          <p>{t('Например, сотрудник сменил работодателя, а банк попросил подтвердить доход за два года. Я наблюдал, как человек выбирает организацию и отчётные годы. После отправки заявки проверял, сможет ли он найти её в списке и сказать, когда получит документ.', 'In one task, an employee had changed employers and needed two years of income records for a bank. I watched how they selected the organisation and reporting years. After submission, I checked whether they could find the request and tell me when the document would be ready.')}</p>
-          <p>{t('Я отмечал паузы и сравнивал действия участников со своим сценарием. По итогам теста доработал макеты и передал их в разработку.', 'I noted where participants paused and compared their actions with the path I had mapped. I then revised the designs and handed them to engineering.')}</p>
+          <p>{t('Я подготовил для участников четыре ситуации. Для каждой заранее описал ожидаемый путь, чтобы на тесте заметить, где сотрудник остановится или пойдёт другим путём.','I wrote four tasks and mapped the expected path for each so I could spot hesitation and unexpected choices.')}</p>
+          <p>{t('В одном из заданий сотрудник сменил работодателя, а банку нужны сведения за два года. Я смотрел, как участник выбирает организацию и годы, а потом просил найти отправленную заявку и назвать срок готовности.','One task involved a change of employer and two years of income records. I watched participants select an organisation and years, then asked them to find the submitted request and tell me when it would be ready.')}</p>
+          <p>{t('После теста я доработал макеты и передал их разработчикам. Ниже — два задания из плана исследования.','I revised the designs and handed them to engineering. Here are two tasks from the study plan.')}</p>
           <a className="xp-doc" href={figma('1718:105022')} target="_blank" rel="noreferrer">{t('План исследования в Figma','Research plan in Figma')}<Icon name="external" size={16}/></a>
         </div>
         <Example ru={ru} views={[
@@ -105,7 +105,7 @@ export function BeelineCase({ language }: { language: Language }) {
 
     <section data-chapter>
       <small>05 / {labels[5]}</small>
-      <h2>{t('Когда идти за справкой и к кому?', 'When should I go, and who should I see?')}</h2>
+      <h2>{t('Как узнать, что справку уже можно забрать','When can I pick it up?')}</h2>
       <p>{t('Вернёмся к встрече в банке. Сотрудник заказал бумажную 2‑НДФЛ. Переключите статус на «Готово» и сравните даты в правой части заявки.', 'Back to the bank appointment. The employee requested a paper income certificate. Switch to Ready and compare the dates on the right.')}</p>
       <Example ru={ru} views={[
         {file:'pending',label:t('В процессе','In progress'),caption:t('Справку подготовят до 1 августа. В карточке уже есть адрес, а имя сотрудника, который выдаст документ, появится позже.', 'The certificate is due by 1 August. The address is visible, and the pickup contact will appear later.')},
@@ -115,8 +115,8 @@ export function BeelineCase({ language }: { language: Language }) {
 
     <section data-chapter className="xp-outcome">
       <small>06 / {labels[6]}</small>
-      <h2>{t('Как я проверил готовый сервис', 'Testing the working service')}</h2>
-      <p>{t('Когда появилась рабочая версия, я снова провёл исследование с сотрудниками. Проверял весь путь в личном кабинете, включая поиск уже отправленной заявки.', 'Once the service was working, I ran another study with employees. I tested the full journey in the portal, including finding a submitted request.')}</p>
+      <h2>{t('Вернулся к сотрудникам с работающим сервисом','Back to employees with the live service')}</h2>
+      <p>{t('В личном кабинете я снова проверил весь путь. Мне было важно, сможет ли сотрудник после отправки найти свою заявку и понять, нужно ли уже идти в офис.','I ran another study in the employee portal. I wanted to see whether people could find their submitted request and tell if it was time to visit the office.')}</p>
       <p>{t('Для сотрудника, который собирается в банк, отправка заявки — только половина дела. Теперь в списке справок он видит, когда документ будет готов, а если выбрал бумажный экземпляр — где и у кого его забрать.', 'For someone preparing for a bank appointment, submission is only halfway there. The list now shows when the certificate will be ready and, for paper copies, where and from whom to collect it.')}</p>
       <a className="xp-doc" href={figma('1718:104982')} target="_blank" rel="noreferrer">{t('Сценарий заказа в Figma','Request flow in Figma')}<Icon name="external" size={16}/></a>
     </section>

@@ -16,10 +16,10 @@
 .st :is(h1,h2,h3,p,.st-caption) { text-wrap:pretty }
 .st :is(h1,h2,h3) { text-wrap:balance }
 .st :is(.st-sync,.st-kit) .xp-options { gap:8px; margin-bottom:32px }
-.st .st-columns p { margin-top:12px }
-.st-columns,.st-journey { display:grid; grid-template-columns:1fr 1fr; gap:clamp(20px,4vw,56px); margin-top:36px }
-.st-columns>div { padding-top:24px; border-top:1px solid var(--line) }
-.st-journey { align-items:center }
+
+.st-journey { display:grid; align-items:start; grid-template-columns:1fr 1fr; gap:clamp(20px,4vw,56px); margin-top:36px }
+.st .st-brief p:first-child { margin-top:0 }
+.st .cv-pair>img { border-radius:var(--radius-block) }
 .st .st-stage { text-align:center; padding:24px 12px; background-image:linear-gradient(#34170d44,#27100fe6),url('../assets/projects/seetoo-admin.webp'); color:white }
 .st-sync,.st-kit { margin-top:32px; border-radius:var(--radius-block); background:var(--st-panel); color:var(--text); padding:clamp(20px,4vw,56px) }
 .st .xp-options button:not([aria-pressed=true]) { background:var(--background); color:var(--text) }
@@ -46,7 +46,7 @@
  @keyframes st-enter { from { opacity:.4; transform:translateY(7px) } }
 }
 @media(max-width:760px){
- .st-columns,.st-journey,.st-devices { grid-template-columns:1fr; gap:26px }
+ .st-journey,.st-devices { grid-template-columns:1fr; gap:26px }
  .st-devices .st-phone { width:175px }
  .st-devices .st-laptop { width:94% }
  .st-gallery { grid-template-columns:repeat(2,minmax(0,1fr)) }
@@ -69,7 +69,7 @@
 .st .st-payment img:last-child { position:absolute; bottom:0; width:104.2%; max-width:none; left:-2.1%; z-index:1; clip-path:inset(1.6% 1.95% 0 round 5% 5% 0 0 / 2.6% 2.6% 0 0) }
 .st-highlight { position:absolute; left:20%; width:78%; height:6.3%; border:2px solid var(--st-brand); border-radius:6px; box-shadow:0 0 0 100vmax #301d1914; clip-path:inset(-1px) }
 .st-caption { margin:28px auto 0; max-width:58ch; text-align:center; line-height:1.55 }
-.st-inspect { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:clamp(20px,4vw,60px); line-height:1.55 }
+.st-inspect { display:grid; grid-template-columns:1.2fr 1fr; align-items:start; gap:clamp(20px,4vw,60px); line-height:1.55 }
 .st-inspect strong { display:block; margin-bottom:12px; font-size:20px }
 .st-crop { position:relative; overflow:hidden; border-radius:14px; box-shadow:0 8px 26px #331e1612; width:min(100%,440px); margin:auto }
 .st-crop img { position:absolute; max-width:none }
@@ -96,7 +96,7 @@
 .st .st-full-phone img,.st .st-full-web img { height:auto; display:block }
 .st .st-full-phone .st-sheet img { width:104% }
 .st-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(18%,210px),1fr)); gap:24px 14px; margin-top:24px }
-.st .st-gallery button>.st-web-thumb img { width:100% }
+.st-gallery .st-web-thumb img { aspect-ratio:1440/1024; object-fit:contain; object-position:top; background:#fff }
 .st section:has(.st-gallery)>.xp-options { margin-top:26px; justify-content:flex-start }
 .st section:has(.st-gallery)>.xp-options button[aria-pressed=false] { background:var(--surface); color:var(--text); border:1px solid var(--line) }
 @media(max-width:760px){
